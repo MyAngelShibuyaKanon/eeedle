@@ -8,6 +8,7 @@ import { hashCircuit } from "../packages/ui/src/lib/circuitHash.ts";
 import { extractExcerpt } from "../packages/ui/src/lib/meta.ts";
 import { isForbiddenKey, isSafeSlug } from "../packages/ui/src/lib/mdxSecurity.ts";
 import { sanitizeSvgMarkup } from "../packages/ui/src/lib/sanitizeSvg.ts";
+import { parseQuestionMdx } from "../src/lib/questionFormat.mjs";
 
 const ROOT_DIR = process.cwd();
 const PRACTICE_DIR = path.join(ROOT_DIR, "content", "practice");
@@ -663,7 +664,7 @@ function processPractice(cache, force, stats) {
 
     const qFiles = fs
       .readdirSync(qDir)
-      .filter((f) => f.endsWith(".json") && f !== "_manifest.json")
+      .filter((f) => f.endsWith(".mdx"))
       .sort();
 
     const index = {};
@@ -671,14 +672,18 @@ function processPractice(cache, force, stats) {
     let firstCourseCircuit = null;
 
     for (const file of qFiles) {
+      const fallbackId = path.basename(file, ".mdx");
       let q;
       try {
-        q = JSON.parse(fs.readFileSync(path.join(qDir, file), "utf8"));
+        q = parseQuestionMdx(fs.readFileSync(path.join(qDir, file), "utf8"), {
+          fallbackId,
+          fallbackCourse: courseSlug,
+        });
       } catch {
         continue;
       }
 
-      const id = q.id || path.basename(file, ".json");
+      const id = q.id || fallbackId;
       if (!isSafeSlug(id)) {
         console.warn(`Skipping unsafe question id "${id}" in ${file}`);
         continue;

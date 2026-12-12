@@ -1,0 +1,90 @@
+---
+id: 2026-12-09-shorted-stub-input-reactance-capacitance
+course: emag-1
+unit: 3
+dailyDate: 2026-12-09
+title: Input Reactance of a Dielectric-Filled Short-Circuited RF Stub
+difficulty: medium
+tags:
+  - Transmission Lines
+  - Stub Tuning
+  - Input Impedance
+  - RF Circuits
+maxAttempts: 4
+answer:
+  type: numeric
+  value: -68.82
+  unit: Ω
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+A microwave impedance-matching network uses the lossless **short-circuited** transmission-line stub shown below, filled with a non-magnetic dielectric of relative permittivity $\epsilon_r = 2.25$ (take $c = 3.00\times 10^8\text{ m/s}$):
+
+```circuitikz label="Short-Circuited Dielectric Transmission-Line Stub"
+\begin{circuitikz}[american]
+  \draw[thick] (1.6, 2.4) -- (7.0, 2.4);
+  \draw[thick] (1.6, 0) -- (7.0, 0);
+  \draw[thick] (7.0, 2.4) -- (7.0, 0);
+  \draw (0.6, 2.4) to[short, o-*] (1.6, 2.4);
+  \draw (0.6, 0) to[short, o-*] (1.6, 0);
+  \draw[dashed] (1.6, 2.4) -- (1.6, 0);
+  \draw[->, thick] (0.5, 1.2) -- (1.4, 1.2) node[midway, above] {$Z_{\text{in}}$};
+  \node at (4.3, 1.2) {$Z_0 = 50\,\Omega,\; \epsilon_r = 2.25$};
+  \node[above=4pt] at (4.3, 2.4) {$\ell = 7.0\text{ cm},\; f = 1.0\text{ GHz}$};
+  \node[right=4pt] at (7.0, 1.2) {$Z_L = 0$ (Short)};
+\end{circuitikz}
+```
+
+At operating frequency **$f = 1.0\text{ GHz}$**, the stub has characteristic impedance $Z_0 = 50\,\Omega$ and physical length $\ell = 7.0\text{ cm}$.
+
+Since the line is lossless, $Z_{\text{in}} = j X_{\text{in}}$ is purely reactive. Compute the **input reactance $X_{\text{in}}$** in **ohms ($\Omega$)**, **including its sign** (positive for inductive, negative for capacitive).
+
+## Hints
+
+### Hint 1
+Find the guided wavelength inside the dielectric first: $v_p = \dfrac{c}{\sqrt{\epsilon_r}}$ and $\lambda = \dfrac{v_p}{f}$ (do NOT use the free-space wavelength $\lambda_0 = 30\text{ cm}$!).
+
+### Hint 2
+For a lossless short-circuited stub ($Z_L = 0$), $Z_{\text{in}} = j Z_0 \tan(\beta\ell)$ where $\beta\ell = 2\pi\ell/\lambda$. Notice $\ell/\lambda = 0.35$ sits between $\lambda/4$ and $\lambda/2$ — so $\tan(\beta\ell)$ is **negative** (capacitive)!
+
+## Summary
+
+$\lambda = 20.0\text{ cm},\; \beta\ell = 0.70\pi = 126^\circ \implies X_{\text{in}} = 50\tan(126^\circ) \approx \mathbf{-68.82\,\Omega}$ (capacitive)
+
+## Solution
+
+1. **Compute the phase velocity $v_p$ and guided wavelength $\lambda$ inside the dielectric:**
+   With $\epsilon_r = 2.25$ ($\sqrt{\epsilon_r} = 1.50$) and $\mu_r = 1$:
+   $$v_p = \frac{c}{\sqrt{\epsilon_r}} = \frac{3.00\times 10^8\text{ m/s}}{1.50} = 2.00\times 10^8\text{ m/s}$$
+   At $f = 1.0\times 10^9\text{ Hz}$:
+   $$\lambda = \frac{v_p}{f} = \frac{2.00\times 10^8\text{ m/s}}{1.0\times 10^9\text{ Hz}} = 0.200\text{ m} = 20.0\text{ cm}$$
+
+2. **Determine the electrical length $\beta\ell$:**
+   $$\frac{\ell}{\lambda} = \frac{7.0\text{ cm}}{20.0\text{ cm}} = 0.35$$
+   $$\beta\ell = 2\pi\left(\frac{\ell}{\lambda}\right) = 0.70\pi\text{ rad} = 126.0^\circ$$
+   Because $\lambda/4 \lt \ell \lt \lambda/2$ ($90^\circ \lt \beta\ell \lt 180^\circ$), the shorted stub has passed its quarter-wave open-circuit resonance and now behaves **capacitively**.
+
+3. **Compute the input reactance $X_{\text{in}}$:**
+   Setting $Z_L = 0$ in the lossless transmission-line input impedance equation gives:
+   $$Z_{\text{in}} = j Z_0 \tan(\beta\ell) = j X_{\text{in}}$$
+   $$X_{\text{in}} = (50\,\Omega)\tan(126.0^\circ) = (50\,\Omega)(-1.37638) \approx -68.819\,\Omega \approx -68.82\,\Omega$$
+   *(At $1.0\text{ GHz}$, this shorted stub behaves identically to a lumped shunt capacitor $C_{\text{eq}} = \dfrac{1}{2\pi f |X_{\text{in}}|} \approx 2.31\text{ pF}$!)*
+
+<Plot
+  mode="2d"
+  label="Shorted Stub Input Reactance X_in = Z₀ tan(2π ℓ/λ) [Ω] vs. Normalized Length ℓ/λ"
+  xRange={[0, 0.5]}
+  yRange={[-200, 200]}
+  caption="A lossless shorted stub is inductive (X_in > 0) for 0 < ℓ/λ < 0.25, hits an open-circuit pole at ℓ/λ = 0.25 (rose dashed), and turns capacitive (X_in < 0) for 0.25 < ℓ/λ < 0.50. At ℓ/λ = 0.35 (orange), X_in = −68.82 Ω."
+>
+  <Function fn="Math.abs(x - 0.25) < 0.015 ? NaN : Math.max(-200, Math.min(200, 50 * Math.tan(2 * Math.PI * x)))" color="emerald" width={2.5} />
+  <Asymptote x={0.25} color="rose" width={1.5} />
+  <Asymptote y={0} color="slate" width={1.2} />
+  <Point at={[0.35, -68.82]} color="orange" size={7} label="ℓ/λ = 0.35 (−68.82 Ω)" />
+</Plot>
+
+## Pitfalls
+
+Three classic traps appear on stub-impedance problems: (1) **using the free-space wavelength $\lambda_0 = 30\text{ cm}$ instead of $\lambda = \lambda_0/\sqrt{\epsilon_r} = 20\text{ cm}$**, which puts $\beta\ell = 84^\circ$ on the *wrong side* of $90^\circ$ and yields a massive **inductive** $+475.7\,\Omega$!; (2) **using the open-circuit stub formula $-Z_0\cot(\beta\ell) = +36.33\,\Omega$**; and (3) **calculator mode error** (evaluating $\tan(0.70\pi)$ in degrees or $\tan(126)$ in radians).

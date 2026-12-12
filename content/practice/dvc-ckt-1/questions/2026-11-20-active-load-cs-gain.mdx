@@ -1,0 +1,60 @@
+---
+id: 2026-11-20-active-load-cs-gain
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-11-20
+title: Voltage Gain of an Active-Loaded Common-Source Amplifier
+difficulty: hard
+tags:
+  - Active Loads
+  - Common-Source
+  - MOSFET Small-Signal
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 40
+  unit: V/V
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+An integrated NMOS Common-Source amplifier uses a biased PMOS transistor (gate tied to a constant DC bias voltage) as its active current-source load. Both transistors operate in Saturation at the shared DC bias current $I_{DQ} = 0.5\text{ mA}$ with device parameters:
+
+- **NMOS driver ($M_1$):** $k_n = \mu_n C_{\text{ox}} (W/L)_1 = 4\text{ mA/V}^2$, $\lambda_n = 0.04\text{ V}^{-1}$
+- **PMOS active load ($M_2$):** $\lambda_p = 0.06\text{ V}^{-1}$
+
+Assuming the PMOS gate is at AC ground and no external load resistor is attached, compute the **magnitude of the small-signal voltage gain** $|A_v| = \left|\dfrac{v_{\text{out}}}{v_{\text{in}}}\right|$ (in $\text{V/V}$).
+
+## Hints
+
+### Hint 1
+In the AC small-signal circuit, a PMOS transistor whose gate and source are both at AC ground has $v_{sg2} = 0$, so its dependent current source $g_{m2}v_{sg2}$ turns off and it acts purely as an output resistance $r_{o2} = \dfrac{1}{\lambda_p I_{DQ}}$.
+
+### Hint 2
+Find $g_{m1} = \sqrt{2 k_n I_{DQ}}$ and $R_{\text{out}} = r_{o1} \parallel r_{o2}$, then evaluate $|A_v| = g_{m1} R_{\text{out}}$.
+
+## Summary
+
+$|A_v| = g_{m1}(r_{o1} \parallel r_{o2}) = \mathbf{40\text{ V/V}}$
+
+## Solution
+
+1. **Find the NMOS small-signal transconductance $g_{m1}$:**
+   Using the square-law saturation relation $g_m = \sqrt{2 k_n I_{DQ}}$:
+   $$g_{m1} = \sqrt{2 (4\text{ mA/V}^2)(0.5\text{ mA})} = \sqrt{4\text{ mS}^2} = 2.0\text{ mS}$$
+
+2. **Compute the small-signal output resistances of both transistors:**
+   Because the PMOS load has both gate and source at AC ground ($v_{sg2} = 0$), its controlled source vanishes and it contributes only $r_{o2}$ to the output node:
+   $$r_{o1} = \frac{1}{\lambda_n I_{DQ}} = \frac{1}{(0.04\text{ V}^{-1})(0.5\text{ mA})} = 50\text{ k}\Omega$$
+   $$r_{o2} = \frac{1}{\lambda_p I_{DQ}} = \frac{1}{(0.06\text{ V}^{-1})(0.5\text{ mA})} = 33.33\text{ k}\Omega$$
+
+3. **Combine into total output resistance $R_{\text{out}}$:**
+   $$R_{\text{out}} = r_{o1} \parallel r_{o2} = \frac{1}{(\lambda_n + \lambda_p)I_{DQ}} = \frac{1}{(0.04 + 0.06)(0.5\times 10^{-3})} = 20\text{ k}\Omega$$
+
+4. **Compute the small-signal voltage gain magnitude:**
+   $$|A_v| = g_{m1} R_{\text{out}} = (2.0\times 10^{-3}\text{ S})(20\times 10^{3}\,\Omega) = 40\text{ V/V}$$
+
+## Pitfalls
+
+A frequent error is thinking $g_{m2}$ of the PMOS load enters the gain formula—it does **not** when the PMOS gate is DC-biased (AC ground), because $v_{sg2} = 0$. (Only a *diode-connected* load with gate tied to drain yields $R_{\text{load}} \approx 1/g_{m2}$.) Notice also that achieving $20\text{ k}\Omega$ with a passive resistor at $0.5\text{ mA}$ would require a $10\text{ V}$ DC drop, whereas the active load achieves it with minimal voltage headroom!

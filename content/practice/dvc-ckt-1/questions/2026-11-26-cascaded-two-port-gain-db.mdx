@@ -1,0 +1,84 @@
+---
+id: 2026-11-26-cascaded-two-port-gain-db
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-11-26
+title: Overall Decibel Voltage Gain of a Cascaded Unilateral Two-Port Amplifier
+difficulty: easy
+tags:
+  - Two-Port Networks
+  - Cascaded Amplifiers
+  - Interstage Loading
+  - Decibels
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 40.21
+  unit: dB
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+A two-stage sensor preamplifier is modeled as two cascaded unilateral voltage-amplifier two-port networks driven by a transducer source ($v_s$ in series with $R_s = 2.0\text{ k}\Omega$) and terminated in a load $R_L = 4.0\text{ k}\Omega$:
+
+```circuitikz label="Cascaded Unilateral Two-Port Voltage Amplifier"
+\begin{circuitikz}[american, scale=0.88]
+  \draw (0, 0) node[ground] {} to[sV, l=$v_s$] (0, 2.8)
+        to[R, l={$R_s = 2\text{ k}\Omega$}] (2.5, 2.8) -- (4.7, 2.8) coordinate (in1)
+        to[R, l_={$R_{i1} = 8\text{ k}\Omega$}, v^=$v_{i1}$] (4.7, 0) node[ground] {};
+  \draw (6.8, 0) node[ground] {} to[cV, l_={$A_{v1} v_{i1}$}, invert] (6.8, 2.8)
+        to[R, l={$R_{o1} = 2\text{ k}\Omega$}] (9.9, 2.8) -- (12.6, 2.8) coordinate (in2)
+        to[R, l_={$R_{i2} = 8\text{ k}\Omega$}, v^=$v_{i2}$] (12.6, 0) node[ground] {};
+  \draw (14.7, 0) node[ground] {} to[cV, l_={$A_{v2} v_{i2}$}, invert] (14.7, 2.8)
+        to[R, l={$R_{o2} = 1\text{ k}\Omega$}] (17.8, 2.8) -- (19.0, 2.8) coordinate (out)
+        to[R, l={$R_L = 4\text{ k}\Omega$}] (19.0, 0) node[ground] {};
+  \draw (out) to[short, *-o] (20.2, 2.8) node[right] {$v_{\text{out}}$};
+  \draw[dashed, rounded corners=3pt, gray] (2.6, -0.6) rectangle (10.0, 3.7);
+  \node[above, gray] at (6.3, 3.75) {Stage 1 ($A_{v1} = -10$)};
+  \draw[dashed, rounded corners=3pt, gray] (10.4, -0.6) rectangle (17.9, 3.7);
+  \node[above, gray] at (14.15, 3.75) {Stage 2 ($A_{v2} = -20$)};
+\end{circuitikz}
+```
+
+The two stages have open-circuit voltage gains $A_{v1} = -10\text{ V/V}$ and $A_{v2} = -20\text{ V/V}$, input resistances $R_{i1} = 8.0\text{ k}\Omega$ and $R_{i2} = 8.0\text{ k}\Omega$, and output resistances $R_{o1} = 2.0\text{ k}\Omega$ and $R_{o2} = 1.0\text{ k}\Omega$.
+
+Accounting for all three port-loading voltage dividers, compute the **overall voltage gain magnitude** $20\log_{10}|v_{\text{out}}/v_s|$ in **decibels ($\text{dB}$)**.
+
+## Hints
+
+### Hint 1
+Because both two-port stages are unilateral (no reverse transmission), the overall transfer ratio splits cleanly into a product of three voltage dividers and two open-circuit gains: $\dfrac{v_{\text{out}}}{v_s} = \left(\dfrac{v_{i1}}{v_s}\right)\left(\dfrac{v_{i2}}{v_{i1}}\right)\left(\dfrac{v_{\text{out}}}{v_{i2}}\right)$.
+
+### Hint 2
+Evaluate each loading factor $\dfrac{R_{i1}}{R_s + R_{i1}}$, $\dfrac{R_{i2}}{R_{o1} + R_{i2}}$, and $\dfrac{R_L}{R_{o2} + R_L}$, multiply by $A_{v1} A_{v2}$, and convert to decibels using $G_{\text{dB}} = 20\log_{10}|A_{v,\text{tot}}|$.
+
+## Summary
+
+$|A_{v,\text{tot}}| = 102.4\text{ V/V} \implies G_{\text{dB}} = 20\log_{10}(102.4) \approx \mathbf{40.21\text{ dB}}$
+
+## Solution
+
+1. **Decompose the cascade into input, interstage, and output loading factors:**
+   Because each stage is unilateral, the ports decouple cleanly:
+   $$A_{v,\text{tot}} = \frac{v_{\text{out}}}{v_s} = \underbrace{\frac{R_{i1}}{R_s + R_{i1}}}_{\text{input loading}} \cdot A_{v1} \cdot \underbrace{\frac{R_{i2}}{R_{o1} + R_{i2}}}_{\text{interstage loading}} \cdot A_{v2} \cdot \underbrace{\frac{R_L}{R_{o2} + R_L}}_{\text{output loading}}$$
+
+2. **Evaluate the three voltage-divider factors:**
+   - **Input divider:** $\dfrac{R_{i1}}{R_s + R_{i1}} = \dfrac{8.0\text{ k}\Omega}{2.0\text{ k}\Omega + 8.0\text{ k}\Omega} = 0.80$
+   - **Interstage divider:** $\dfrac{R_{i2}}{R_{o1} + R_{i2}} = \dfrac{8.0\text{ k}\Omega}{2.0\text{ k}\Omega + 8.0\text{ k}\Omega} = 0.80$
+   - **Output divider:** $\dfrac{R_L}{R_{o2} + R_L} = \dfrac{4.0\text{ k}\Omega}{1.0\text{ k}\Omega + 4.0\text{ k}\Omega} = 0.80$
+
+3. **Compute the linear overall voltage gain $A_{v,\text{tot}}$:**
+   Notice that two inverting stages produce a **non-inverting** (positive) overall gain:
+   $$A_{v,\text{tot}} = (0.80)(-10)(0.80)(-20)(0.80) = (0.80)^3 (200) = (0.512)(200) = +102.4\text{ V/V}$$
+
+4. **Convert to decibels:**
+   $$G_{\text{dB}} = 20\log_{10}|A_{v,\text{tot}}| = 20\log_{10}(102.4) \approx 20(2.01030) = 40.21\text{ dB}$$
+
+<Callout type="tip">
+  **Decibel Addition Cross-Check:** Each unloaded gain contributes $20\log_{10}(10) = 20\text{ dB}$ and $20\log_{10}(20) = 26.02\text{ dB}$ ($46.02\text{ dB}$ ideal), while each $0.80$ loading divider subtracts $20\log_{10}(0.80) = -1.938\text{ dB}$. Together: $46.02 - 3(1.938) = 40.21\text{ dB}$.
+</Callout>
+
+## Pitfalls
+
+Two classic mistakes: (1) using **$10\log_{10}$** instead of **$20\log_{10}$** for a voltage ratio (wrongly reporting $20.10\text{ dB}$); and (2) multiplying only the unloaded gains $A_{v1} A_{v2} = 200$ ($46.02\text{ dB}$) while ignoring source, interstage, and load attenuation. **Sanity check:** Since $102.4$ is just slightly above $100$ ($40\text{ dB}$), an answer just above $40\text{ dB}$ ($40.21\text{ dB}$) is immediately confirmed.

@@ -1,0 +1,92 @@
+---
+id: 2026-11-25-plane-wave-polarization-direction
+course: emag-1
+unit: 3
+dailyDate: 2026-11-25
+title: Propagation Direction and IEEE Polarization of a Free-Space Plane Wave
+difficulty: medium
+tags:
+  - Uniform Plane Waves
+  - Wave Polarization
+  - Circular Polarization
+  - Propagation
+maxAttempts: 2
+answer:
+  type: mcq
+  correctId: c
+---
+
+## Prompt
+
+A time-harmonic uniform plane wave propagating in free space has the instantaneous electric field
+
+$$\vec{E}(z, t) = 6\cos(\omega t + \beta z)\,\hat{a}_x + 6\sin(\omega t + \beta z)\,\hat{a}_y \quad (\text{V/m})$$
+
+where $\omega \gt 0$ and $\beta \gt 0$.
+
+Using the standard **IEEE polarization convention** (point the thumb of the right or left hand in the direction of wave propagation), which statement correctly identifies both the **direction of propagation** and the **polarization** of this wave?
+
+## Choices
+
+### a
+Propagates in the $+\hat{a}_z$ direction with **right-hand circular polarization (RHCP)**.
+
+### b
+Propagates in the $-\hat{a}_z$ direction with **right-hand circular polarization (RHCP)**.
+
+### c
+Propagates in the $-\hat{a}_z$ direction with **left-hand circular polarization (LHCP)**.
+
+### d
+Propagates in the $-\hat{a}_z$ direction with **linear polarization** tilted $45^\circ$ from the $+x$-axis.
+
+## Hints
+
+### Hint 1
+First determine the direction of wave travel by holding the phase argument $\omega t + \beta z = \text{const}$ as time $t$ increases: does $z$ increase or decrease?
+
+### Hint 2
+Next fix a single transverse plane ($z = 0$) and track the tip of $\vec{E}(0, t)$ at $\omega t = 0$ and $\omega t = \pi/2$. Point your thumb in the **actual** direction of propagation ($-\hat{a}_z$, not $+\hat{a}_z$!) and see which hand's fingers curl along the rotation of $\vec{E}$.
+
+## Summary
+
+**Option C** — The wave propagates in the **$-\hat{a}_z$** direction with **left-hand circular polarization (LHCP)**.
+
+## Solution
+
+1. **Determine the direction of propagation:**
+   To track a surface of constant phase, set $\omega t + \beta z = \text{const}$ and differentiate with respect to time:
+   $$\omega + \beta\frac{dz}{dt} = 0 \implies \frac{dz}{dt} = -\frac{\omega}{\beta} \lt 0$$
+   Because $z$ decreases as $t$ advances, the wave propagates in the **$-\hat{a}_z$** direction (equivalently, its phasor $\tilde{\vec{E}}(z) = 6(\hat{a}_x - j\hat{a}_y)e^{+j\beta z}$ carries the $+j\beta z$ phase factor of a $-z$-traveling wave).
+
+2. **Verify the shape of the polarization locus at $z = 0$:**
+   Evaluating the field on the $z = 0$ plane gives:
+   $$\vec{E}(0, t) = 6\cos(\omega t)\,\hat{a}_x + 6\sin(\omega t)\,\hat{a}_y$$
+   The orthogonal components have **equal amplitude** ($E_x = E_y = 6\text{ V/m}$) and are **$90^\circ$ out of phase** ($\sin(\omega t) = \cos(\omega t - \pi/2)$). The magnitude is constant at all times:
+   $$\lvert\vec{E}(0, t)\rvert = \sqrt{36\cos^2(\omega t) + 36\sin^2(\omega t)} = 6\text{ V/m}$$
+   Hence the wave is **circularly polarized**, eliminating Option D.
+
+3. **Determine the handedness using the IEEE rule:**
+   Track $\vec{E}(0, t)$ at two consecutive instants:
+   - At $\omega t = 0$: $\vec{E}(0, 0) = +6\,\hat{a}_x\text{ V/m}$
+   - At $\omega t = \pi/2$: $\vec{E}(0, \pi/(2\omega)) = +6\,\hat{a}_y\text{ V/m}$
+
+   Thus $\vec{E}$ rotates from $+\hat{a}_x$ toward $+\hat{a}_y$. By the right-hand rule, curling your **right** fingers from $+\hat{a}_x$ to $+\hat{a}_y$ points your right thumb along **$+\hat{a}_z$** — which is **opposite** to the wave's propagation direction ($-\hat{a}_z$)! Pointing your **left** thumb along the propagation direction **$-\hat{a}_z$** aligns your left fingers with the $+\hat{a}_x \to +\hat{a}_y$ rotation. Therefore the wave is **LHCP** (Option C).
+
+<Plot
+  mode="2d"
+  label="Locus of E(0, t) in the xy-Plane (Wave Propagates Into Page, -z)"
+  xRange={[-8, 8]}
+  yRange={[-8, 8]}
+  caption="Viewed looking from +z toward -z (in the direction of propagation), the tip of E(0, t) rotates counterclockwise from +6 ax (wt = 0) to +6 ay (wt = pi/2) to -6 ax (wt = pi). With thumb pointing into the page (-z), the left-hand fingers match this counterclockwise rotation (LHCP)."
+>
+  <Parametric x="6 * Math.cos(t)" y="6 * Math.sin(t)" tRange={[0, 6.29]} color="emerald" width={2.2} />
+  <Vector from={[0, 0]} to={[6, 0]} color="orange" label="wt = 0" />
+  <Vector from={[0, 0]} to={[0, 6]} color="sky" label="wt = pi/2" />
+  <Vector from={[0, 0]} to={[-6, 0]} color="violet" label="wt = pi" />
+  <Label text="CCW rotation -> LHCP for -z wave" at={[-6.8, 6.9]} color="emerald" />
+</Plot>
+
+## Pitfalls
+
+Option B is the #1 exam trap: students memorize "$-j$ on $\hat{a}_y$ (or $+\sin$) means RHCP" from the $+z$-propagating reference formula $\tilde{\vec{E}} = (E_0\hat{a}_x - jE_0\hat{a}_y)e^{-j\beta z}$, and forget that reversing the propagation direction from $+\hat{a}_z$ to $-\hat{a}_z$ **flips RHCP into LHCP**! **Coordinate-free sanity check:** Compute the sign of $\hat{a}_k \cdot \bigl(\vec{E} \times \partial\vec{E}/\partial t\bigr)$. At $\omega t = 0$, $\vec{E} \times \partial\vec{E}/\partial t = (6\hat{a}_x) \times (6\omega\hat{a}_y) = +36\omega\,\hat{a}_z$. Dotting with $\hat{a}_k = -\hat{a}_z$ yields $-36\omega \lt 0$, which universally confirms **LHCP** regardless of axis orientation.

@@ -1,0 +1,61 @@
+---
+id: 2026-11-20-crlb-gaussian-noise-power
+course: engg-stat
+unit: 3
+dailyDate: 2026-11-20
+title: Cramér–Rao Lower Bound for Unknown Gaussian Noise Power
+difficulty: hard
+tags:
+  - Cramér-Rao Bound
+  - Fisher Information
+  - Point Estimation
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 2
+  unit: mW^2
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+A baseband receiver collects $n = 25$ i.i.d. zero-mean Gaussian thermal noise samples $X_1, \dots, X_{25} \sim \mathcal{N}(0,\, \theta)$, where the unknown parameter to be estimated is the **noise power (variance)** $\theta = \sigma^2 > 0$, with single-sample PDF:
+
+$$f(x; \theta) = \frac{1}{\sqrt{2\pi\theta}} \exp\!\left(-\frac{x^2}{2\theta}\right)$$
+
+At a true noise power of $\theta = 5\text{ mW}$, compute the **Cramér–Rao Lower Bound (CRLB)** on the variance of any unbiased estimator $\hat{\theta}$ of $\theta$ (in $\text{mW}^2$).
+
+## Hints
+
+### Hint 1
+Write the single-sample log-likelihood $\ell(\theta; X) = -\dfrac{1}{2}\ln(2\pi) - \dfrac{1}{2}\ln\theta - \dfrac{X^2}{2\theta}$ and differentiate twice with respect to $\theta$ (not $\sigma$!).
+
+### Hint 2
+Use $E[X^2] = \theta$ to show that single-sample Fisher Information is $I_1(\theta) = \dfrac{1}{2\theta^2}$, so $I_n(\theta) = \dfrac{n}{2\theta^2}$ and $\text{CRLB} = \dfrac{2\theta^2}{n}$.
+
+## Summary
+
+$\operatorname{Var}(\hat{\theta}) \ge \dfrac{2\theta^2}{n} = \dfrac{2(5^2)}{25} = \mathbf{2.0\text{ mW}^2}$
+
+## Solution
+
+1. **Form the single-sample log-likelihood in terms of $\theta = \sigma^2$:**
+   $$\ell(\theta; X) = \ln f(X; \theta) = -\frac{1}{2}\ln(2\pi) - \frac{1}{2}\ln\theta - \frac{X^2}{2\theta}$$
+
+2. **Compute the first and second derivatives with respect to $\theta$:**
+   $$\frac{\partial \ell}{\partial \theta} = -\frac{1}{2\theta} + \frac{X^2}{2\theta^2}$$
+   $$\frac{\partial^2 \ell}{\partial \theta^2} = \frac{1}{2\theta^2} - \frac{X^2}{\theta^3}$$
+
+3. **Take the negative expectation to obtain single-sample Fisher Information $I_1(\theta)$:**
+   Since $X \sim \mathcal{N}(0, \theta)$, we have $E[X^2] = \operatorname{Var}(X) + (E[X])^2 = \theta$:
+   $$I_1(\theta) = -E\!\left[\frac{1}{2\theta^2} - \frac{X^2}{\theta^3}\right] = -\frac{1}{2\theta^2} + \frac{\theta}{\theta^3} = \frac{1}{2\theta^2}$$
+
+4. **Scale to $n = 25$ i.i.d. samples and invert for the CRLB:**
+   $$I_n(\theta) = n\,I_1(\theta) = \frac{n}{2\theta^2} \implies \text{CRLB} = \frac{1}{I_n(\theta)} = \frac{2\theta^2}{n}$$
+   Substituting $n = 25$ and $\theta = 5\text{ mW}$:
+   $$\text{CRLB} = \frac{2(5)^2}{25} = \frac{50}{25} = 2.0\text{ mW}^2$$
+   *(Bonus check: the sample power estimator $\hat{\theta} = \frac{1}{n}\sum_{i=1}^n X_i^2$ is unbiased and has variance $\frac{\operatorname{Var}(X^2)}{n} = \frac{2\theta^2}{n} = 2.0\text{ mW}^2$, so it is **efficient**!)*
+
+## Pitfalls
+
+Be careful not to differentiate with respect to $\sigma$ instead of $\theta = \sigma^2$! Also verify dimensional consistency: if $\theta$ has units of $\text{mW}$, then $\operatorname{Var}(\hat{\theta})$ must have units of $\text{mW}^2$, which matches $2\theta^2 / n$.

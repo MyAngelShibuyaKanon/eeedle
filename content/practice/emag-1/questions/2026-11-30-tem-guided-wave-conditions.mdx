@@ -1,0 +1,88 @@
+---
+id: 2026-11-30-tem-guided-wave-conditions
+course: emag-1
+unit: 3
+dailyDate: 2026-11-30
+title: Boundary Conditions and Topological Requirement for TEM Guided Waves
+difficulty: easy
+tags:
+  - Guided Waves
+  - TEM Modes
+  - Coaxial Waveguide
+  - Transmission Lines
+maxAttempts: 2
+answer:
+  type: mcq
+  correctId: a
+---
+
+## Prompt
+
+A transverse electromagnetic (TEM) wave propagating along the $+z$ axis in a uniform lossless waveguide satisfies $E_z = 0$ and $H_z = 0$ everywhere inside the dielectric region.
+
+Which statement about **TEM guided waves** is **physically and mathematically correct**?
+
+## Choices
+
+### a
+A TEM mode requires at least **two disconnected conductors** (such as a coaxial cable or parallel-plate guide) so that a non-zero static-like potential difference can exist in the transverse plane; a hollow single-conductor metallic waveguide cannot support a TEM mode.
+
+### b
+A hollow rectangular metallic pipe supports a dominant TEM mode down to DC ($f = 0$), provided its cross-sectional width exceeds half a wavelength.
+
+### c
+The phase velocity $u_p$ of a TEM wave inside a coaxial cable depends strongly on frequency and the ratio of outer-to-inner conductor radii $b/a$.
+
+### d
+Because $E_z = H_z = 0$, a TEM wave carries zero net time-average power along the guide axis ($\vec{\mathcal{P}}_{\text{avg}} = \vec{0}$).
+
+## Hints
+
+### Hint 1
+When $E_z = 0$ and $H_z = 0$, Faraday's Law $\nabla \times \vec{E} = -j\omega\mu \vec{H}$ implies that the transverse electric field has zero $z$-curl: $(\nabla_t \times \vec{E}_t)_z = 0$. What does that tell you about expressing $\vec{E}_t$ as the gradient of a scalar potential $\Phi(x, y)$?
+
+### Hint 2
+If $\vec{E}_t = -\nabla_t \Phi$ satisfies the 2D Laplace equation $\nabla_t^2 \Phi = 0$ inside a single closed equipotential conducting wall (a hollow metallic pipe), what does the uniqueness theorem force $\Phi(x, y)$ to be everywhere inside?
+
+## Summary
+
+**Option A** — A TEM mode requires at least **two separate conductors**; a hollow single-conductor metallic waveguide forces $\Phi = \text{const}$ and $\vec{E}_t = \vec{0}$, so no TEM mode can exist.
+
+## Solution
+
+1. **Prove the two-conductor requirement from Maxwell's equations:**
+   With $H_z = 0$, the $z$-component of Faraday's Law gives:
+   $$(\nabla \times \vec{E})_z = -j\omega\mu H_z = 0 \implies \vec{E}_t(x, y) = -\nabla_t \Phi(x, y)$$
+   In a source-free homogeneous dielectric ($\nabla \cdot \vec{E} = 0$ and $E_z = 0$), the transverse potential satisfies the **2D Laplace equation**:
+   $$\nabla_t^2 \Phi(x, y) = 0$$
+   Inside a **single hollow closed conductor** (such as a rectangular or circular metallic waveguide), the entire boundary wall is a single equipotential $\Phi = V_0$. By the uniqueness theorem (maximum principle for harmonic functions), $\Phi(x, y) = V_0$ everywhere inside, forcing $\vec{E}_t = -\nabla_t \Phi = \vec{0}$ and $\vec{H}_t = \vec{0}$ — no non-trivial TEM wave can exist! At least **two disconnected conductors** at distinct potentials ($\Phi_1 \ne \Phi_2$) are required.
+
+<Plot
+  mode="2d"
+  label="Coaxial Cable Cross-Section: Transverse TEM Electric Field (Radial)"
+  xRange={[-2.6, 2.6]}
+  yRange={[-2.6, 2.6]}
+  caption="Two disconnected conductors (inner radius a = 0.6 in amber, outer shield radius b = 2.0 in slate) sustain a static-like radial E-field (emerald) and concentric azimuthal H-field (sky dashed) in the dielectric."
+>
+  <Circle center={[0, 0]} radius={2.0} color="slate" filled={false} width={3} />
+  <Circle center={[0, 0]} radius={0.6} color="amber" filled={true} opacity={0.35} width={2.5} />
+  <Circle center={[0, 0]} radius={1.3} color="sky" filled={false} dashed={true} width={2} />
+  <Vector from={[0.6, 0]} to={[1.95, 0]} color="emerald" label="E" />
+  <Vector from={[-0.6, 0]} to={[-1.95, 0]} color="emerald" />
+  <Vector from={[0, 0.6]} to={[0, 1.95]} color="emerald" />
+  <Vector from={[0, -0.6]} to={[0, -1.95]} color="emerald" />
+  <Vector from={[0.42, 0.42]} to={[1.38, 1.38]} color="emerald" />
+  <Vector from={[-0.42, 0.42]} to={[-1.38, 1.38]} color="emerald" />
+  <Vector from={[-0.42, -0.42]} to={[-1.38, -1.38]} color="emerald" />
+  <Vector from={[0.42, -0.42]} to={[1.38, -1.38]} color="emerald" />
+  <Label text="H (azimuthal)" at={[0.9, 1.55]} color="sky" />
+</Plot>
+
+2. **Eliminate each distractor:**
+   - **B is false:** Hollow single-conductor waveguides only support **TE** and **TM** modes, each with a non-zero cutoff frequency $f_c \gt 0$; they cannot propagate DC.
+   - **C is false:** A pure TEM wave in a homogeneous lossless dielectric is **non-dispersive** and propagates at the exact unbounded plane-wave velocity $u_p = \dfrac{1}{\sqrt{\mu\epsilon}}$ regardless of frequency or conductor geometry (though $b/a$ *does* govern $Z_0$).
+   - **D is false:** Power flows along the $z$-axis precisely because $\vec{E}_t$ and $\vec{H}_t$ are transverse and mutually orthogonal: $\vec{\mathcal{P}}_{\text{avg}} = \dfrac{1}{2}\operatorname{Re}\{\vec{E}_t \times \vec{H}_t^*\}$ points squarely along $+\hat{a}_z$!
+
+## Pitfalls
+
+Students often confuse the requirement for a **TEM mode** (two or more separate conductors, cutoff $f_c = 0$, dispersionless $u_p = 1/\sqrt{\mu\epsilon}$) with the cutoff condition for **TE/TM modes** in hollow waveguides. **Ampère's Law alternate proof:** If a TEM wave existed inside a hollow pipe, $\oint \vec{H}_t \cdot d\vec{l} = I_{\text{encl}} + j\omega\epsilon \iint E_z\,dS = 0$ for every closed loop inside (since $E_z = 0$ and there is no center conductor carrying axial current $I_{\text{encl}}$), immediately ruling out closed magnetic field loops!

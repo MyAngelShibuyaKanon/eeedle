@@ -1,0 +1,90 @@
+---
+id: 2026-12-04-final-value-theorem-pole-validity
+course: ckt-2
+unit: 3
+dailyDate: 2026-12-04
+title: Final Value Theorem Validity and Pole Locations of Linear Networks
+difficulty: medium
+tags:
+  - Laplace Transform
+  - Final Value Theorem
+  - Poles and Zeros
+  - Stability
+maxAttempts: 2
+answer:
+  type: mcq
+  correctId: c
+---
+
+## Prompt
+
+Four candidate unilateral Laplace transforms $V(s)$ represent causal circuit voltages $v(t)$ for $t \ge 0$.
+
+For which single candidate is the **Final Value Theorem** $\displaystyle\lim_{t \to \infty} v(t) = \lim_{s \to 0} s V(s)$ **mathematically valid**, AND correctly paired with its exact finite steady-state value $v(\infty)$?
+
+## Choices
+
+### a
+$V_A(s) = \dfrac{12}{s(s^2 + 16)}$, yielding $v_A(\infty) = 0.75\text{ V}$.
+
+### b
+$V_B(s) = \dfrac{10(s + 3)}{s(s - 2)(s + 5)}$, yielding $v_B(\infty) = -3.0\text{ V}$.
+
+### c
+$V_C(s) = \dfrac{24(s + 2)}{s(s^2 + 4s + 8)}$, yielding $v_C(\infty) = 6.0\text{ V}$.
+
+### d
+$V_D(s) = \dfrac{18}{s^2(s + 6)}$, yielding $v_D(\infty) = 3.0\text{ V}$.
+
+## Hints
+
+### Hint 1
+The Final Value Theorem holds if and only if **every pole of $s V(s)$ lies strictly in the open left half-plane** ($\operatorname{Re}\{p\} \lt 0$). Equivalently, $V(s)$ may have at most a **simple** pole at $s = 0$, and **no** other poles on the imaginary axis ($j\omega$-axis) or in the right half-plane.
+
+### Hint 2
+Multiply each candidate by $s$ and locate the roots of the denominator of $s V(s)$. Watch out for purely imaginary poles ($\operatorname{Re}\{p\} = 0$), right-half-plane poles ($\operatorname{Re}\{p\} \gt 0$), and leftover poles at $s = 0$ from a double integrator $s^2$!
+
+## Summary
+
+**Option C** — $s V_C(s) = \dfrac{24(s + 2)}{s^2 + 4s + 8}$ has all poles strictly in the open left half-plane ($s = -2 \pm j2$), so FVT is valid and $v_C(\infty) = \dfrac{24(2)}{8} = \mathbf{6.0\text{ V}}$.
+
+## Solution
+
+1. **State the exact pole condition for the Final Value Theorem (FVT):**
+   <Callout type="theorem">
+     **Final Value Theorem Validity Criterion:** $\displaystyle\lim_{t \to \infty} v(t) = \lim_{s \to 0} s V(s)$ holds **only if** every pole of $s V(s)$ lies strictly in the **open left half-plane** ($\operatorname{Re}\{p\} \lt 0$). That allows $V(s)$ to have at most a **simple pole at $s = 0$** (which cancels against the factor $s$); any other $j\omega$-axis pole, double pole at $s = 0$, or right-half-plane pole invalidates the theorem.
+   </Callout>
+
+2. **Inspect the poles of $s V(s)$ for all four candidates:**
+   - **Option C (Valid!):**
+     $$s V_C(s) = \frac{24(s + 2)}{s^2 + 4s + 8} = \frac{24(s + 2)}{(s + 2)^2 + 2^2}$$
+     Its poles are complex conjugates at $s = -2 \pm j2$. Because $\operatorname{Re}\{s\} = -2 \lt 0$, both poles lie **strictly in the open left half-plane** (underdamped, asymptotically stable). Therefore FVT is valid:
+     $$v_C(\infty) = \lim_{s \to 0} \frac{24(s + 2)}{s^2 + 4s + 8} = \frac{48}{8} = 6.0\text{ V}$$
+     *(Verification by exact inversion: $V_C(s) = \dfrac{6}{s} - \dfrac{6(s + 2) - 12}{(s + 2)^2 + 4} \implies v_C(t) = \bigl[6 - 6 e^{-2t}(\cos 2t - \sin 2t)\bigr]u(t)$, which indeed decays smoothly to $6.0\text{ V}$!)*
+   - **Option A (Invalid — $j\omega$-axis poles):**
+     $s V_A(s) = \dfrac{12}{s^2 + 16}$ has purely imaginary poles at $s = \pm j4$ ($\operatorname{Re}\{s\} = 0$). Exact inversion gives $v_A(t) = 0.75\bigl(1 - \cos 4t\bigr)u(t)$, which oscillates forever between $0\text{ V}$ and $1.5\text{ V}$ — no steady-state limit exists! Blindly plugging $s = 0$ yields the *average* value $0.75\text{ V}$, not a limit.
+   - **Option B (Invalid — RHP unstable pole):**
+     $s V_B(s) = \dfrac{10(s + 3)}{(s - 2)(s + 5)}$ has an unstable right-half-plane pole at $s = +2$ ($\operatorname{Re}\{s\} \gt 0$). Exact PFE gives $v_B(t) = \bigl(-3 + \frac{25}{7}e^{2t} - \frac{4}{7}e^{-5t}\bigr)u(t) \to +\infty$, completely contradicting the bogus FVT plug-in value of $-3.0\text{ V}$!
+   - **Option D (Invalid — double pole at the origin):**
+     $s V_D(s) = \dfrac{18}{s(s + 6)}$ still retains a pole at $s = 0$. Exact PFE gives $V_D(s) = \dfrac{3}{s^2} - \dfrac{0.5}{s} + \dfrac{0.5}{s + 6}$, so $v_D(t) = \bigl(3t - 0.5 + 0.5 e^{-6t}\bigr)u(t) \to +\infty$ (an unbounded ramp of slope $3\text{ V/s}$, not a $3.0\text{ V}$ constant).
+
+<Plot
+  mode="2d"
+  label="True Time-Domain Responses v(t) [V] vs. Time t [s]"
+  xRange={[0, 2.5]}
+  yRange={[-0.5, 10.5]}
+  caption="Only v_C(t) (emerald) settles to its FVT prediction of 6.0 V (after peaking at 7.25 V at t = π/4 s). Meanwhile v_A(t) (amber dashed) oscillates perpetually around 0.75 V without converging, and unstable v_B(t) (rose dashed) blows up exponentially toward +∞ despite giving -3.0 V on blind FVT substitution."
+>
+  <Function fn="x < 0 ? 0 : 6 - 6 * Math.exp(-2 * x) * (Math.cos(2 * x) - Math.sin(2 * x))" color="emerald" width={2.5} />
+  <Function fn="x < 0 ? 0 : 0.75 * (1 - Math.cos(4 * x))" color="amber" width={2} dashed={true} />
+  <Function fn="x < 0 ? 0 : (x > 3 ? 100 : -3 + (25 / 7) * Math.exp(2 * x) - (4 / 7) * Math.exp(-5 * x))" color="rose" width={2} dashed={true} />
+  <Asymptote y={6} color="slate" width={1.5} />
+  <Point at={[0.7854, 7.247]} color="emerald" size={6} label="v_C peak (7.25 V)" />
+  <Label text="v_C(t) → 6.0 V (FVT valid)" at={[1.15, 6.45]} color="emerald" />
+  <Label text="v_A(t) oscillates" at={[1.25, 1.9]} color="amber" />
+  <Label text="v_B(t) → +∞" at={[0.68, 9.2]} color="rose" />
+</Plot>
+
+## Pitfalls
+
+Two classic traps catch students on FVT questions: (1) **forgetting to check poles before plugging in $s = 0$** — notice that Options A and B both produce completely finite, innocent-looking numbers ($0.75\text{ V}$ and $-3.0\text{ V}$) when $s = 0$ is substituted blindly, even though neither signal converges; and (2) **thinking complex conjugate poles invalidate FVT** — complex poles in the open left half-plane ($-2 \pm j2$) merely cause damped ringing ($e^{-2t}\cos 2t$) that dies out completely as $t \to \infty$, so FVT remains 100% valid!

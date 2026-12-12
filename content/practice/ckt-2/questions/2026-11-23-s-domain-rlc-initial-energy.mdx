@@ -1,0 +1,110 @@
+---
+id: 2026-11-23-s-domain-rlc-initial-energy
+course: ckt-2
+unit: 3
+dailyDate: 2026-11-23
+title: s-Domain Step Response of a Series RLC Network with Initial Energy
+difficulty: medium
+tags:
+  - Laplace Transform
+  - s-Domain Circuits
+  - Series RLC
+  - Initial Conditions
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 124.57
+  unit: mA
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+Consider the series $RLC$ pulse-shaping circuit shown below with $R = 50\,\Omega$, $L = 10\text{ mH}$, and $C = 25\,\mu\text{F}$, driven by a step voltage source $v_s(t) = 12\,u(t)\text{ V}$:
+
+```circuitikz label="Series RLC Circuit with Initial Stored Energy"
+\begin{circuitikz}[american]
+  \draw
+    (0, 0) to[V, v={$v_s(t) = 12\,u(t)\text{ V}$}, invert] (0, 2.8)
+    to[short, i={$i(t)$}] (1.3, 2.8)
+    to[R, l={$R = 50\,\Omega$}] (3.9, 2.8)
+    to[L, l={$L = 10\text{ mH}$}] (6.6, 2.8)
+    to[C, l={$C = 25\,\mu\text{F}$}, v={$v_C(t)$}] (6.6, 0)
+    -- (0, 0)
+    (0, 0) node[ground] {};
+\end{circuitikz}
+```
+
+Immediately before $t = 0$, the reactive elements hold non-zero initial energy: clockwise inductor current $i(0^-) = 50\text{ mA}$ and capacitor voltage $v_C(0^-) = 4\text{ V}$ (with the polarity shown).
+
+Using the unilateral Laplace transform ($s$-domain circuit analysis), compute the loop current **$i(t)$ at $t = 0.50\text{ ms}$** in **milliamperes ($\text{mA}$)**.
+
+## Hints
+
+### Hint 1
+Replace each element by its series $s$-domain equivalent: $v_s(t) \to \dfrac{12}{s}$, inductor $\to sL$ in series with a voltage source $L i(0^-)$ aiding $I(s)$, and capacitor $\to \dfrac{1}{sC}$ in series with a voltage source $\dfrac{v_C(0^-)}{s}$ opposing $I(s)$.
+
+### Hint 2
+Writing $s$-domain KVL yields $I(s) = \dfrac{0.05s + 800}{s^2 + 5000s + 4\times 10^6}$. Factor the denominator cleanly as $(s + 1000)(s + 4000)$ and apply partial fraction expansion.
+
+## Summary
+
+$i(0.50\text{ ms}) = 250 e^{-0.5} - 200 e^{-2} \approx \mathbf{124.57\text{ mA}}$
+
+## Solution
+
+1. **Transform the circuit into the $s$-domain with initial-condition sources:**
+   Using the series Thévenin $s$-domain models for the inductor ($V_L(s) = sL I(s) - L i(0^-)$) and capacitor ($V_C(s) = \frac{1}{sC}I(s) + \frac{v_C(0^-)}{s}$):
+
+```circuitikz label="Series s-Domain Equivalent Circuit"
+\begin{circuitikz}[american]
+  \ctikzset{sources/symbol/sign rotation=auto}
+  \draw
+    (0, 0) to[V, v={$12/s$}, invert] (0, 3.6)
+    to[short, i={$I(s)$}] (1.3, 3.6)
+    to[R, l=$R$] (3.5, 3.6)
+    to[L, l=$sL$] (5.9, 3.6)
+    to[V, v_={$L i(0^-)$}, invert] (8.5, 3.6)
+    to[C, l={$1/(sC)$}] (8.5, 1.8)
+    to[V, v={$v_C(0^-)/s$}] (8.5, 0)
+    -- (0, 0)
+    (0, 0) node[ground] {};
+\end{circuitikz}
+```
+
+2. **Apply KVL in the $s$-domain and solve for $I(s)$:**
+   $$\left(R + sL + \frac{1}{sC}\right) I(s) = \frac{12}{s} - \frac{v_C(0^-)}{s} + L i(0^-)$$
+   Substituting $R = 50\,\Omega$, $L = 0.01\text{ H}$, $C = 25\times 10^{-6}\text{ F}$ ($1/C = 40{,}000\text{ F}^{-1}$), $v_C(0^-) = 4\text{ V}$, and $i(0^-) = 0.05\text{ A}$:
+   $$\left(50 + 0.01s + \frac{40{,}000}{s}\right) I(s) = \frac{8}{s} + 0.0005$$
+   Multiply both sides by $\dfrac{s}{0.01}$:
+   $$(s^2 + 5000s + 4\times 10^6)\,I(s) = 0.05s + 800$$
+   Factoring the characteristic polynomial gives two real, distinct poles (overdamped):
+   $$I(s) = \frac{0.05s + 800}{(s + 1000)(s + 4000)}$$
+
+3. **Perform partial fraction expansion:**
+   $$I(s) = \frac{A}{s + 1000} + \frac{B}{s + 4000}$$
+   Using the residue (cover-up) method:
+   $$A = \left.\frac{0.05s + 800}{s + 4000}\right|_{s=-1000} = \frac{-50 + 800}{3000} = \frac{750}{3000} = 0.25\text{ A} = 250\text{ mA}$$
+   $$B = \left.\frac{0.05s + 800}{s + 1000}\right|_{s=-4000} = \frac{-200 + 800}{-3000} = \frac{600}{-3000} = -0.20\text{ A} = -200\text{ mA}$$
+
+4. **Invert to the time domain and evaluate at $t = 0.50\text{ ms}$:**
+   $$i(t) = \bigl(250 e^{-1000t} - 200 e^{-4000t}\bigr)\,u(t)\text{ mA}$$
+   Substituting $t = 0.50\times 10^{-3}\text{ s}$ (so $1000t = 0.5$ and $4000t = 2.0$):
+   $$i(0.50\text{ ms}) = 250 e^{-0.5} - 200 e^{-2} \approx 250(0.60653) - 200(0.13534) \approx 151.633 - 27.067 = 124.57\text{ mA}$$
+
+<Plot
+  mode="2d"
+  label="Overdamped Series RLC Current i(t) [mA vs. ms]"
+  xRange={[0, 3.5]}
+  yRange={[0, 150]}
+  caption="Loop current i(t) rises from i(0+) = 50 mA to a peak of 127.2 mA near t = 0.39 ms, passes through 124.6 mA at t = 0.50 ms, and decays to zero as the capacitor charges toward 12 V."
+>
+  <Function fn="x < 0 ? 50 : 250 * Math.exp(-x) - 200 * Math.exp(-4 * x)" color="emerald" width={2.5} />
+  <Point at={[0, 50]} color="sky" size={6} label="i(0+) = 50 mA" />
+  <Point at={[0.5, 124.57]} color="orange" size={7} label="(0.50 ms, 124.6 mA)" />
+  <Asymptote x={0.5} color="slate" width={1} />
+</Plot>
+
+## Pitfalls
+
+The most common $s$-domain mistake is reversing the polarity of the initial-condition sources: the inductor's $L i(0^-)$ source **aids** the initial current direction (subtracted in $sL I(s) - L i(0^-)$), whereas the capacitor's $v_C(0^-)/s$ source **opposes** current entering its positive terminal. **Initial-value sanity check:** $i(0^+) = A + B = 250 - 200 = 50\text{ mA} = i(0^-)$, and $i'(0^+) = -1000(0.25) - 4000(-0.20) = +550\text{ A/s}$, matching $\dfrac{v_L(0^+)}{L} = \dfrac{12 - 50(0.05) - 4}{0.01} = 550\text{ A/s}$ identically.

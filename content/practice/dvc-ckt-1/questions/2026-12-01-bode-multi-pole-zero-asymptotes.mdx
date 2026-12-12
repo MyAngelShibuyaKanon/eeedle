@@ -1,0 +1,87 @@
+---
+id: 2026-12-01-bode-multi-pole-zero-asymptotes
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-12-01
+title: Asymptotic Bode Magnitude Plateau and High-Frequency Phase of a Lead-Lag Amplifier
+difficulty: medium
+tags:
+  - Frequency Response
+  - Bode Plots
+  - Transfer Functions
+  - Poles and Zeros
+maxAttempts: 2
+answer:
+  type: mcq
+  correctId: a
+---
+
+## Prompt
+
+A compensated wideband amplifier has the minimum-phase voltage transfer function:
+
+$$H(s) = 100\,\frac{1 + s/100}{\bigl(1 + s/10^3\bigr)\bigl(1 + s/10^5\bigr)}$$
+
+where $\omega$ is in $\text{rad/s}$. Which statement accurately describes the **asymptotic Bode magnitude** $|H(j\omega)|_{\text{dB}}$ across $10^3 \lt \omega \lt 10^5\text{ rad/s}$ AND the **high-frequency asymptotic phase** $\angle H(j\omega)$ as $\omega \to \infty$?
+
+## Choices
+
+### a
+Flat plateau at **$60\text{ dB}$** ($0\text{ dB/decade}$ slope) over $10^3 \lt \omega \lt 10^5\text{ rad/s}$, rolling off at $-20\text{ dB/decade}$ above $10^5\text{ rad/s}$ with high-frequency phase **$-90^\circ$**.
+
+### b
+Flat plateau at **$40\text{ dB}$** ($0\text{ dB/decade}$ slope) over $10^3 \lt \omega \lt 10^5\text{ rad/s}$, rolling off at $-40\text{ dB/decade}$ above $10^5\text{ rad/s}$ with high-frequency phase **$-180^\circ$**.
+
+### c
+Rising at **$+20\text{ dB/decade}$** from $40\text{ dB}$ up to $80\text{ dB}$ over $10^3 \lt \omega \lt 10^5\text{ rad/s}$, with high-frequency phase **$+90^\circ$**.
+
+### d
+Flat plateau at **$60\text{ dB}$** over $10^3 \lt \omega \lt 10^5\text{ rad/s}$, rolling off at $-40\text{ dB/decade}$ above $10^5\text{ rad/s}$ with high-frequency phase **$-180^\circ$**.
+
+## Hints
+
+### Hint 1
+Convert the DC gain $K = 100$ to decibels ($20\log_{10}(100) = 40\text{ dB}$) and list the corner frequencies in ascending order: one LHP zero at $\omega_z = 10^2\text{ rad/s}$ ($+20\text{ dB/dec}$, $+90^\circ$), followed by two LHP poles at $\omega_{p1} = 10^3\text{ rad/s}$ and $\omega_{p2} = 10^5\text{ rad/s}$ (each contributing $-20\text{ dB/dec}$ and $-90^\circ$).
+
+### Hint 2
+Track the cumulative magnitude gain from $\omega_z = 10^2$ to $\omega_{p1} = 10^3$ (one decade at $+20\text{ dB/dec}$ adds $+20\text{ dB}$), and sum the net number of zeros minus poles ($n_z - n_p = 1 - 2 = -1$) to get both the high-frequency slope and final phase.
+
+## Summary
+
+**Option A** — The Bode magnitude climbs from $40\text{ dB}$ at $\omega_z = 10^2$ to a flat **$60\text{ dB}$** plateau over $10^3 \lt \omega \lt 10^5\text{ rad/s}$, then rolls off at **$-20\text{ dB/decade}$** with high-frequency phase **$-90^\circ$**.
+
+## Solution
+
+1. **Identify DC gain and all corner frequencies (in standard Bode form):**
+   - **DC gain ($\omega \to 0$):** $H(0) = 100 \implies 20\log_{10}(100) = 40\text{ dB}$, initial slope $= 0\text{ dB/dec}$, initial phase $= 0^\circ$.
+   - **Left-half-plane zero at $\omega_z = 10^2\text{ rad/s}$:** adds $+20\text{ dB/dec}$ to slope and $+90^\circ$ total phase.
+   - **First pole at $\omega_{p1} = 10^3\text{ rad/s}$:** adds $-20\text{ dB/dec}$ to slope and $-90^\circ$ total phase.
+   - **Second pole at $\omega_{p2} = 10^5\text{ rad/s}$:** adds $-20\text{ dB/dec}$ to slope and $-90^\circ$ total phase.
+
+2. **Trace the piecewise-linear Bode magnitude across each frequency band:**
+   - $\omega \lt 10^2\text{ rad/s}$: flat at $40\text{ dB}$ ($0\text{ dB/dec}$).
+   - $10^2 \lt \omega \lt 10^3\text{ rad/s}$ (exactly $1$ decade): rises at $+20\text{ dB/dec}$ from $40\text{ dB}$ up to $40 + 20 = 60\text{ dB}$.
+   - $10^3 \lt \omega \lt 10^5\text{ rad/s}$: slope becomes $+20 - 20 = 0\text{ dB/dec}$, creating a **flat $60\text{ dB}$ plateau** ($|H| \approx 1000$).
+   - $\omega \gt 10^5\text{ rad/s}$: the second pole adds $-20\text{ dB/dec}$, so the magnitude rolls off at **$-20\text{ dB/dec}$**.
+
+3. **Determine the high-frequency asymptotic phase ($\omega \to \infty$):**
+   Since there are $n_z = 1$ LHP zero and $n_p = 2$ LHP poles (relative degree $n_p - n_z = 1$):
+   $$\lim_{\omega \to \infty} \angle H(j\omega) = (n_z - n_p)\cdot 90^\circ = (1 - 2)\cdot 90^\circ = -90^\circ$$
+   (In the mid-band plateau near $\omega = 10^4\text{ rad/s}$, the $+90^\circ$ lead from $\omega_z$ and $-90^\circ$ lag from $\omega_{p1}$ nearly cancel, giving $\angle H(j10^4) \approx -0.6^\circ$.)
+
+<Plot
+  mode="2d"
+  label="Exact Bode Magnitude |H(jω)| [dB] vs. log₁₀(ω) [x = log₁₀ ω]"
+  xRange={[1, 7]}
+  yRange={[15, 70]}
+  caption="Exact Bode magnitude (emerald) vs. log₁₀(ω): starts at 40 dB, rises +20 dB across [10², 10³] to a 60 dB plateau over [10³, 10⁵], then rolls off at −20 dB/decade above 10⁵ rad/s."
+>
+  <Function fn="20 * Math.log10(100 * Math.hypot(1, Math.pow(10, x) / 100) / (Math.hypot(1, Math.pow(10, x) / 1000) * Math.hypot(1, Math.pow(10, x) / 1e5)))" color="emerald" width={2.5} />
+  <Point at={[2, 43.0]} color="sky" size={6} label="ω_z = 10² (x = 2)" />
+  <Point at={[3, 57.0]} color="orange" size={6} label="ω_p1 = 10³ (x = 3)" />
+  <Point at={[5, 57.0]} color="rose" size={6} label="ω_p2 = 10⁵ (x = 5)" />
+</Plot>
+
+## Pitfalls
+
+Watch two frequent Bode mistakes: (1) counting only the two poles to conclude a $-40\text{ dB/decade}$ slope and $-180^\circ$ phase (Options B and D), forgetting that the **zero** at $\omega_z = 10^2\text{ rad/s}$ permanently contributes $+20\text{ dB/decade}$ and $+90^\circ$ at all frequencies above $\omega_z$; and (2) forgetting to add the $+20\text{ dB}$ rise accumulated between $\omega_z = 10^2$ and $\omega_{p1} = 10^3$ (leaving the plateau stuck at $40\text{ dB}$ instead of $60\text{ dB}$). **Direct algebraic check:** At $\omega = 10^4\text{ rad/s}$, $|H(j10^4)| \approx 100 \cdot \dfrac{10^4 / 10^2}{(10^4 / 10^3)(1)} = 100 \cdot \dfrac{100}{10} = 1000 = 60\text{ dB}$.

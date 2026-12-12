@@ -1,0 +1,105 @@
+---
+id: 2026-12-11-sallen-key-lpf-q-sensitivity-drift
+course: ckt-2
+unit: 3
+dailyDate: 2026-12-11
+title: Nonlinear Quality-Factor Drift in a High-Q Equal-Component Sallen-Key LPF
+difficulty: hard
+tags:
+  - Active Filters
+  - Sallen-Key
+  - Quality Factor
+  - Stability
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 9.09
+  unit: ""
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+An equal-component second-order **Sallen-Key active low-pass filter** is constructed with an ideal op-amp, $R_1 = R_2 = 10.0\text{ k}\Omega$, $C_1 = C_2 = 10.0\text{ nF}$ ($\omega_0 = 10.0\text{ krad/s}$), and ground-side feedback resistor $R_{f1} = 10.0\text{ k}\Omega$:
+
+```circuitikz label="Equal-Component Sallen-Key Active Low-Pass Filter"
+\begin{circuitikz}[american, scale=0.9]
+  \draw (0, 2.5) node[left] {$v_{\text{in}}$} to[R, l={$R_1 = 10\text{ k}\Omega$}, o-*] (3.3, 2.5) coordinate (Va);
+  \node[below=5pt] at (Va) {$v_a$};
+  \draw (Va) to[R, l={$R_2 = 10\text{ k}\Omega$}, -*] (6.6, 2.5) coordinate (Vb);
+  \node[above=5pt] at (Vb) {$v_b$};
+  \draw (Vb) to[C, l_={$C_2 = 10\text{ nF}$}] (6.6, 0.0) node[ground] {};
+  \draw (Vb) -- ++(1.4, 0) node[op amp, noinv input up, anchor=+] (OA) {};
+  \draw (OA.out) -- ++(0.9, 0) node[circ] (Out) {} to[short, -o] ++(1.0, 0) node[right] {$v_{\text{out}}$};
+  \draw (Va) -- ++(0, 1.9) coordinate (TopL) to[C, l={$C_1 = 10\text{ nF}$}] (TopL -| Out) -- (Out);
+  \draw (OA.-) -- ++(-0.5, 0) -- ++(0, -1.6) node[circ] (Vf) {};
+  \draw (Vf) to[R, l={$R_{f1} = 10\text{ k}\Omega$}] ++(0, -2.1) node[ground] {};
+  \draw (Vf) to[R, l={$R_{f2}$}] (Vf -| Out) -- (Out);
+\end{circuitikz}
+```
+
+The nominal feedback resistor $R_{f2,\text{nom}}$ is first chosen so that the filter achieves a nominal quality factor of **$Q_{\text{nom}} = 5.00$**.
+
+Suppose component tolerance causes **$R_{f2}$ alone to drift upward by $+5.0\%$** above its nominal value $R_{f2,\text{nom}}$ (while $R_1, R_2, C_1, C_2$, and $R_{f1}$ remain exact).
+
+Compute the **exact resulting quality factor $Q'$** (dimensionless) of the filter after this $+5.0\%$ resistor drift.
+
+## Hints
+
+### Hint 1
+For an equal-component Sallen-Key LPF ($R_1 = R_2 = R$, $C_1 = C_2 = C$), nodal analysis gives $H(s) = \dfrac{K\,\omega_0^2}{s^2 + (3 - K)\omega_0 s + \omega_0^2}$, so $Q = \dfrac{1}{3 - K}$ with non-inverting gain $K = 1 + \dfrac{R_{f2}}{R_{f1}}$.
+
+### Hint 2
+Solve for $K_{\text{nom}}$ and $R_{f2,\text{nom}}$ at $Q_{\text{nom}} = 5.00$ first ($K_{\text{nom}} = 2.80$, $R_{f2,\text{nom}} = 18.0\text{ k}\Omega$). Then scale $R_{f2}' = 1.05\,R_{f2,\text{nom}}$, recompute $K' = 1 + R_{f2}'/R_{f1}$, and evaluate $Q' = \dfrac{1}{3 - K'}$ directly (do not linearize!).
+
+## Summary
+
+$R_{f2,\text{nom}} = 18.0\text{ k}\Omega \xrightarrow{+5\%} R_{f2}' = 18.9\text{ k}\Omega \implies K' = 2.89 \implies Q' = \dfrac{1}{3 - 2.89} = \dfrac{100}{11} \approx \mathbf{9.09}$ ($+81.8\%$ jump in $Q$!)
+
+## Solution
+
+1. **Derive the equal-component Sallen-Key LPF transfer function and $Q$ formula:**
+   With $R_1 = R_2 = R$ and $C_1 = C_2 = C$, the ideal op-amp non-inverting stage sets:
+   $$V_{\text{out}}(s) = K\,V_b(s), \qquad K = 1 + \frac{R_{f2}}{R_{f1}}$$
+   At node $v_b$ (zero current into the non-inverting input):
+   $$\frac{V_b - V_a}{R} + sC V_b = 0 \implies V_a = (1 + sRC)\,V_b = \frac{1 + sRC}{K}\,V_{\text{out}}$$
+   Writing KCL at node $v_a$:
+   $$\frac{V_a - V_{\text{in}}}{R} + \frac{V_a - V_b}{R} + sC(V_a - V_{\text{out}}) = 0$$
+   Substituting $V_b = V_{\text{out}}/K$ and $V_a = (1 + sRC)V_{\text{out}}/K$ and multiplying by $R$:
+   $$\Bigl[(1 + sRC)(2 + sRC) - 1 - sRC\,K\Bigr]\frac{V_{\text{out}}}{K} = V_{\text{in}}$$
+   $$H(s) = \frac{V_{\text{out}}(s)}{V_{\text{in}}(s)} = \frac{K / (R^2 C^2)}{s^2 + \dfrac{3 - K}{RC}\,s + \dfrac{1}{R^2 C^2}} = \frac{K\,\omega_0^2}{s^2 + (\omega_0 / Q)\,s + \omega_0^2}$$
+   Matching coefficients gives $\omega_0 = \dfrac{1}{RC} = 10.0\text{ krad/s}$ and the classic Sallen-Key quality factor:
+   $$Q = \frac{1}{3 - K} \qquad (\text{stable only for } K \lt 3)$$
+
+2. **Determine the nominal gain $K_{\text{nom}}$ and feedback resistor $R_{f2,\text{nom}}$:**
+   For $Q_{\text{nom}} = 5.00$:
+   $$3 - K_{\text{nom}} = \frac{1}{Q_{\text{nom}}} = \frac{1}{5.00} = 0.20 \implies K_{\text{nom}} = 2.80\text{ V/V}$$
+   Using $K_{\text{nom}} = 1 + R_{f2,\text{nom}}/R_{f1}$ with $R_{f1} = 10.0\text{ k}\Omega$:
+   $$R_{f2,\text{nom}} = (K_{\text{nom}} - 1)\,R_{f1} = (2.80 - 1)(10.0\text{ k}\Omega) = 18.0\text{ k}\Omega$$
+
+3. **Apply the $+5.0\%$ drift to $R_{f2}$ and compute the exact new $Q'$:**
+   $$R_{f2}' = 1.05\,R_{f2,\text{nom}} = 1.05(18.0\text{ k}\Omega) = 18.90\text{ k}\Omega$$
+   Recomputing the non-inverting gain $K'$:
+   $$K' = 1 + \frac{R_{f2}'}{R_{f1}} = 1 + \frac{18.90\text{ k}\Omega}{10.0\text{ k}\Omega} = 2.89\text{ V/V}$$
+   *(Notice that $K$ only rose by $+3.21\%$, yet the stability margin $3 - K$ shrank almost in half from $0.20$ to $0.11$!)*
+   Evaluating the exact resulting quality factor:
+   $$Q' = \frac{1}{3 - K'} = \frac{1}{3 - 2.89} = \frac{1}{0.11} = \frac{100}{11} \approx 9.091 \approx 9.09$$
+
+<Plot
+  mode="2d"
+  label="Equal-Component Sallen-Key Quality Factor Q vs. Feedback Resistor R_f2 [kΩ]"
+  xRange={[10, 19.6]}
+  yRange={[0, 16]}
+  caption="Exact Q(R_f2) = 1 / (2 − R_f2/10) (emerald) diverges hyperbolically at the instability threshold R_f2 = 20 kΩ (K = 3, rose dashed). A +5% drift from 18.0 kΩ to 18.9 kΩ rockets Q from 5.00 to 9.09 (+81.8%, orange) — far steeper than the first-order tangent-line sensitivity estimate of 7.25 (amber dashed)."
+>
+  <Function fn="x >= 19.8 ? 50 : 1 / (2 - x / 10)" color="emerald" width={2.5} />
+  <Function fn="5 + 2.5 * (x - 18)" color="amber" width={1.8} dashed={true} />
+  <Asymptote x={20} color="rose" width={1.5} />
+  <Point at={[18.0, 5.0]} color="sky" size={6} label="Nominal (18.0 kΩ, Q=5.0)" />
+  <Point at={[18.9, 9.091]} color="orange" size={7} label="Exact +5% (18.9 kΩ, Q=9.09)" />
+  <Point at={[18.9, 7.25]} color="amber" size={5} label="Linearized (7.25)" />
+</Plot>
+
+## Pitfalls
+
+Three classic errors occur on Sallen-Key sensitivity problems: (1) **applying $+5\%$ directly to $K$** ($K' = 1.05 \times 2.80 = 2.94 \implies Q' = 16.67$) instead of to $R_{f2}$ alone (forgetting the constant `$1 +$` in $K = 1 + R_{f2}/R_{f1}$); (2) **using the small-signal differential sensitivity formula** $S_{R_{f2}}^Q = (K - 1)Q = 9.0$, which predicts only $\Delta Q/Q \approx 9 \times 5\% = +45\%$ ($Q_{\text{lin}} = 7.25$) — because $Q(K)$ blows up hyperbolically at $K = 3$, linear sensitivity severely underestimates finite upward drifts near $K = 3$; and (3) assuming $Q$ scales linearly with resistor drift ($1.05 \times 5 = 5.25$). **Practical design check:** Notice that a $+11.1\%$ increase in $R_{f2}$ (to $20.0\text{ k}\Omega$) drives $K = 3$ and turns the filter into a self-sustaining oscillator! That extreme sensitivity is why real high-$Q$ filters avoid equal-component Sallen-Key stages and use unequal-component unity-gain ($K = 1$) or multiple-feedback (MFB) topologies instead.

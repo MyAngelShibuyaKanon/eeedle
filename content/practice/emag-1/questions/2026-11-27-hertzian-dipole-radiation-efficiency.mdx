@@ -1,0 +1,82 @@
+---
+id: 2026-11-27-hertzian-dipole-radiation-efficiency
+course: emag-1
+unit: 3
+dailyDate: 2026-11-27
+title: Radiation Efficiency of an Electrically Short VHF Hertzian Dipole
+difficulty: easy
+tags:
+  - Antennas
+  - Hertzian Dipole
+  - Radiation Resistance
+  - Radiation Efficiency
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 62.19
+  unit: "%"
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+A compact VHF telemetry beacon transmits in free space at frequency $f = 150\text{ MHz}$ using an electrically short **Hertzian dipole** of length $d = 5.0\text{ cm}$ (carrying an approximately uniform sinusoidal current). The conductor has an ohmic loss resistance of $R_{\text{loss}} = 0.30\,\Omega$, and its input reactance is tuned out by a lossless matching network:
+
+```circuitikz label="Equivalent Input Resistance Model of a Tuned Transmitting Antenna"
+\begin{circuitikz}[american, scale=1.0]
+  \draw (0,0) to[sV, l={$V_s$}] (0,2.6)
+        to[short, i={$I_0$}] (1.6,2.6)
+        to[R, l={$R_{\text{loss}} = 0.30\,\Omega$}] (4.4,2.6)
+        to[R, l={$R_{\text{rad}}$}] (7.2,2.6)
+        -- (7.2,0) -- (0,0);
+\end{circuitikz}
+```
+
+Take the speed of light in free space as $c = 3.0\times 10^8\text{ m/s}$ (so $\eta_0 \approx 120\pi\,\Omega$). Compute the antenna's **radiation efficiency $\eta_r$**, expressed as a **percentage ($\%$)**.
+
+## Hints
+
+### Hint 1
+First find the free-space wavelength $\lambda = c / f$ and confirm that $d \ll \lambda$, then evaluate the Hertzian dipole radiation resistance $R_{\text{rad}} = 80\pi^2\!\left(\dfrac{d}{\lambda}\right)^2$.
+
+### Hint 2
+Radiation efficiency is the fraction of accepted input power that actually radiates rather than heating the wire: $\eta_r = \dfrac{R_{\text{rad}}}{R_{\text{rad}} + R_{\text{loss}}}$. Multiply by $100\%$ for the final percentage.
+
+## Summary
+
+$\eta_r = \dfrac{0.4935}{0.4935 + 0.30} \times 100\% \approx \mathbf{62.19\%}$
+
+## Solution
+
+1. **Find the free-space wavelength $\lambda$ and electrical length $d/\lambda$:**
+   $$\lambda = \frac{c}{f} = \frac{3.0\times 10^8\text{ m/s}}{150\times 10^6\text{ Hz}} = 2.00\text{ m}$$
+   Converting $d = 5.0\text{ cm} = 0.050\text{ m}$:
+   $$\frac{d}{\lambda} = \frac{0.050\text{ m}}{2.00\text{ m}} = 0.025 = \frac{1}{40}$$
+   Since $d/\lambda = 0.025 \ll 0.1$, the electrically short Hertzian dipole model applies.
+
+2. **Compute the Hertzian dipole radiation resistance $R_{\text{rad}}$:**
+   For a Hertzian dipole carrying uniform current in free space ($\eta_0 \approx 120\pi\,\Omega$), the total radiated power is $P_r = 40\pi^2(I_0 d / \lambda)^2 = \frac{1}{2} I_0^2 R_{\text{rad}}$, which gives:
+   $$R_{\text{rad}} = 80\pi^2\left(\frac{d}{\lambda}\right)^2 = 80\pi^2(0.025)^2 = 0.05\pi^2 \approx 0.4935\,\Omega$$
+
+3. **Calculate the radiation efficiency $\eta_r$:**
+   Because $R_{\text{loss}}$ and $R_{\text{rad}}$ carry the same feed current $I_0$, the ratio of radiated power to total input power is:
+   $$\eta_r = \frac{P_r}{P_r + P_{\text{loss}}} = \frac{\frac{1}{2}I_0^2 R_{\text{rad}}}{\frac{1}{2}I_0^2 (R_{\text{rad}} + R_{\text{loss}})} = \frac{R_{\text{rad}}}{R_{\text{rad}} + R_{\text{loss}}}$$
+   Substituting $R_{\text{rad}} = 0.4935\,\Omega$ and $R_{\text{loss}} = 0.30\,\Omega$:
+   $$\eta_r = \frac{0.4935}{0.4935 + 0.30} = \frac{0.4935}{0.7935} \approx 0.6219 = 62.19\%$$
+
+<Plot
+  mode="2d"
+  label="Hertzian Dipole Radiation Efficiency (%) vs. Electrical Length d/λ (R_loss = 0.30 Ω)"
+  xRange={[0, 0.1]}
+  yRange={[0, 105]}
+  caption="Because R_rad scales as (d/λ)², radiation efficiency η_r = 100 · R_rad / (R_rad + 0.30) plunges rapidly for ultra-short antennas (dropping to 20.8% at d/λ = 0.01) while passing through 62.2% at our operating point d/λ = 0.025."
+>
+  <Function fn="x < 0 ? 0 : (100 * 80 * Math.PI * Math.PI * x * x) / (80 * Math.PI * Math.PI * x * x + 0.30)" color="emerald" width={2.5} />
+  <Point at={[0.025, 62.19]} color="rose" size={7} label="(0.025, 62.2%)" />
+  <Point at={[0.01, 20.84]} color="sky" size={5} label="(0.01, 20.8%)" />
+  <Asymptote y={100} color="slate" width={1.2} />
+</Plot>
+
+## Pitfalls
+
+Three frequent mistakes arise on short-dipole problems: (1) forgetting to **square** $(d/\lambda)$ or forgetting $\pi^2$ in $R_{\text{rad}} = 80\pi^2(d/\lambda)^2$; (2) using the **triangular-current short dipole** formula $20\pi^2(2\ell/\lambda)^2$ when the prompt explicitly specifies a uniform-current **Hertzian dipole** (which gives $4\times$ smaller $R_{\text{rad}} \approx 0.123\,\Omega$ and only $29.1\%$ efficiency); and (3) reporting the decimal $0.622$ instead of the requested **percentage** $62.19\%$. **Physical sanity check:** Because $R_{\text{rad}} \approx 0.49\,\Omega$ is modestly larger than $R_{\text{loss}} = 0.30\,\Omega$, slightly more than half of the input power radiates—confirming that $\eta_r \approx 62\%$ sits right in the expected range (unlike a half-wave dipole with $R_{\text{rad}} \approx 73\,\Omega$, whose efficiency with the same $0.30\,\Omega$ loss would exceed $99.5\%$!).

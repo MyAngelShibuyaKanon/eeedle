@@ -1,5 +1,6 @@
 import { isSafeSlug, type OgIndex } from "@quertzpage/ui";
 import type { PracticeCoursesCatalog, Question, QuestionManifest } from "./questions";
+import { parseQuestionMdx } from "./questionFormat.mjs";
 
 export interface R2ObjectLike {
   key: string;
@@ -133,6 +134,46 @@ async function fetchJson<T>(r2Key: string, useCache: boolean): Promise<T | null>
   return parsed;
 }
 
+async function fetchText(r2Key: string, useCache: boolean): Promise<string | null> {
+  const cleanKey = r2Key.replace(/^\/+/, "");
+  if (useCache && !import.meta.env.DEV) {
+    const cached = readIsolateCache<string>(cleanKey);
+    if (cached !== undefined) return cached;
+  }
+
+  let text: string | null = null;
+
+  const bucket = getPracticeBucket();
+  if (!import.meta.env.DEV && bucket) {
+    try {
+      const obj = await bucket.get(cleanKey);
+      if (!obj) return null;
+      text = await obj.text();
+    } catch {
+      return null;
+    }
+  } else {
+    const base = import.meta.env.DEV
+      ? "http://localhost:4001"
+      : normalizeHttpsOriginUrl(workerEnv?.PUBLIC_PRACTICE_URL);
+    if (!base) return null;
+    try {
+      const res = await fetch(`${base}/${cleanKey}`, {
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (!res.ok) return null;
+      text = await res.text();
+    } catch {
+      return null;
+    }
+  }
+
+  if (text !== null && useCache && !import.meta.env.DEV) {
+    writeIsolateCache(cleanKey, text);
+  }
+  return text;
+}
+
 export async function getCoursesCatalog(): Promise<PracticeCoursesCatalog> {
   const parsed = await fetchJson<PracticeCoursesCatalog>("_courses.json", true);
   if (!parsed || !Array.isArray(parsed.courses)) {
@@ -173,10 +214,23 @@ export async function getQuestion(course: string, id: string): Promise<Question 
   const cleanCourse = course.replace(/^\/+/, "");
   const cleanId = id.replace(/^\/+/, "");
   if (!isSafeSlug(cleanCourse) || !isSafeSlug(cleanId)) return null;
-  const parsed = await fetchJson<unknown>(
-    `${encodeURIComponent(cleanCourse)}/questions/${encodeURIComponent(cleanId)}.json`,
-    false
-  );
+
+  const keyPrefix = `${encodeURIComponent(cleanCourse)}/questions/${encodeURIComponent(cleanId)}`;
+  const rawMdx = await fetchText(`${keyPrefix}.mdx`, false);
+  if (rawMdx !== null) {
+    try {
+      const parsed = parseQuestionMdx(rawMdx, {
+        fallbackId: cleanId,
+        fallbackCourse: cleanCourse,
+      });
+      return isValidQuestionShape(parsed) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // Fallback to legacy .json during zero-downtime R2 cutover
+  const parsed = await fetchJson<unknown>(`${keyPrefix}.json`, false);
   return isValidQuestionShape(parsed) ? parsed : null;
 }
 

@@ -1,0 +1,88 @@
+---
+id: 2026-12-02-subsea-vlf-plane-wave-attenuation
+course: emag-1
+unit: 3
+dailyDate: 2026-12-02
+title: Transmitted Power Density of a VLF Plane Wave in Seawater
+difficulty: hard
+tags:
+  - Uniform Plane Waves
+  - Good Conductors
+  - Skin Depth
+  - Normal Incidence
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 1.195
+  unit: mW/m²
+  tolerancePct: 2
+---
+
+## Prompt
+
+A maritime very-low-frequency (VLF) beacon transmits a $f = 16\text{ kHz}$ uniform plane wave downward through free space ($\eta_0 = 120\pi \approx 377\,\Omega$, $\mu_0 = 4\pi\times 10^{-7}\text{ H/m}$, $\epsilon_0 = 8.854\times 10^{-12}\text{ F/m}$) at **normal incidence** onto a flat ocean surface ($z = 0$). Just above the water surface in air, the incident time-average power density is:
+
+$$\langle S_i \rangle = 50.0\text{ W/m}^2$$
+
+Model seawater ($z \ge 0$) as a homogeneous, nonmagnetic ($\mu_r = 1$) medium with electrical conductivity $\sigma = 4.0\text{ S/m}$ and relative permittivity $\epsilon_r = 81$.
+
+Accounting for **both** reflection at the air–seawater boundary and exponential ohmic attenuation beneath the surface, compute the **time-average power density $\langle S_t(d) \rangle$** remaining at a submerged receiver depth of **$d = 4.0\text{ m}$**, in **milliwatts per square meter ($\text{mW/m}^2$)**.
+
+## Hints
+
+### Hint 1
+First check the loss tangent $\dfrac{\sigma}{\omega\epsilon}$ at $16\text{ kHz}$ to verify that seawater behaves as a **good conductor**. Then find its attenuation constant $\alpha = \sqrt{\pi f \mu_0 \sigma}$ (so skin depth $\delta = 1/\alpha$) and complex intrinsic impedance $\eta_2 = (1 + j)\sqrt{\dfrac{\pi f \mu_0}{\sigma}} = R_s(1 + j)$.
+
+### Hint 2
+The fraction of incident power crossing the air–water interface is $T_P = 1 - |\Gamma|^2$, where $\Gamma = \dfrac{\eta_2 - \eta_0}{\eta_2 + \eta_0}$ (for $|\eta_2| \ll \eta_0$, this reduces cleanly to $T_P \approx \dfrac{4 R_s}{\eta_0}$). Finally, propagate the transmitted **power** density to depth $d$ using $e^{-2\alpha d}$ (not $e^{-\alpha d}$!).
+
+## Summary
+
+$\langle S_t(4.0\text{ m}) \rangle = (66.62\text{ mW/m}^2)\,e^{-2(0.5027)(4.0)} \approx \mathbf{1.195\text{ mW/m}^2}$
+
+## Solution
+
+1. **Verify the good-conductor regime for seawater at $f = 16\text{ kHz}$:**
+   With $\omega = 2\pi f = 2\pi(16\times 10^3) \approx 1.0053\times 10^5\text{ rad/s}$ and $\epsilon = \epsilon_r \epsilon_0 = 81(8.854\times 10^{-12}) \approx 7.172\times 10^{-10}\text{ F/m}$, the loss tangent is:
+   $$\frac{\sigma}{\omega\epsilon} = \frac{4.0}{(1.0053\times 10^5)(7.172\times 10^{-10})} \approx 5.55\times 10^4 \gg 1$$
+   Seawater is an overwhelming **good conductor** at $16\text{ kHz}$ (conduction current exceeds displacement current by more than four orders of magnitude).
+
+2. **Compute the attenuation constant $\alpha$, skin depth $\delta$, and complex intrinsic impedance $\eta_2$:**
+   $$\alpha = \sqrt{\pi f \mu_0 \sigma} = \sqrt{\pi(16\times 10^3)(4\pi\times 10^{-7})(4.0)} = \sqrt{0.0256\pi^2} = 0.16\pi \approx 0.5027\text{ Np/m}$$
+   $$\delta = \frac{1}{\alpha} = \frac{1}{0.16\pi} \approx 1.989\text{ m}$$
+   The complex intrinsic impedance of a good conductor has phase angle $+45^\circ$:
+   $$\eta_2 = (1 + j)\frac{\alpha}{\sigma} = (1 + j)\frac{0.16\pi}{4.0} = 0.04\pi(1 + j) \approx 0.1257(1 + j)\,\Omega$$
+   So the surface resistance is $R_s = \operatorname{Re}\{\eta_2\} = 0.04\pi \approx 0.1257\,\Omega$ (and $|\eta_2| = \sqrt{2}R_s \approx 0.1777\,\Omega \ll \eta_0$).
+
+3. **Find the transmitted power density just beneath the surface ($z = 0^+$):**
+   At normal incidence from lossless air ($\eta_0 = 120\pi \approx 377.0\,\Omega$) into seawater ($\eta_2 = R_s + j R_s$), the Fresnel reflection coefficient is:
+   $$\Gamma = \frac{\eta_2 - \eta_0}{\eta_2 + \eta_0} = \frac{(R_s - \eta_0) + j R_s}{(R_s + \eta_0) + j R_s}$$
+   Evaluating $|\Gamma|^2$ and subtracting from $1$ gives the exact power transmission fraction:
+   $$T_P = 1 - |\Gamma|^2 = 1 - \frac{(R_s - \eta_0)^2 + R_s^2}{(R_s + \eta_0)^2 + R_s^2} = \frac{4 \eta_0 R_s}{(\eta_0 + R_s)^2 + R_s^2}$$
+   Substituting $\eta_0 = 120\pi\,\Omega$ and $R_s = 0.04\pi\,\Omega$:
+   $$T_P = \frac{4(120\pi)(0.04\pi)}{(120.04\pi)^2 + (0.04\pi)^2} \approx 1.3324\times 10^{-3} \approx \frac{4 R_s}{\eta_0} = \frac{0.16\pi}{120\pi} = \frac{1}{750}$$
+   Over $99.86\%$ of the incident power reflects off the ocean surface! The power density entering the water at $z = 0^+$ is:
+   $$\langle S_t(0^+) \rangle = T_P \langle S_i \rangle = (1.3324\times 10^{-3})(50.0\text{ W/m}^2) = 0.06662\text{ W/m}^2 = 66.62\text{ mW/m}^2$$
+
+4. **Attenuate the transmitted power density to depth $d = 4.0\text{ m}$:**
+   Because both $|\vec{E}|$ and $|\vec{H}|$ decay as $e^{-\alpha z}$, the time-average Poynting power density decays at **twice** the field attenuation rate, $e^{-2\alpha z}$:
+   $$\langle S_t(4.0\text{ m}) \rangle = \langle S_t(0^+) \rangle\,e^{-2\alpha d} = (66.62\text{ mW/m}^2)\,e^{-2(0.50265)(4.0)}$$
+   $$\langle S_t(4.0\text{ m}) \rangle = (66.62\text{ mW/m}^2)\,e^{-4.0212} \approx (66.62)(0.01793) \approx 1.195\text{ mW/m}^2$$
+
+<Plot
+  mode="2d"
+  label="Subsurface VLF Power Density <S_t(z)> [mW/m²] vs. Depth z [m]"
+  xRange={[0, 5.0]}
+  yRange={[-3, 72]}
+  caption="After the air-seawater mismatch reflects 99.87% of the 50 W/m² wave (leaving 66.62 mW/m² at z = 0+), ohmic absorption attenuates power density as exp(-2z/δ): it drops to 1/e² = 13.5% (9.02 mW/m²) at one skin depth δ = 1.99 m and to 1.195 mW/m² at d = 4.0 m."
+>
+  <Function fn="x < 0 ? 66.62 : 66.622 * Math.exp(-1.00531 * x)" color="emerald" width={2.5} />
+  <Point at={[0, 66.62]} color="sky" size={6} label="z = 0+ (66.62 mW/m²)" />
+  <Point at={[1.99, 9.02]} color="amber" size={6} label="z = δ = 1.99 m (9.02 mW/m²)" />
+  <Point at={[4.0, 1.195]} color="rose" size={7} label="z = 4.0 m (1.195 mW/m²)" />
+  <Line from={[4.0, 0]} to={[4.0, 1.195]} color="rose" width={1.5} dashed={true} />
+</Plot>
+
+## Pitfalls
+
+Three classic electromagnetics traps collide in this problem: (1) **using $e^{-\alpha d}$ instead of $e^{-2\alpha d}$ for power** — electric field decays as $e^{-\alpha z}$, so power density $\propto |E|^2$ decays as $e^{-2\alpha z}$ (forgetting the factor of $2$ inflates the answer by $e^{2.01} \approx 7.5\times$ to $8.92\text{ mW/m}^2$); (2) **treating $\eta_2$ as a real number $|\eta_2| = 0.1777\,\Omega$** instead of the complex impedance $R_s(1 + j)$ — this drops $\cos 45^\circ = 1/\sqrt{2}$ in $4\operatorname{Re}\{\eta_2\}/\eta_0$ and overestimates power by $\sqrt{2}\times$ ($1.69\text{ mW/m}^2$); and (3) **forgetting interface reflection entirely** (reporting $896\text{ mW/m}^2$). **Physical sanity check:** Because $d = 4.0\text{ m} \approx 2\delta$, the subsurface power must fall by roughly $e^{-4} \approx 0.0183$ from its $z = 0^+$ value of $66.6\text{ mW/m}^2$, giving $66.6 \times 0.018 \approx 1.2\text{ mW/m}^2$ — confirming why submarine VLF links need megawatt transmitters even at shallow depths!

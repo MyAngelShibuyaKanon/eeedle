@@ -4,6 +4,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { parseQuestionMdx } from "../src/lib/questionFormat.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -92,6 +93,9 @@ function getContentType(filePath) {
       return "image/webp";
     case ".json":
       return "application/json";
+    case ".mdx":
+    case ".md":
+      return "text/markdown; charset=utf-8";
     default:
       return "application/octet-stream";
   }
@@ -113,7 +117,7 @@ function getCacheControl(key) {
   if (key.endsWith("_manifest.json") || key === "_courses.json") {
     return "public, max-age=60, stale-while-revalidate=300";
   }
-  if (key.endsWith(".json")) {
+  if (key.endsWith(".mdx") || key.endsWith(".json")) {
     return "public, max-age=300, stale-while-revalidate=86400";
   }
   return "public, max-age=3600";
@@ -231,13 +235,17 @@ function updateQuestionManifest(courseSlug) {
 
   const questions = [];
   for (const entry of fs.readdirSync(qDir)) {
-    if (!entry.endsWith(".json") || entry === "_manifest.json") continue;
+    if (!entry.endsWith(".mdx")) continue;
     const fullPath = path.join(qDir, entry);
+    const fallbackId = path.basename(entry, ".mdx");
     try {
-      const q = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+      const q = parseQuestionMdx(fs.readFileSync(fullPath, "utf8"), {
+        fallbackId,
+        fallbackCourse: courseSlug,
+      });
       questions.push({
-        id: q.id || path.basename(entry, ".json"),
-        title: q.title || q.id || path.basename(entry, ".json"),
+        id: q.id || fallbackId,
+        title: q.title || q.id || fallbackId,
         unit: typeof q.unit === "number" ? q.unit : 1,
         ...(q.dailyDate ? { dailyDate: q.dailyDate } : {}),
         difficulty: q.difficulty || "medium",
@@ -288,11 +296,12 @@ function collectPracticeFiles() {
         if (entry.name.startsWith(".") || NEVER_SYNC_BASENAMES.has(entry.name)) continue;
 
         const isCatalog = rel === "_courses.json";
-        const isQuestionJson =
-          rel.includes(path.sep + "questions" + path.sep) && entry.name.endsWith(".json");
+        const isQuestionFile =
+          rel.includes(path.sep + "questions" + path.sep) &&
+          (entry.name.endsWith(".mdx") || entry.name === "_manifest.json");
         const isAsset = rel.includes(path.sep + "assets" + path.sep);
 
-        if (isCatalog || isQuestionJson || isAsset) {
+        if (isCatalog || isQuestionFile || isAsset) {
           const key = rel.split(path.sep).join("/");
           if (key.includes("..")) continue;
           files.push({ key, filePath: full });

@@ -1,0 +1,52 @@
+---
+id: 2026-11-21-laplace-final-value-theorem
+course: ckt-2
+unit: 3
+dailyDate: 2026-11-21
+title: Steady-State Output via the Laplace Final Value Theorem
+difficulty: easy
+tags:
+  - Laplace Transform
+  - Final Value Theorem
+  - Steady-State Response
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 6
+  unit: V
+  tolerancePct: 1
+---
+
+## Prompt
+
+A causal linear circuit produces an output voltage whose unilateral Laplace transform is:
+
+$$V_{\text{out}}(s) = \frac{18(s + 4)}{s(s + 2)(s + 6)}\text{ V}\cdot\text{s}$$
+
+Verify whether the Final Value Theorem applies, and compute the **steady-state output voltage** $v_{\text{out}}(\infty) = \lim_{t \to \infty} v_{\text{out}}(t)$ (in **volts, $\text{V}$**).
+
+## Hints
+
+### Hint 1
+First check the poles of $s V_{\text{out}}(s)$: the Final Value Theorem is valid only if **all** poles of $s V_{\text{out}}(s)$ lie strictly in the open left-half $s$-plane ($\operatorname{Re}\{s\} < 0$).
+
+### Hint 2
+Once verified, evaluate $\lim_{s \to 0} s V_{\text{out}}(s)$.
+
+## Summary
+
+$v_{\text{out}}(\infty) = \mathbf{6.0\text{ V}}$
+
+## Solution
+
+1. **Verify the pole condition for the Final Value Theorem:**
+   Multiply by $s$:
+   $$s V_{\text{out}}(s) = \frac{18(s + 4)}{(s + 2)(s + 6)}$$
+   The poles of $s V_{\text{out}}(s)$ are $s = -2$ and $s = -6$. Both lie strictly in the open left-half plane ($\operatorname{Re}\{s\} < 0$), so all transient modes decay exponentially to zero and the Final Value Theorem is valid.
+
+2. **Evaluate the limit as $s \to 0$:**
+   $$v_{\text{out}}(\infty) = \lim_{s \to 0} s V_{\text{out}}(s) = \frac{18(0 + 4)}{(0 + 2)(0 + 6)} = \frac{72}{12} = 6.0\text{ V}$$
+
+## Pitfalls
+
+Never blindly apply $\lim_{s\to 0} sF(s)$ without checking the poles of $sF(s)$ first! For example, if $F(s) = \frac{1}{s^2 + 1}$ (a sinusoid $\sin t$), poles lie on the $j\omega$-axis and the theorem falsely gives $0$ even though $\lim_{t\to\infty}\sin t$ does not exist.

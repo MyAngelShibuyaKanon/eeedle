@@ -1,0 +1,78 @@
+---
+id: 2026-11-28-clt-continuity-correction-trng
+course: engg-stat
+unit: 3
+dailyDate: 2026-11-28
+title: Normal Approximation with Continuity Correction for a Hardware TRNG Bitstream
+difficulty: medium
+tags:
+  - Central Limit Theorem
+  - Continuity Correction
+  - Binomial Distribution
+  - Hypothesis Testing
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 6.68
+  unit: "%"
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+To validate an on-chip hardware True Random Number Generator (TRNG), an engineer captures $n = 100$ independent and identically distributed balanced bits $X_1, \dots, X_{100} \sim \operatorname{Bernoulli}(p = 0.50)$ and counts the total number of `1` bits, $S_{100} = \sum_{i=1}^{100} X_i$.
+
+Using the **Central Limit Theorem with continuity (half-) correction**, estimate the probability $P(S_{100} \ge 58)$ expressed as a **percentage ($\%$)**.
+
+Reference standard normal CDF values $\Phi(z) = P(Z \le z)$:
+- $\Phi(1.40) = 0.9192$
+- $\Phi(1.50) = 0.9332$
+- $\Phi(1.60) = 0.9452$
+- $\Phi(1.70) = 0.9554$
+
+## Hints
+
+### Hint 1
+For $S_{100} \sim \operatorname{Binomial}(n = 100, p = 0.50)$, compute the mean $\mu = np$ and standard deviation $\sigma = \sqrt{np(1 - p)}$ first.
+
+### Hint 2
+Because the discrete integer event $S_{100} \ge 58$ includes the entire unit bar centered at $58$ (spanning $[57.5, 58.5]$), the continuity correction shifts the lower threshold **downward** by $0.5$ to $57.5$: $P(S_{100} \ge 58) \approx P(Y \ge 57.5) = 1 - \Phi\!\left(\dfrac{57.5 - \mu}{\sigma}\right)$.
+
+## Summary
+
+$P(S_{100} \ge 58) \approx 1 - \Phi(1.50) = 0.0668 = \mathbf{6.68\%}$ (exact Binomial value is $6.66\%$)
+
+## Solution
+
+1. **Compute the mean and standard deviation of $S_{100}$:**
+   Each bit $X_i \sim \operatorname{Bernoulli}(0.50)$ has mean $0.50$ and variance $(0.50)(0.50) = 0.25$. Summing $n = 100$ independent bits gives $S_{100} \sim \operatorname{Binomial}(100, 0.50)$ with:
+   $$\mu = np = (100)(0.50) = 50$$
+   $$\sigma = \sqrt{np(1 - p)} = \sqrt{(100)(0.50)(0.50)} = \sqrt{25} = 5.0$$
+
+2. **Apply the continuity (half-) correction for the discrete event $S_{100} \ge 58$:**
+   When approximating an integer-valued histogram by a continuous normal density $Y \sim \mathcal{N}(50, 5^2)$, each integer $k$ occupies the unit interval $[k - 0.5,\, k + 0.5]$. To include the entire bar at $k = 58$ (as well as $59, 60, \dots$), integrate starting at $58 - 0.5 = 57.5$:
+   $$P(S_{100} \ge 58) \approx P(Y \ge 57.5)$$
+
+3. **Standardize and evaluate using $\Phi(z)$:**
+   $$z = \frac{57.5 - \mu}{\sigma} = \frac{57.5 - 50}{5.0} = \frac{7.5}{5.0} = 1.50$$
+   Using $\Phi(1.50) = 0.9332$:
+   $$P(S_{100} \ge 58) \approx 1 - \Phi(1.50) = 1 - 0.9332 = 0.0668 = 6.68\%$$
+
+<Plot
+  mode="2d"
+  label="Normal Approximation to Bin(100, 0.5) with Continuity Correction"
+  xRange={[35, 68]}
+  yRange={[0, 0.095]}
+  caption="Normal PDF N(μ = 50, σ = 5) with the continuity-corrected tail x ≥ 57.5 shaded in orange (area = 6.68%), closely matching the exact discrete Binomial probability 6.66%."
+>
+  <Region fn="x >= 57.5 && y >= 0 && y <= (1 / (5 * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - 50) / 5, 2))" color="orange" opacity={0.35} />
+  <Function fn="(1 / (5 * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - 50) / 5, 2))" color="sky" width={2.5} />
+  <Asymptote x={57.5} color="orange" width={1.5} />
+  <Asymptote x={50} color="slate" width={1} />
+  <Label text="x = 57.5 (z = 1.50)" at={[58.3, 0.065]} color="orange" />
+  <Label text="Area = 6.68%" at={[59.0, 0.015]} color="orange" />
+</Plot>
+
+## Pitfalls
+
+The #1 mistake with continuity correction is shifting in the **wrong direction** (using $58.5 \implies z = 1.70 \implies 4.46\%$, which corresponds to $P(S_{100} \gt 58) = P(S_{100} \ge 59)$) or **omitting** the half-correction completely ($58.0 \implies z = 1.60 \implies 5.48\%$, an $18\%$ relative error!). **Accuracy sanity check:** Summing the exact discrete binomial PMF $\sum_{k=58}^{100} \binom{100}{k} 2^{-100}$ yields $6.66\%$ — showing that the half-correction cuts the approximation error from $1.18$ percentage points down to just $0.02$ percentage points!

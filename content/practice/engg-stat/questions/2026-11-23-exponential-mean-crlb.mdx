@@ -1,0 +1,89 @@
+---
+id: 2026-11-23-exponential-mean-crlb
+course: engg-stat
+unit: 3
+dailyDate: 2026-11-23
+title: Cramér–Rao Efficiency of the Sample Mean for Exponential Lifetimes
+difficulty: easy
+tags:
+  - Point Estimation
+  - Fisher Information
+  - Cramér-Rao Bound
+  - MLE
+maxAttempts: 2
+answer:
+  type: mcq
+  correctId: a
+---
+
+## Prompt
+
+A reliability engineer records $n$ independent and identically distributed (i.i.d.) times-to-failure $X_1, X_2, \dots, X_n$ of an LED driver, modeled by an exponential distribution parameterized by its unknown **mean lifetime** $\theta \gt 0$:
+
+$$f_X(x; \theta) = \frac{1}{\theta} e^{-x/\theta}, \quad x \ge 0$$
+
+Consider the sample-mean estimator $\hat{\Theta} = \bar{X} = \dfrac{1}{n}\sum_{i=1}^{n} X_i$. Which statement regarding $\hat{\Theta}$ and the Cramér–Rao Lower Bound (CRLB) for unbiased estimators of $\theta$ is **correct**?
+
+## Choices
+
+### a
+$\hat{\Theta} = \bar{X}$ is unbiased with $\operatorname{Var}(\hat{\Theta}) = \dfrac{\theta^2}{n}$, and it **attains** the CRLB (so it is an efficient MVUE).
+
+### b
+$\hat{\Theta} = \bar{X}$ is biased for finite $n$, so the unbiased CRLB cannot be applied to it unless $n \to \infty$.
+
+### c
+The Fisher information of $n$ samples is $I_n(\theta) = \dfrac{n}{\theta}$, yielding $\operatorname{CRLB}(\theta) = \dfrac{\theta}{n}$, which $\bar{X}$ fails to achieve.
+
+### d
+Because the samples are identically distributed, the Fisher information does not grow with $n$, so $\operatorname{CRLB}(\theta) = \theta^2$.
+
+## Hints
+
+### Hint 1
+For an exponential random variable with mean $\theta$ (rate $\lambda = 1/\theta$), recall that $E[X_i] = \theta$ and $\operatorname{Var}(X_i) = \theta^2$. Compute $E[\bar{X}]$ and $\operatorname{Var}(\bar{X})$ first.
+
+### Hint 2
+Compute the single-sample Fisher information $I_1(\theta) = -E\!\left[\dfrac{\partial^2}{\partial \theta^2} \ln f_X(X; \theta)\right]$, then use i.i.d. additivity $I_n(\theta) = n I_1(\theta)$ and $\operatorname{CRLB}(\theta) = \dfrac{1}{I_n(\theta)}$.
+
+## Summary
+
+**Option A** — $\hat{\Theta} = \bar{X}$ is unbiased, has $\operatorname{Var}(\bar{X}) = \dfrac{\theta^2}{n}$, and achieves $\operatorname{CRLB}(\theta) = \dfrac{\theta^2}{n}$ for every $n \ge 1$.
+
+## Solution
+
+1. **Verify unbiasedness and variance of $\hat{\Theta} = \bar{X}$:**
+   Each $X_i \sim \operatorname{Exponential}(1/\theta)$ has $E[X_i] = \theta$ and $\operatorname{Var}(X_i) = \theta^2$. By linearity of expectation and independence:
+   $$E[\bar{X}] = \frac{1}{n}\sum_{i=1}^n E[X_i] = \frac{n\theta}{n} = \theta \quad \text{(unbiased)}$$
+   $$\operatorname{Var}(\bar{X}) = \frac{1}{n^2}\sum_{i=1}^n \operatorname{Var}(X_i) = \frac{n\theta^2}{n^2} = \frac{\theta^2}{n}$$
+
+2. **Compute the Fisher information $I_n(\theta)$ and the CRLB:**
+   For a single sample, the log-likelihood is $\ln f_X(x; \theta) = -\ln\theta - \dfrac{x}{\theta}$. Differentiating twice with respect to $\theta$:
+   $$\frac{\partial \ln f_X}{\partial \theta} = -\frac{1}{\theta} + \frac{x}{\theta^2}, \qquad \frac{\partial^2 \ln f_X}{\partial \theta^2} = \frac{1}{\theta^2} - \frac{2x}{\theta^3}$$
+   Taking the negative expectation and using $E[X] = \theta$:
+   $$I_1(\theta) = -E\!\left[\frac{1}{\theta^2} - \frac{2X}{\theta^3}\right] = -\frac{1}{\theta^2} + \frac{2\theta}{\theta^3} = \frac{1}{\theta^2}$$
+   Because $X_1, \dots, X_n$ are i.i.d., Fisher information adds linearly:
+   $$I_n(\theta) = n I_1(\theta) = \frac{n}{\theta^2} \implies \operatorname{CRLB}(\theta) = \frac{1}{I_n(\theta)} = \frac{\theta^2}{n}$$
+
+3. **Compare with $\operatorname{Var}(\bar{X})$ and eliminate the distractors:**
+   Since $\operatorname{Var}(\bar{X}) = \dfrac{\theta^2}{n} = \operatorname{CRLB}(\theta)$, $\bar{X}$ is both the MLE and an **efficient minimum-variance unbiased estimator (MVUE)** for all $n \ge 1$.
+   - **B is false:** It is the reciprocal rate estimator $\hat{\Lambda}_{\text{MLE}} = 1/\bar{X}$ that is biased for finite $n$ (by Jensen's inequality), whereas $\hat{\Theta} = \bar{X}$ is strictly unbiased.
+   - **C is false:** Dimensionally impossible—if $\theta$ has units of hours, $\operatorname{Var}(\hat{\Theta})$ and $\operatorname{CRLB}(\theta)$ must have units of $\text{hours}^2$ ($\theta^2/n$), not hours ($\theta/n$).
+   - **D is false:** Independent observations add Fisher information ($I_n = n I_1$), driving variance down as $1/n$.
+
+<Plot
+  mode="2d"
+  label="CRLB Variance Scaling θ²/n vs. Sample Size n (θ = 10 khr)"
+  xRange={[1, 20]}
+  yRange={[0, 110]}
+  caption="For a mean lifetime θ = 10 khr, Var(X̄) matches the Cramér–Rao Lower Bound 100/n (khr²) at every sample size n, shrinking inversely with n."
+>
+  <Function fn="x < 1 ? 100 : 100 / x" color="sky" width={2.5} />
+  <Point at={[1, 100]} color="rose" size={6} label="n = 1: 100 khr²" />
+  <Point at={[4, 25]} color="emerald" size={6} label="n = 4: 25 khr²" />
+  <Point at={[10, 10]} color="amber" size={6} label="n = 10: 10 khr²" />
+</Plot>
+
+## Pitfalls
+
+A subtle trap in exponential estimation is confusing the **mean** parameter $\theta = 1/\lambda$ with the **rate** parameter $\lambda$: $\hat{\Theta}_{\text{MLE}} = \bar{X}$ is unbiased and attains the CRLB, whereas $\hat{\Lambda}_{\text{MLE}} = 1/\bar{X}$ is biased ($E[1/\bar{X}] = \frac{n}{n-1}\lambda$ for $n \gt 1$) because $g(u) = 1/u$ is nonlinear. **Dimensional sanity check:** Variance always carries the square of the parameter's units, so $\operatorname{CRLB}(\theta) \propto \theta^2 / n$ is immediately distinguishable from $\theta / n$.

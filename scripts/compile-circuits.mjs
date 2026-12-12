@@ -4,6 +4,7 @@ import path from "node:path";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
 import { hashCircuit } from "../packages/ui/src/lib/circuitHash.ts";
+import { parseQuestionMdx } from "../src/lib/questionFormat.mjs";
 
 // Disallow TeX primitives capable of shell execution, macro smuggling, or arbitrary file I/O
 const DANGEROUS_TEX_RE =
@@ -107,7 +108,7 @@ function findPracticeQuestionFiles() {
     for (const fileEntry of fs.readdirSync(qDir, { withFileTypes: true })) {
       if (fileEntry.isSymbolicLink() || !fileEntry.isFile()) continue;
       const file = fileEntry.name;
-      if (!file.endsWith(".json") || file === "_manifest.json") continue;
+      if (!file.endsWith(".mdx")) continue;
       results.push({ course: entry.name, filePath: path.join(qDir, file) });
     }
   }
@@ -155,11 +156,15 @@ function extractCircuitBlocks(content, filePath, labelPrefix = "") {
   return blocks;
 }
 
-function extractPracticeQuestionBlocks(filePath) {
+function extractPracticeQuestionBlocks(filePath, courseSlug) {
   let q;
   try {
-    q = JSON.parse(fs.readFileSync(filePath, "utf8"));
-  } catch {
+    q = parseQuestionMdx(fs.readFileSync(filePath, "utf8"), {
+      fallbackId: path.basename(filePath, ".mdx"),
+      fallbackCourse: courseSlug,
+    });
+  } catch (err) {
+    console.warn(`  ⚠ Skipping unparseable question ${path.relative(ROOT_DIR, filePath)}: ${err.message}`);
     return [];
   }
 
@@ -309,7 +314,7 @@ function buildPracticeCircuits() {
   let errorCount = 0;
 
   for (const { course, filePath } of qFiles) {
-    const blocks = extractPracticeQuestionBlocks(filePath);
+    const blocks = extractPracticeQuestionBlocks(filePath, course);
     if (blocks.length === 0) continue;
 
     const targetDir = path.join(PRACTICE_DIR, course, "assets", "circuits");
@@ -357,7 +362,7 @@ function watchMode() {
   if (fs.existsSync(PRACTICE_DIR)) {
     fs.watch(PRACTICE_DIR, { recursive: true }, (_eventType, filename) => {
       if (!filename) return;
-      if (filename.includes("questions") && filename.endsWith(".json") && !filename.endsWith("_manifest.json")) {
+      if (filename.includes("questions") && filename.endsWith(".mdx")) {
         console.log(`\n↻ Change detected in ${filename}, checking schematics...`);
         buildPracticeCircuits();
       }

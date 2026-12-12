@@ -1,0 +1,63 @@
+---
+id: 2026-12-01-mle-invariance-consistency-bias
+course: engg-stat
+unit: 3
+dailyDate: 2026-12-01
+title: Invariance, Consistency, and Finite-Sample Bias of Maximum Likelihood Estimators
+difficulty: easy
+tags:
+  - Maximum Likelihood
+  - Point Estimation
+  - Invariance Property
+  - Consistency
+maxAttempts: 2
+answer:
+  type: mcq
+  correctId: b
+---
+
+## Prompt
+
+Let $X_1, X_2, \dots, X_n$ be i.i.d. observations from a regular parametric family $f_X(x; \theta)$, and let $\hat{\Theta}_{\text{MLE}}$ denote the Maximum Likelihood Estimator of the unknown scalar parameter $\theta$.
+
+Which statement about **Maximum Likelihood Estimators (MLEs)** is **always true** under standard regularity conditions?
+
+## Choices
+
+### a
+Every MLE is strictly unbiased for every finite sample size $n \ge 1$.
+
+### b
+**Functional Invariance:** If $\hat{\Theta}_{\text{MLE}}$ is the MLE of $\theta$, then for any function $g(\cdot)$, the MLE of the transformed parameter $\psi = g(\theta)$ is $\hat{\Psi}_{\text{MLE}} = g(\hat{\Theta}_{\text{MLE}})$.
+
+### c
+The MLE always incorporates a non-uniform prior PDF $f_\Theta(\theta)$ to weight likely parameter values.
+
+### d
+The MLE of a Gaussian variance $\sigma^2$ (with unknown mean $\mu$) divides the sum of squared deviations by $(n - 1)$.
+
+## Hints
+
+### Hint 1
+Test Option A and Option D against the classic Gaussian variance example: $\hat{\sigma}^2_{\text{MLE}} = \dfrac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2$, whose expectation is $\dfrac{n - 1}{n}\sigma^2 \ne \sigma^2$!
+
+### Hint 2
+Recall the distinction between frequentist MLE (maximizing the likelihood $L(\theta)$ alone) and Bayesian MAP (maximizing $L(\theta) f_\Theta(\theta)$), and check how transforming $\theta \mapsto g(\theta)$ affects the location of the likelihood peak.
+
+## Summary
+
+**Option B** — By the **Invariance Property of MLE**, the MLE of any function $g(\theta)$ is simply $g(\hat{\Theta}_{\text{MLE}})$.
+
+## Solution
+
+1. **Verify the Functional Invariance Property (Option B):**
+   For a one-to-one transformation $\psi = g(\theta)$ with inverse $\theta = g^{-1}(\psi)$, the reparameterized likelihood is $L^*(\psi) = L\bigl(g^{-1}(\psi)\bigr)$, which attains its exact maximum at $\hat{\psi} = g(\hat{\theta}_{\text{MLE}})$. Even when $g$ is many-to-one, maximizing the profile likelihood $\sup_{\{\theta : g(\theta) = \psi\}} L(\theta)$ achieves its global peak at $\hat{\psi} = g(\hat{\theta}_{\text{MLE}})$. For example, if $\hat{\theta}_{\text{MLE}} = \bar{X}$ is the MLE of exponential mean lifetime $\theta$, then $\hat{\lambda}_{\text{MLE}} = 1/\bar{X}$ is immediately the MLE of the failure rate $\lambda = 1/\theta$.
+
+2. **Eliminate the three distractors:**
+   - **A is false:** MLEs are *asymptotically* unbiased and consistent ($n \to \infty$), NOT guaranteed unbiased for finite $n$. Counterexamples include $\hat{\sigma}^2_{\text{MLE}} = \frac{1}{n}\sum (X_i - \bar{X})^2$ for $\mathcal{N}(\mu, \sigma^2)$ and $\hat{\theta}_{\text{MLE}} = \max_i X_i$ for $\operatorname{Uniform}(0, \theta)$.
+   - **C is false:** Incorporating a prior PDF $f_\Theta(\theta)$ defines **Bayesian MAP** estimation, not MLE. MLE treats $\theta$ as a deterministic unknown parameter with no prior distribution (equivalently matching MAP only under a flat uniform prior).
+   - **D is false:** Maximizing the Gaussian log-likelihood over $(\mu, \sigma^2)$ yields $\hat{\sigma}^2_{\text{MLE}} = \dfrac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2$ (dividing by $n$, NOT $n - 1$). Replacing $n$ with $n - 1$ is Bessel's correction for unbiasedness, which departs from the raw MLE.
+
+## Pitfalls
+
+Two classic conceptual confusions in estimation theory: (1) equating **MLE** with **unbiased** (many famous MLEs—including Gaussian variance and exponential failure rate—are biased for finite $n$ yet consistent and asymptotically efficient as $n \to \infty$); and (2) assuming unbiasedness also enjoys functional invariance (it does **not**: $E[\hat{\Theta}] = \theta$ does NOT imply $E[g(\hat{\Theta})] = g(\theta)$ for nonlinear $g$, whereas MLE invariance holds for every $g$!).

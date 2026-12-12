@@ -1,0 +1,91 @@
+---
+id: 2026-12-01-tline-first-voltage-minimum
+course: emag-1
+unit: 3
+dailyDate: 2026-12-01
+title: Distance to the First Voltage Minimum on a Mismatched Dielectric Transmission Line
+difficulty: hard
+tags:
+  - Transmission Lines
+  - Reflection Coefficient
+  - Standing Waves
+  - VSWR
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 12.5
+  unit: cm
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+A lossless $Z_0 = 50\,\Omega$ transmission line filled with a non-magnetic lossless dielectric ($\epsilon_r = 4.0$, $\mu_r = 1.0$) operates at $f = 375\text{ MHz}$ and is terminated in an inductive complex load impedance $Z_L = (50 + j100)\,\Omega$:
+
+```circuitikz label="Mismatched Dielectric Transmission Line Terminated in Z_L"
+\begin{circuitikz}[american]
+  \draw[thick] (0, 2.4) -- (5.6, 2.4);
+  \draw[thick] (0, 0) -- (5.6, 0);
+  \draw[dashed] (5.6, 2.4) -- (5.6, 0);
+  \node at (2.8, 2.85) {$Z_0 = 50\,\Omega,\; \epsilon_r = 4.0,\; f = 375\text{ MHz}$};
+  \draw[<-, thick] (1.6, 1.2) -- (5.3, 1.2) node[midway, above] {$d$ (toward generator)};
+  \node[below] at (5.6, -0.25) {$d = 0$};
+  \draw (5.6, 2.4) to[short, *-] (7.0, 2.4)
+        to[R, l={$50\,\Omega$}] (7.0, 1.2)
+        to[L, l={$j100\,\Omega$}] (7.0, 0) -- (5.6, 0);
+\end{circuitikz}
+```
+
+Take $c = 3.0\times 10^8\text{ m/s}$. Compute the **shortest distance $d_{\min}$ from the load** (moving toward the generator) to the **first voltage standing-wave minimum**, in **centimeters ($\text{cm}$)**.
+
+## Hints
+
+### Hint 1
+First find the guided wavelength $\lambda = \dfrac{c / \sqrt{\epsilon_r}}{f}$ inside the dielectric, and compute the load reflection coefficient in polar form: $\Gamma_L = \dfrac{Z_L - Z_0}{Z_L + Z_0} = |\Gamma_L| e^{j\theta_\Gamma}$.
+
+### Hint 2
+Along a lossless line, the voltage magnitude is $|V(d)| = |V^+|\,\bigl|1 + |\Gamma_L| e^{j(\theta_\Gamma - 2\beta d)}\bigr|$. A voltage **minimum** occurs when $\theta_\Gamma - 2\beta d_{\min} = -\pi$ (or equivalently, $\lambda/4$ past the first voltage maximum at $2\beta d_{\max} = \theta_\Gamma$).
+
+## Summary
+
+$d_{\min} = \dfrac{5\lambda}{16} = \mathbf{12.50\text{ cm}}$ from the load (with $\Gamma_L = \dfrac{1}{\sqrt{2}}\angle +45^\circ$, $\lambda = 40.0\text{ cm}$, and $\text{VSWR} \approx 5.83$)
+
+## Solution
+
+1. **Find the guided wavelength $\lambda$ inside the dielectric line:**
+   With $\epsilon_r = 4.0$ and $\mu_r = 1.0$, the phase velocity is:
+   $$u_p = \frac{c}{\sqrt{\epsilon_r}} = \frac{3.0\times 10^8\text{ m/s}}{\sqrt{4.0}} = 1.5\times 10^8\text{ m/s}$$
+   At $f = 375\text{ MHz} = 3.75\times 10^8\text{ Hz}$:
+   $$\lambda = \frac{u_p}{f} = \frac{1.5\times 10^8\text{ m/s}}{3.75\times 10^8\text{ Hz}} = 0.40\text{ m} = 40.0\text{ cm}$$
+
+2. **Compute the load reflection coefficient $\Gamma_L$ in polar form:**
+   Normalizing $z_L = Z_L / Z_0 = 1 + j2$:
+   $$\Gamma_L = \frac{z_L - 1}{z_L + 1} = \frac{(1 + j2) - 1}{(1 + j2) + 1} = \frac{j2}{2 + j2} = \frac{j}{1 + j}$$
+   Multiplying numerator and denominator by $(1 - j)$:
+   $$\Gamma_L = \frac{j(1 - j)}{1^2 + 1^2} = \frac{1 + j}{2} = \frac{1}{\sqrt{2}}\,e^{+j\pi/4} \implies |\Gamma_L| = \frac{1}{\sqrt{2}} \approx 0.7071, \quad \theta_\Gamma = +\frac{\pi}{4}\;(+45^\circ)$$
+
+3. **Locate the first voltage minimum ($d_{\min} \gt 0$):**
+   At distance $d$ from the load toward the generator, the voltage phasor is $V(d) = V^+ e^{j\beta d}\bigl(1 + |\Gamma_L| e^{j(\theta_\Gamma - 2\beta d)}\bigr)$.
+   - A **voltage maximum** occurs when the reflected wave adds in phase ($\theta_\Gamma - 2\beta d_{\max} = 0$):
+     $$d_{\max} = \frac{\theta_\Gamma}{2\beta} = \frac{\pi/4}{4\pi/\lambda} = \frac{\lambda}{16} = \frac{40.0\text{ cm}}{16} = 2.50\text{ cm}$$
+   - A **voltage minimum** occurs when the reflected wave cancels destructively ($\theta_\Gamma - 2\beta d_{\min} = -\pi$), which lies exactly $\lambda/4$ past $d_{\max}$:
+     $$2\beta d_{\min} = \theta_\Gamma + \pi = \frac{\pi}{4} + \pi = \frac{5\pi}{4} \implies d_{\min} = \frac{5\pi/4}{4\pi/\lambda} = \frac{5\lambda}{16}$$
+   Substituting $\lambda = 40.0\text{ cm}$:
+   $$d_{\min} = \frac{5}{16}(40.0\text{ cm}) = 12.50\text{ cm}$$
+
+<Plot
+  mode="2d"
+  label="Normalized Voltage Standing-Wave Envelope |V(d)| / |V⁺| vs. Distance d [cm]"
+  xRange={[0, 26]}
+  yRange={[0, 1.95]}
+  caption="Moving away from the inductive load (d = 0), |V(d)|/|V⁺| hits its first maximum (1 + 1/√2 ≈ 1.707) at d_max = 2.50 cm and its first minimum (1 − 1/√2 ≈ 0.293) at d_min = 12.50 cm, giving VSWR = 5.83."
+>
+  <Function fn="x < 0 ? 1.581 : Math.hypot(1 + 0.5*Math.cos(-4*Math.PI*x/40) - 0.5*Math.sin(-4*Math.PI*x/40), 0.5*Math.sin(-4*Math.PI*x/40) + 0.5*Math.cos(-4*Math.PI*x/40))" color="sky" width={2.5} />
+  <Point at={[2.5, 1.707]} color="emerald" size={6} label="First Max (2.5 cm)" />
+  <Point at={[12.5, 0.293]} color="orange" size={7} label="First Min (12.5 cm)" />
+  <Point at={[22.5, 1.707]} color="emerald" size={5} label="Second Max (22.5 cm)" />
+</Plot>
+
+## Pitfalls
+
+Three high-frequency pitfalls: (1) forgetting $\sqrt{\epsilon_r} = 2$ and using free-space $\lambda_0 = 80\text{ cm}$ (doubling the answer to $25.0\text{ cm}$); (2) forgetting the factor of **$2$** in $e^{-j2\beta d}$ (remember the round-trip phase of the reflected wave changes at **$2\beta$**, so maxima and minima repeat every $\lambda/2$, NOT every $\lambda$!); and (3) reporting the first voltage **maximum** ($d_{\max} = 2.50\text{ cm}$) instead of the first **minimum** ($d_{\min} = 12.50\text{ cm}$). **Smith-chart sanity check:** Because $Z_L$ is inductive ($\operatorname{Im}\{Z_L\} \gt 0$), $\Gamma_L$ lies in the upper half of the Smith chart ($+45^\circ$); rotating clockwise (toward the generator) crosses the positive real axis ($V_{\max}$) first at $\lambda/16$, then sweeps another $\lambda/4$ to the negative real axis ($V_{\min}$) at $5\lambda/16 = 12.5\text{ cm}$!

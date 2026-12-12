@@ -1,0 +1,91 @@
+---
+id: 2026-12-07-type-ii-error-power-radar-detector
+course: engg-stat
+unit: 3
+dailyDate: 2026-12-07
+title: Type II Error and Detection Power of a Coherent Pulsed Radar Integrator
+difficulty: medium
+tags:
+  - Hypothesis Testing
+  - Statistical Power
+  - Type II Error
+  - Z-Test
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 0.9123
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+A coherent pulsed radar receiver averages $n = 16$ independent baseband samples $X_1, \dots, X_{16} \sim \mathcal{N}(\mu, \sigma^2)$ with known thermal noise standard deviation $\sigma = 4.0\text{ mV}$ to decide between two hypotheses:
+
+- **Null hypothesis $H_0$ (noise only):** $\mu = 0\text{ mV}$
+- **Alternative hypothesis $H_1$ (target echo present):** $\mu = 3.0\text{ mV}$
+
+The detector declares a target present (rejects $H_0$) whenever the sample mean exceeds a fixed threshold, $\bar{X}_{16} \gt \tau$. The threshold $\tau$ is calibrated to achieve a **false-alarm probability (Type I error rate)** of $\alpha = 0.05$.
+
+Using the reference standard normal CDF values below, compute the detector's **statistical power** $1 - \beta = P(\text{reject } H_0 \mid H_1)$ (enter as a decimal between `0` and `1`):
+
+- $\Phi(1.040) = 0.8508$
+- $\Phi(1.355) = 0.9123$
+- $\Phi(1.645) = 0.9500$
+- $\Phi(1.960) = 0.9750$
+
+## Hints
+
+### Hint 1
+First find the distribution of the averaged output $\bar{X}_{16}$ under $H_0$ and $H_1$: both have the exact same standard error $\text{SE} = \dfrac{\sigma}{\sqrt{16}} = 1.0\text{ mV}$, shifted from $\mu_0 = 0$ to $\mu_1 = 3.0\text{ mV}$.
+
+### Hint 2
+Use $\alpha = P(\bar{X}_{16} \gt \tau \mid H_0) = 0.05$ to solve for $\tau = \mu_0 + z_{0.05}\,\text{SE}$, then evaluate the upper-tail detection probability $1 - \beta = P(\bar{X}_{16} \gt \tau \mid H_1) = 1 - \Phi\!\left(\dfrac{\tau - \mu_1}{\text{SE}}\right) = \Phi\!\left(\dfrac{\mu_1 - \tau}{\text{SE}}\right)$.
+
+## Summary
+
+$\tau = 1.645\text{ mV} \implies \text{Power} = 1 - \beta = \Phi(1.355) = \mathbf{0.9123}$ ($91.23\%$, missed-detection rate $\beta = 8.77\%$)
+
+## Solution
+
+1. **Find the sampling distribution of $\bar{X}_{16}$ under both hypotheses:**
+   With $n = 16$ independent samples and $\sigma = 4.0\text{ mV}$, the standard error is:
+   $$\text{SE} = \frac{\sigma}{\sqrt{n}} = \frac{4.0\text{ mV}}{\sqrt{16}} = 1.0\text{ mV}$$
+   Therefore:
+   $$\bar{X}_{16} \mid H_0 \sim \mathcal{N}(0,\, 1.0^2) \qquad \text{and} \qquad \bar{X}_{16} \mid H_1 \sim \mathcal{N}(3.0,\, 1.0^2)$$
+
+2. **Calibrate the decision threshold $\tau$ for false-alarm rate $\alpha = 0.05$:**
+   Because this is an upper-tailed test (reject $H_0$ when $\bar{X}_{16} \gt \tau$):
+   $$\alpha = P(\bar{X}_{16} \gt \tau \mid H_0) = 1 - \Phi\!\left(\frac{\tau - 0}{1.0}\right) = 0.05 \implies \Phi(\tau) = 0.9500$$
+   From the reference table, $\Phi(1.645) = 0.9500$, so:
+   $$\tau = 1.645\text{ mV}$$
+
+3. **Compute the Type II error rate $\beta$ and detection power $1 - \beta$ under $H_1$:**
+   A **Type II error** (missed detection) occurs when the target is present ($H_1$) yet $\bar{X}_{16} \le \tau$:
+   $$\beta = P(\bar{X}_{16} \le 1.645 \mid H_1) = \Phi\!\left(\frac{1.645 - 3.0}{1.0}\right) = \Phi(-1.355) = 1 - \Phi(1.355)$$
+   The **detection power** is the complement $1 - \beta$:
+   $$\text{Power} = 1 - \beta = P(\bar{X}_{16} \gt 1.645 \mid H_1) = 1 - \bigl(1 - \Phi(1.355)\bigr) = \Phi(1.355) = 0.9123$$
+   *(Equivalently, $\beta = 1 - 0.9123 = 0.0877$, meaning the radar detects the target $91.23\%$ of the time and misses it $8.77\%$ of the time.)*
+
+<Plot
+  mode="2d"
+  label="Radar Integrator Distributions Under H₀ (Noise) vs. H₁ (Target Echo)"
+  xRange={[-3.2, 6.4]}
+  yRange={[-0.02, 0.45]}
+  caption="Under H₀ (sky), the rose right tail beyond τ = 1.645 mV has area α = 0.05 (false alarm). Under H₁ (emerald), the shaded emerald area beyond τ equals the detection power 1 − β = 0.9123, while the amber left tail is β = 0.0877."
+>
+  <Region fn="x >= 1.645 && y >= 0 && y <= 0.3989423 * Math.exp(-0.5 * (x - 3) * (x - 3))" color="emerald" opacity={0.22} />
+  <Region fn="x <= 1.645 && y >= 0 && y <= 0.3989423 * Math.exp(-0.5 * (x - 3) * (x - 3))" color="amber" opacity={0.35} />
+  <Region fn="x >= 1.645 && y >= 0 && y <= 0.3989423 * Math.exp(-0.5 * x * x)" color="rose" opacity={0.45} />
+  <Function fn="0.3989423 * Math.exp(-0.5 * x * x)" color="sky" width={2.4} />
+  <Function fn="0.3989423 * Math.exp(-0.5 * (x - 3) * (x - 3))" color="emerald" width={2.4} />
+  <Asymptote x={1.645} color="rose" width={2} />
+  <Label text="H₀: N(0, 1)" at={[-1.4, 0.405]} color="sky" />
+  <Label text="H₁: N(3, 1)" at={[2.3, 0.405]} color="emerald" />
+  <Label text="τ = 1.645 mV" at={[1.75, 0.33]} color="rose" />
+  <Label text="Power = 0.9123" at={[3.1, 0.14]} color="emerald" />
+  <Label text="β = 0.0877" at={[0.05, 0.05]} color="amber" />
+</Plot>
+
+## Pitfalls
+
+Three common pitfalls arise on radar/hypothesis-power calculations: (1) **reporting $\beta = 0.0877$ instead of power $1 - \beta = 0.9123$**; (2) **using the two-sided critical value $z_{0.025} = 1.960$ instead of the one-sided $z_{0.05} = 1.645$**, which shifts $\tau$ to $1.960\text{ mV}$ and drops power to $\Phi(1.040) = 0.8508$; and (3) **forgetting coherent averaging ($	ext{SE} = \sigma/\sqrt{n}$)** — without dividing by $\sqrt{16} = 4$, the SNR would be $4\times$ worse and detection power would plummet. **Sanity check:** Notice the compact SNR identity $\text{Power} = \Phi\!\left(\dfrac{\mu_1 - \mu_0}{\sigma/\sqrt{n}} - z_\alpha\right) = \Phi(3.0 - 1.645) = \Phi(1.355) = 0.9123$ — increasing $n$ or signal amplitude $\mu_1$ increases power monotonically toward $1$!

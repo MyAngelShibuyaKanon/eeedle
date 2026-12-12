@@ -8,6 +8,7 @@ import rehypeKatex from "rehype-katex";
 import remarkCircuit from "../packages/ui/src/lib/remarkCircuit.ts";
 import remarkMdxSecurity from "../packages/ui/src/lib/mdxSecurity.ts";
 import { hashCircuit } from "../packages/ui/src/lib/circuitHash.ts";
+import { parseQuestionMdx } from "../src/lib/questionFormat.mjs";
 
 const ROOT_DIR = process.cwd();
 const PRACTICE_DIR = path.join(ROOT_DIR, "content", "practice");
@@ -361,10 +362,10 @@ async function validateMdxSnippet(source, label, courseSlug = null) {
   return errors;
 }
 
-function checkPrivacyLeaks(rawJsonText, label) {
+function checkPrivacyLeaks(rawText, label) {
   const hits = [];
   for (const rule of LEAK_PATTERNS) {
-    const m = rawJsonText.match(rule.re);
+    const m = rawText.match(rule.re);
     if (m) {
       hits.push(`${label}: privacy leak-guard triggered [${rule.name}] near "${m[0]}"`);
     }
@@ -375,16 +376,19 @@ function checkPrivacyLeaks(rawJsonText, label) {
 async function validateQuestionFile(courseSlug, filePath) {
   const errors = [];
   const fileName = path.basename(filePath);
-  const expectedId = path.basename(fileName, ".json");
+  const expectedId = path.basename(fileName, ".mdx");
   const rawText = fs.readFileSync(filePath, "utf8");
 
   errors.push(...checkPrivacyLeaks(rawText, fileName));
 
   let q;
   try {
-    q = JSON.parse(rawText);
+    q = parseQuestionMdx(rawText, {
+      fallbackId: expectedId,
+      fallbackCourse: courseSlug,
+    });
   } catch (err) {
-    return { errors: [`Invalid JSON: ${err.message}`], question: null };
+    return { errors: [...errors, `Invalid question MDX: ${err.message}`], question: null };
   }
 
   if (typeof q.id !== "string" || q.id !== expectedId) {
@@ -510,7 +514,16 @@ async function main() {
     const seenDailyDates = new Map();
 
     for (const file of fs.readdirSync(qDir).sort()) {
-      if (!file.endsWith(".json") || file === "_manifest.json") continue;
+      if (file === "_manifest.json") continue;
+      if (file.endsWith(".json")) {
+        totalErrors++;
+        console.error(`✗ content/practice/${courseSlug}/questions/${file}:`);
+        console.error(
+          `    - Legacy JSON question files are deprecated — author questions as .mdx (see docs/QUESTION_WRITING_GUIDE.md)`
+        );
+        continue;
+      }
+      if (!file.endsWith(".mdx")) continue;
       totalChecked++;
       const fullPath = path.join(qDir, file);
       const { errors, question } = await validateQuestionFile(courseSlug, fullPath);

@@ -1,0 +1,104 @@
+---
+id: 2026-11-25-rlc-bandpass-pulse-response
+course: ckt-2
+unit: 3
+dailyDate: 2026-11-25
+title: Post-Pulse Undershoot of a Series RLC Bandpass Network via s-Domain Analysis
+difficulty: hard
+tags:
+  - Laplace Transform
+  - Transfer Functions
+  - Pulse Response
+  - Series RLC
+maxAttempts: 4
+answer:
+  type: numeric
+  value: -3.04
+  unit: V
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+The initially relaxed series $RLC$ network below ($i(0^-) = 0$, $v_C(0^-) = 0$) has component values $R = 100\,\Omega$, $L = 20\text{ mH}$, and $C = 12.5\,\mu\text{F}$:
+
+```circuitikz label="Series RLC Bandpass Network"
+\begin{circuitikz}[american]
+  \draw (0, 0) to[V, l={$v_{\text{in}}(t)$}, invert] (0, 2.8)
+        to[short, i={$i(t)$}] (1.3, 2.8)
+        to[L, l={$L = 20\text{ mH}$}] (3.9, 2.8)
+        to[C, l={$C = 12.5\,\mu\text{F}$}] (6.5, 2.8) coordinate (topR)
+        to[R, l_={$R = 100\,\Omega$}] (6.5, 0) -- (0, 0);
+  \draw (topR) to[short, *-o] (7.8, 2.8) node[right] {$+$};
+  \draw (6.5, 0) to[short, *-o] (7.8, 0) node[right] {$-$};
+  \node at (7.9, 1.4) {$v_R(t)$};
+  \draw (0, 0) node[ground] {};
+\end{circuitikz}
+```
+
+At $t = 0$, the input source applies a single **rectangular voltage pulse** of amplitude $V_0 = 15\text{ V}$ and duration $T = 0.5\text{ ms}$:
+
+$$v_{\text{in}}(t) = 15\bigl[u(t) - u(t - 0.5\text{ ms})\bigr]\text{ V}$$
+
+Using the $s$-domain transfer function $H(s) = V_R(s)/V_{\text{in}}(s)$ and the Laplace time-shifting property, compute the resistor voltage **$v_R(t)$ at $t = 1.0\text{ ms}$** (after the pulse has ended) in **volts ($\text{V}$)**. Include the sign.
+
+## Hints
+
+### Hint 1
+Derive the voltage-divider transfer function $H(s) = \dfrac{R}{R + sL + 1/(sC)} = \dfrac{(R/L)s}{s^2 + (R/L)s + 1/(LC)}$ and factor the denominator into two clean real poles.
+
+### Hint 2
+Because $V_{\text{in}}(s) = \dfrac{15}{s}(1 - e^{-0.0005 s})$, the factor of $s$ in the numerator of $H(s)$ cancels the $1/s$ of the step! Invert the step response $y_u(t)$ via partial fractions, then form $v_R(t) = y_u(t) - y_u(t - 0.5\text{ ms})$ for $t \ge 0.5\text{ ms}$.
+
+## Summary
+
+$v_R(1.0\text{ ms}) = 25(e^{-1} - e^{-4}) - 25(e^{-0.5} - e^{-2}) \approx \mathbf{-3.04\text{ V}}$ (negative undershoot)
+
+## Solution
+
+1. **Derive the $s$-domain transfer function $H(s) = V_R(s) / V_{\text{in}}(s)$:**
+   With zero initial energy, the impedances are $Z_L(s) = sL$, $Z_C(s) = 1/(sC)$, and $Z_R(s) = R$. Voltage division gives:
+   $$H(s) = \frac{R}{sL + R + \dfrac{1}{sC}} = \frac{(R/L)s}{s^2 + (R/L)s + \dfrac{1}{LC}}$$
+   Substitute $R = 100\,\Omega$, $L = 20\times 10^{-3}\text{ H}$, and $C = 12.5\times 10^{-6}\text{ F}$:
+   $$\frac{R}{L} = \frac{100}{0.02} = 5000\text{ s}^{-1}, \qquad \frac{1}{LC} = \frac{1}{(0.02)(12.5\times 10^{-6})} = 4\times 10^6\text{ s}^{-2}$$
+   Factoring the overdamped denominator ($s^2 + 5000s + 4\times 10^6 = (s + 1000)(s + 4000)$):
+   $$H(s) = \frac{5000s}{(s + 1000)(s + 4000)}$$
+
+2. **Transform the rectangular pulse and find the scaled step response $Y_u(s)$:**
+   The Laplace transform of $v_{\text{in}}(t) = 15[u(t) - u(t - T)]$ with $T = 0.5\times 10^{-3}\text{ s}$ is:
+   $$V_{\text{in}}(s) = \frac{15}{s}\bigl(1 - e^{-0.0005 s}\bigr)$$
+   Multiplying by $H(s)$, the zero at the origin cancels $1/s$ cleanly:
+   $$V_R(s) = H(s)V_{\text{in}}(s) = \underbrace{\frac{75{,}000}{(s + 1000)(s + 4000)}}_{Y_u(s)}\bigl(1 - e^{-0.0005 s}\bigr)$$
+
+3. **Perform partial fraction expansion on $Y_u(s)$:**
+   $$Y_u(s) = \frac{A}{s + 1000} + \frac{B}{s + 4000}$$
+   Using Heaviside cover-up:
+   $$A = \left.\frac{75{,}000}{s + 4000}\right|_{s = -1000} = \frac{75{,}000}{3000} = 25, \qquad B = \left.\frac{75{,}000}{s + 1000}\right|_{s = -4000} = \frac{75{,}000}{-3000} = -25$$
+   Inverting to the time domain gives the response to a $15\text{ V}$ step:
+   $$y_u(t) = 25\bigl(e^{-1000t} - e^{-4000t}\bigr)u(t)\text{ V}$$
+
+4. **Apply the time-shifting property and evaluate at $t = 1.0\text{ ms}$:**
+   Since $e^{-Ts}Y_u(s) \leftrightarrow y_u(t - T)u(t - T)$, the complete pulse response is:
+   $$v_R(t) = 25\bigl(e^{-1000t} - e^{-4000t}\bigr)u(t) - 25\bigl(e^{-1000(t - T)} - e^{-4000(t - T)}\bigr)u(t - T)$$
+   At $t = 1.0\text{ ms} \gt T = 0.5\text{ ms}$, both unit steps equal $1$ ($1000t = 1$, $4000t = 4$, $1000(t - T) = 0.5$, $4000(t - T) = 2$):
+   $$y_u(1.0\text{ ms}) = 25\bigl(e^{-1} - e^{-4}\bigr) = 25(0.36788 - 0.01832) = 8.739\text{ V}$$
+   $$y_u(0.5\text{ ms}) = 25\bigl(e^{-0.5} - e^{-2}\bigr) = 25(0.60653 - 0.13534) = 11.780\text{ V}$$
+   $$v_R(1.0\text{ ms}) = 8.739\text{ V} - 11.780\text{ V} = -3.041\text{ V} \approx -3.04\text{ V}$$
+
+<Plot
+  mode="2d"
+  label="Resistor Voltage vR(t) [V] vs. Time t [ms]"
+  xRange={[-0.2, 2.5]}
+  yRange={[-5, 14]}
+  caption="Complete pulse response vR(t) (emerald) compared with the unshifted step response yu(t) (sky dashed). When the 15 V pulse turns off at t = 0.5 ms, the charged capacitor drives reverse current through R and L, producing a negative undershoot passing through (1.0 ms, -3.04 V)."
+>
+  <Function fn="x < 0 ? 0 : 25 * (Math.exp(-x) - Math.exp(-4 * x))" color="sky" width={1.5} dashed={true} />
+  <Function fn="x < 0 ? 0 : (x <= 0.5 ? 25 * (Math.exp(-x) - Math.exp(-4 * x)) : 25 * (Math.exp(-x) - Math.exp(-4 * x)) - 25 * (Math.exp(-(x - 0.5)) - Math.exp(-4 * (x - 0.5))))" color="emerald" width={2.5} />
+  <Line from={[0.5, -5]} to={[0.5, 14]} color="amber" width={1.5} dashed={true} />
+  <Point at={[0.5, 11.78]} color="amber" size={6} label="Pulse off (0.5, 11.78)" />
+  <Point at={[1.0, -3.04]} color="rose" size={7} label="(1.0 ms, -3.04 V)" />
+</Plot>
+
+## Pitfalls
+
+Two major errors show up in pulse-response problems: (1) forgetting the shifted negative step $-y_u(t - T)u(t - T)$ once $t \gt T$ (reporting $+8.74\text{ V}$, which is the response to a permanent $15\text{ V}$ step!); and (2) forgetting to shift the exponent argument from $t$ to $(t - T)$ inside the second term. **Physical sanity check:** Why is $v_R(1.0\text{ ms})$ negative? Because the series capacitor blocks DC, $H(0) = 0$, which forces the total net area under the resistor voltage waveform to be zero ($\int_0^\infty v_R(t)\,dt = R\int_0^\infty i(t)\,dt = R\,[q_C(\infty) - q_C(0)] = 0$). Any positive current pulse that charges $C$ during $0 \lt t \lt 0.5\text{ ms}$ must therefore be followed by an equal-area **negative** discharge current after the input returns to $0\text{ V}$!

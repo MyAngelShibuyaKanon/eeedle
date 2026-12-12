@@ -1,0 +1,111 @@
+---
+id: 2026-11-24-active-loaded-degenerated-cs
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-11-24
+title: Voltage Gain of a Source-Degenerated NMOS CS Stage with PMOS Active Load
+difficulty: hard
+tags:
+  - Small-Signal Analysis
+  - Common-Source Amplifier
+  - Active Load
+  - Source Degeneration
+maxAttempts: 4
+answer:
+  type: numeric
+  value: -30.65
+  unit: V/V
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+Consider the integrated-circuit NMOS common-source amplifier $M_1$ with unbypassed source degeneration resistor $R_S = 500\,\Omega$, biased at $I_D = 0.50\text{ mA}$ by a matched PMOS current-mirror active load ($M_2, M_3$):
+
+```circuitikz label="Source-Degenerated NMOS CS Amplifier with PMOS Active Load"
+\begin{circuitikz}[american]
+  \ctikzset{tripoles/mos style/arrows, tripoles/pmos style/nocircle}
+  \draw (-3.4, 2.0) node[pmos, xscale=-1] (M3) {};
+  \node[left] at (-4.0, 2.0) {$M_3$};
+  \draw (0, 2.0) node[pmos] (M2) {};
+  \node[right] at (0.55, 2.0) {$M_2$};
+  \draw (0, -0.8) node[nmos] (M1) {};
+  \node[right] at (0.55, -0.8) {$M_1$};
+  \draw (-3.4, 3.4) node[vcc] {$V_{DD}$} -- (M3.S);
+  \draw (0, 3.4) node[vcc] {$V_{DD}$} -- (M2.S);
+  \draw (M3.D) -- (-3.4, 0.7) node[circ] (D3) {} to[I, l_={$I_{\text{ref}} = 0.50\text{ mA}$}] (-3.4, -2.8) node[ground] {};
+  \draw (D3) -- (-1.7, 0.7) -- (-1.7, 2.0) node[circ] (G23) {};
+  \draw (M3.G) -- (G23) -- (M2.G);
+  \draw (M2.D) -- (0, 0.6) node[circ] (Out) {} -- (M1.D);
+  \draw (Out) to[short, -o] (1.6, 0.6) node[right] {$v_{\text{out}}$};
+  \draw (M1.G) to[short, -o] (-1.6, -0.8) node[left] {$v_{\text{in}}$};
+  \draw (M1.S) to[R, l={$R_S = 500\,\Omega$}] (0, -2.8) node[ground] {};
+\end{circuitikz}
+```
+
+All transistors operate in saturation with negligible body effect ($\gamma = 0$) and the following parameters:
+
+- **NMOS $M_1$:** $k_n = \mu_n C_{\text{ox}}(W/L)_1 = 4.0\text{ mA/V}^2$, $\lambda_n = 0.05\text{ V}^{-1}$
+- **PMOS mirror ($M_2, M_3$):** $\lambda_p = 0.04\text{ V}^{-1}$
+
+Using the first-order small-signal output resistance $r_o = 1/(\lambda I_D)$, compute the **exact midband small-signal voltage gain** $A_v = v_{\text{out}} / v_{\text{in}}$ in **$\text{V/V}$** (include the sign).
+
+## Hints
+
+### Hint 1
+In the AC small-signal model, $I_{\text{ref}}$ is an open circuit and the PMOS current mirror ($M_2, M_3$) has zero AC gate excitation ($v_{sg2} = v_{sg3} = 0$), so the entire active load reduces to a single resistance $r_{o2}$ from the output node to AC ground.
+
+### Hint 2
+Because $r_{o1}$ is comparable to $r_{o2}$, do NOT use the $r_o \to \infty$ shortcut $-g_{m1}(r_{o1} \parallel r_{o2})/(1 + g_{m1} R_S)$! Instead, account for how $R_S$ boosts $M_1$'s output resistance to $R_{o1} = r_{o1} + (1 + g_{m1} r_{o1}) R_S$, giving $A_v = -\dfrac{g_{m1} r_{o1} r_{o2}}{R_{o1} + r_{o2}}$.
+
+## Summary
+
+$A_v = \dfrac{v_{\text{out}}}{v_{\text{in}}} = -\dfrac{4000}{130.5} \approx \mathbf{-30.65\text{ V/V}}$ (inverting)
+
+## Solution
+
+1. **Extract the MOSFET small-signal parameters at $I_D = 0.50\text{ mA}$:**
+   - Transconductance of $M_1$:
+     $$g_{m1} = \sqrt{2 k_n I_D} = \sqrt{2(4.0\text{ mA/V}^2)(0.50\text{ mA})} = \sqrt{4.0\text{ mS}^2} = 2.0\text{ mS}$$
+   - Small-signal output resistances of $M_1$ and $M_2$:
+     $$r_{o1} = \frac{1}{\lambda_n I_D} = \frac{1}{(0.05\text{ V}^{-1})(0.50\text{ mA})} = 40.0\text{ k}\Omega$$
+     $$r_{o2} = \frac{1}{\lambda_p I_D} = \frac{1}{(0.04\text{ V}^{-1})(0.50\text{ mA})} = 50.0\text{ k}\Omega$$
+
+2. **Reduce the PMOS current-mirror active load in AC:**
+   With $V_{DD}$ at AC ground and $I_{\text{ref}}$ replaced by an AC open circuit, the diode-connected reference branch ($M_3$) has no independent AC source, forcing $v_{sg3} = v_{sg2} = 0$. Therefore $g_{m2} v_{sg2} = 0$, and the entire PMOS active load collapses to $r_{o2} = 50.0\text{ k}\Omega$ from the drain node to AC ground:
+
+```circuitikz label="Reduced Small-Signal Equivalent Circuit"
+\begin{circuitikz}[american]
+  \draw (0, 2.8) node[left] {$v_{\text{in}}$} to[short, o-] (1.2, 2.8) node[above] {$G$};
+  \draw (1.2, 2.8) to[open, v=$v_{gs1}$] (1.2, 1.2);
+  \draw (1.2, 1.2) -- (3.8, 1.2) node[circ] (S) {} -- (5.8, 1.2);
+  \draw (S) to[R, l_={$R_S = 500\,\Omega$}] (3.8, -0.4) node[ground] {};
+  \draw (3.8, 2.8) to[cI, l_={$g_{m1} v_{gs1}$}] (3.8, 1.2);
+  \draw (3.8, 2.8) to[short, -*] (5.8, 2.8) to[R, l={$r_{o1} = 40\text{ k}\Omega$}] (5.8, 1.2);
+  \draw (5.8, 2.8) to[short, -*] (8.0, 2.8) node[above] {$D$} to[R, l={$r_{o2} = 50\text{ k}\Omega$}] (8.0, -0.4) node[ground] {};
+  \draw (8.0, 2.8) to[short, *-o] (9.2, 2.8) node[right] {$v_{\text{out}}$};
+\end{circuitikz}
+```
+
+3. **Apply exact KCL (or composite degenerated two-port reduction):**
+   Adding KCL at the drain node $v_{\text{out}}$ and the source node $v_s$ shows that the current flowing down through $R_S$ equals the current flowing up through $r_{o2}$:
+   $$\frac{v_s}{R_S} + \frac{v_{\text{out}}}{r_{o2}} = 0 \implies v_s = -\frac{R_S}{r_{o2}}\,v_{\text{out}}$$
+   Now write KCL at the drain node $v_{\text{out}}$ with $v_{gs1} = v_{\text{in}} - v_s$:
+   $$g_{m1}(v_{\text{in}} - v_s) + \frac{v_{\text{out}} - v_s}{r_{o1}} + \frac{v_{\text{out}}}{r_{o2}} = 0$$
+   Substitute $v_s = -(R_S / r_{o2}) v_{\text{out}}$ and multiply through by $r_{o1} r_{o2}$:
+   $$g_{m1} r_{o1} r_{o2}\,v_{\text{in}} + v_{\text{out}}\bigl[r_{o1} + r_{o2} + (1 + g_{m1} r_{o1}) R_S\bigr] = 0$$
+   Recognizing the exact degenerated output resistance looking into the drain of $M_1$:
+   $$R_{o1} = r_{o1} + (1 + g_{m1} r_{o1}) R_S = 40.0\text{ k}\Omega + \bigl(1 + (2.0\text{ mS})(40.0\text{ k}\Omega)\bigr)(0.50\text{ k}\Omega)$$
+   $$R_{o1} = 40.0\text{ k}\Omega + (81)(0.50\text{ k}\Omega) = 40.0\text{ k}\Omega + 40.5\text{ k}\Omega = 80.5\text{ k}\Omega$$
+
+4. **Compute the exact voltage gain $A_v$:**
+   Equivalently, using $G_m = \dfrac{g_{m1} r_{o1}}{R_{o1}} = \dfrac{80}{80.5\text{ k}\Omega} \approx 0.9938\text{ mS}$ and $R_{\text{out}} = R_{o1} \parallel r_{o2} = \dfrac{(80.5)(50.0)}{130.5}\text{ k}\Omega \approx 30.84\text{ k}\Omega$:
+   $$A_v = -\frac{g_{m1} r_{o1} r_{o2}}{R_{o1} + r_{o2}} = -\frac{(2.0\text{ mS})(40.0\text{ k}\Omega)(50.0\text{ k}\Omega)}{80.5\text{ k}\Omega + 50.0\text{ k}\Omega} = -\frac{4000}{130.5} \approx -30.65\text{ V/V}$$
+
+<Callout type="tip">
+  **High-$g_m r_o$ Two-Port Approximation:** Using $G_m \approx \dfrac{g_{m1}}{1 + g_{m1} R_S} = 1.00\text{ mS}$ and $R_{o1} \approx r_{o1}(1 + g_{m1} R_S) = 80.0\text{ k}\Omega$ gives $R_{\text{out}} \approx 80.0 \parallel 50.0 = 30.77\text{ k}\Omega$ and $A_v \approx -30.77\text{ V/V}$ — within $0.4\%$ of the exact value!
+</Callout>
+
+## Pitfalls
+
+The #1 trap in active-loaded degenerated amplifiers is applying the resistive-load shortcut $A_v \approx -\dfrac{g_{m1}(r_{o1} \parallel r_{o2})}{1 + g_{m1} R_S} = -22.22\text{ V/V}$ (a $27.5\%$ error!). That formula wrongly treats $r_{o1}$ as fixed in parallel with $r_{o2}$, ignoring that $R_S$ **more than doubles** $M_1$'s own output resistance from $40\text{ k}\Omega$ to $80.5\text{ k}\Omega$. **Limiting-case sanity check:** Setting $R_S = 0$ gives $R_{o1} = 40\text{ k}\Omega$ and $A_v = -g_{m1}(r_{o1} \parallel r_{o2}) = -44.44\text{ V/V}$. With $g_{m1} R_S = 1$, gain drops by less than a factor of $2$ (to $-30.65\text{ V/V}$ rather than $-22.22\text{ V/V}$) precisely because $R_{o1}$ rose to cushion the active-load divider.

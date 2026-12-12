@@ -1,0 +1,90 @@
+---
+id: 2026-12-03-miller-effect-ce-high-freq-pole
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-12-03
+title: Miller-Effect Dominant Upper Cutoff Frequency of a Common-Emitter Amplifier
+difficulty: medium
+tags:
+  - Frequency Response
+  - Miller Effect
+  - Common-Emitter
+  - BJT
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 600.6
+  unit: kHz
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+Consider the high-frequency hybrid-$\pi$ small-signal model of an NPN common-emitter amplifier shown below:
+
+```circuitikz label="High-Frequency Hybrid-Pi Model of a Common-Emitter Amplifier"
+\begin{circuitikz}[american, scale=0.9]
+  \draw (0, 0) node[ground] {} to[sV, l={$v_s$}] (0, 2.8)
+        to[R, l={$R_s = 2.5\text{ k}\Omega$}] (2.9, 2.8) coordinate (b1)
+        to[R, l_={$r_\pi$}, *-] (2.9, 0) node[ground] {};
+  \draw (b1) -- (5.2, 2.8) coordinate (b2)
+        to[C, l_={$C_\pi$}, v^={$v_\pi$}, *-] (5.2, 0) node[ground] {};
+  \draw (b2) to[C, l={$C_\mu$}] (8.6, 2.8) coordinate (c1)
+        to[cI, l_={$g_m v_\pi$}, *-] (8.6, 0) node[ground] {};
+  \draw (c1) -- (11.2, 2.8) coordinate (c2)
+        to[R, l={$R_C = 2.5\text{ k}\Omega$}, *-] (11.2, 0) node[ground] {};
+  \draw (c2) to[short, -o] (12.4, 2.8) node[right] {$v_{\text{out}}$};
+\end{circuitikz}
+```
+
+The transistor is biased at $I_C = 1.0\text{ mA}$ with $\beta = 100$, $V_T = 25\text{ mV}$, $r_o \to \infty$, and parasitic capacitances $C_\pi = 10\text{ pF}$ and $C_\mu = 2.0\text{ pF}$. The stage is driven by $R_s = 2.5\text{ k}\Omega$ (bias network negligible) and loaded by $R_C = 2.5\text{ k}\Omega$.
+
+Using the **Miller approximation** for the dominant input pole (neglecting the much higher output pole), compute the upper $-3\text{ dB}$ cutoff frequency **$f_H$** in **kilohertz ($\text{kHz}$)**.
+
+## Hints
+
+### Hint 1
+Find $g_m = I_C / V_T$, $r_\pi = \beta / g_m$, and the core inverting voltage gain $A_{v0} = v_{\text{out}}/v_\pi = -g_m R_C$ (NOT including the input voltage divider $r_\pi/(R_s + r_\pi)$!).
+
+### Hint 2
+Apply Miller's theorem to reflect $C_\mu$ to the base node as $C_M = C_\mu(1 - A_{v0})$, form total input capacitance $C_{\text{in}} = C_\pi + C_M$, and compute $f_H = \dfrac{1}{2\pi (R_s \parallel r_\pi) C_{\text{in}}}$.
+
+## Summary
+
+$C_M = 202\text{ pF} \implies C_{\text{in}} = 212\text{ pF},\; R_{\text{th}} = 1.25\text{ k}\Omega \implies f_H = \dfrac{1}{2\pi R_{\text{th}} C_{\text{in}}} \approx \mathbf{600.6\text{ kHz}}$
+
+## Solution
+
+1. **Compute the BJT small-signal parameters and core gain $A_{v0}$:**
+   $$g_m = \frac{I_C}{V_T} = \frac{1.0\text{ mA}}{25\text{ mV}} = 40.0\text{ mS}, \qquad r_\pi = \frac{\beta}{g_m} = \frac{100}{40.0\text{ mS}} = 2.50\text{ k}\Omega$$
+   Because $C_\mu$ bridges the base node ($v_\pi$) directly to the collector node ($v_{\text{out}}$), the relevant Miller gain is the **internal** gain across $C_\mu$:
+   $$A_{v0} = \frac{v_{\text{out}}}{v_\pi} = -g_m R_C = -(40.0\text{ mS})(2.50\text{ k}\Omega) = -100\text{ V/V}$$
+
+2. **Apply Miller's theorem to compute the total input capacitance $C_{\text{in}}$:**
+   $$C_M = C_\mu(1 - A_{v0}) = (2.0\text{ pF})\bigl(1 - (-100)\bigr) = 202\text{ pF}$$
+   Summing with the base-emitter diffusion/junction capacitance $C_\pi$:
+   $$C_{\text{in}} = C_\pi + C_M = 10\text{ pF} + 202\text{ pF} = 212\text{ pF}$$
+   *(Notice that $C_\mu$ is $5\times$ smaller than $C_\pi$ physically, yet accounts for $95.3\%$ of the total input capacitance once magnified by $(1 + |A_{v0}|) = 101$!)*
+
+3. **Find the Thévenin resistance at the base and the dominant upper pole $f_H$:**
+   Setting $v_s = 0$, the resistance seen across $C_{\text{in}}$ is:
+   $$R_{\text{th},b} = R_s \parallel r_\pi = 2.50\text{ k}\Omega \parallel 2.50\text{ k}\Omega = 1.25\text{ k}\Omega$$
+   Therefore, the Miller dominant upper $-3\text{ dB}$ corner frequency is:
+   $$f_H = \frac{1}{2\pi R_{\text{th},b} C_{\text{in}}} = \frac{1}{2\pi (1250\,\Omega)(212\times 10^{-12}\text{ F})} \approx 600{,}585\text{ Hz} \approx 600.6\text{ kHz}$$
+
+<Plot
+  mode="2d"
+  label="CE High-Frequency Magnitude [dB]: With vs. Without Miller Multiplication vs. log10(f [kHz])"
+  xRange={[1.0, 4.5]}
+  yRange={[0, 38]}
+  caption="Overall midband gain is |A_v| = 50 V/V (+33.98 dB). Miller multiplication of C_μ (emerald) pulls the −3 dB corner down to f_H = 600.6 kHz (x = 2.779, orange) — over 17× lower than the 10.6 MHz corner (sky dashed) you would mistakenly predict by ignoring the Miller factor (1 + g_m R_C)."
+>
+  <Function fn="33.9794 - 10 * Math.log10(1 + Math.pow(Math.pow(10, x) / 600.585, 2))" color="emerald" width={2.5} />
+  <Function fn="33.9794 - 10 * Math.log10(1 + Math.pow(Math.pow(10, x) / 10610.3, 2))" color="sky" width={1.8} dashed={true} />
+  <Point at={[2.7786, 30.97]} color="orange" size={7} label="Miller f_H = 600.6 kHz" />
+  <Point at={[4.0257, 30.97]} color="sky" size={5} label="No-Miller (10.6 MHz)" />
+</Plot>
+
+## Pitfalls
+
+Three classic mistakes show up on Miller-effect problems: (1) **using the overall source-to-output gain $A_v = -50$ instead of the internal gain $A_{v0} = v_{\text{out}}/v_\pi = -100$** across $C_\mu$ (doubling $f_H$ to $1.14\text{ MHz}$!); (2) **using $R_s$ alone instead of $R_s \parallel r_\pi$** for the base node resistance (halving $f_H$ to $300.3\text{ kHz}$); and (3) writing $1 + A_{v0} = -99$ instead of $1 - A_{v0} = 1 + |A_{v0}| = 101$. **Accuracy sanity check:** Comparing against exact Open-Circuit Time Constants gives $f_{H,\text{OCTC}} = 589.5\text{ kHz}$ — within $1.9\%$ of the Miller result because the output pole sits far higher near $31.8\text{ MHz}$.

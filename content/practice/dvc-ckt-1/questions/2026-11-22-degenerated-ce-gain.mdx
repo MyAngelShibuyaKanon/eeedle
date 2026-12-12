@@ -1,0 +1,67 @@
+---
+id: 2026-11-22-degenerated-ce-gain
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-11-22
+title: Small-Signal Gain of an Emitter-Degenerated CE Amplifier
+difficulty: medium
+tags:
+  - Emitter Degeneration
+  - Common-Emitter
+  - Small-Signal Analysis
+maxAttempts: 4
+answer:
+  type: numeric
+  value: -11.89
+  unit: V/V
+  tolerancePct: 2
+---
+
+## Prompt
+
+The small-signal AC equivalent network below shows an NPN Common-Emitter stage with an unbypassed emitter resistor $R_E = 250\,\Omega$ and collector load $R_C = 3.3\text{ k}\Omega$:
+
+```circuitikz label="AC Small-Signal Topology of Degenerated CE Stage"
+\begin{circuitikz}[american]
+  \draw (0, 0) node[npn] (Q) {};
+  \node[right] at (0.35, 0) {$Q_1$};
+  \draw (Q.B) to[short, -o] ++(-1.5, 0) node[left] {$v_{\text{in}}$};
+  \draw (Q.C) -- ++(0, 0.4) coordinate (cnode) to[R, l={$R_C = 3.3\text{ k}\Omega$}, *-] ++(0, 2.0) node[ground, rotate=180] {};
+  \draw (cnode) to[short, -o] ++(1.6, 0) node[right] {$v_{\text{out}}$};
+  \draw (Q.E) to[R, l={$R_E = 250\,\Omega$}] ++(0, -2.0) node[ground] {};
+\end{circuitikz}
+```
+
+The transistor is biased in Forward Active mode at $I_{CQ} = 1\text{ mA}$ with $\beta = 100$, $V_T = 25\text{ mV}$, and $V_A \to \infty$ (neglect $r_o$).
+
+Compute the **small-signal voltage gain** $A_v = \dfrac{v_{\text{out}}}{v_{\text{in}}}$ (include the sign, in $\text{V/V}$).
+
+## Hints
+
+### Hint 1
+Start with $g_m = I_{CQ}/V_T$ and $r_\pi = \beta/g_m$, then reflect the emitter resistor into the base loop using $R_i = r_\pi + (\beta + 1)R_E$.
+
+### Hint 2
+With $r_o \to \infty$, the exact gain is $A_v = -\dfrac{\beta R_C}{r_\pi + (\beta + 1)R_E} \approx -\dfrac{g_m R_C}{1 + g_m R_E}$.
+
+## Summary
+
+$A_v \approx \mathbf{-11.89\text{ V/V}}$ (exact $-11.892\text{ V/V}$; $g_m$-approximation $-12.0\text{ V/V}$)
+
+## Solution
+
+1. **Extract the hybrid-$\pi$ small-signal parameters at $I_{CQ} = 1\text{ mA}$:**
+   $$g_m = \frac{I_{CQ}}{V_T} = \frac{1\text{ mA}}{25\text{ mV}} = 40\text{ mS}, \qquad r_\pi = \frac{\beta}{g_m} = \frac{100}{40\text{ mS}} = 2.5\text{ k}\Omega$$
+
+2. **Find the base input resistance $R_i$ via the emitter reflection rule:**
+   Since emitter current $i_e = (\beta + 1)i_b$ flows through $R_E$:
+   $$R_i = \frac{v_{\text{in}}}{i_b} = r_\pi + (\beta + 1)R_E = 2.5\text{ k}\Omega + (101)(250\,\Omega) = 2.5\text{ k}\Omega + 25.25\text{ k}\Omega = 27.75\text{ k}\Omega$$
+
+3. **Compute the exact small-signal voltage gain ($r_o \to \infty$):**
+   The collector signal current is $i_c = \beta i_b = \beta\,(v_{\text{in}}/R_i)$, producing $v_{\text{out}} = -i_c R_C$:
+   $$A_v = \frac{v_{\text{out}}}{v_{\text{in}}} = -\frac{\beta R_C}{r_\pi + (\beta + 1)R_E} = -\frac{100 \times 3.3\text{ k}\Omega}{27.75\text{ k}\Omega} = -11.892\text{ V/V}$$
+   *(Equivalently, using the common large-$\beta$ approximation: $A_v \approx -\dfrac{g_m R_C}{1 + g_m R_E} = -\dfrac{40\times 3.3}{1 + 40\times 0.25} = -\dfrac{132}{11} = -12.0\text{ V/V}$.)*
+
+## Pitfalls
+
+Notice the sanity check: as $g_m R_E = 10 \gg 1$, the gain approaches the purely resistive ratio $-R_C / R_E = -3300/250 = -13.2\text{ V/V}$, and the exact magnitude ($11.89$) must always be slightly **less** than $R_C / R_E$ because of the finite $1/g_m = 25\,\Omega$ intrinsic emitter resistance in series with $R_E$.

@@ -1,0 +1,89 @@
+---
+id: 2026-12-09-gain-bandwidth-product-cs-scaling
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-12-09
+title: Gain–Bandwidth Product and Miller Scaling in a Common-Source Amplifier
+difficulty: easy
+tags:
+  - Frequency Response
+  - Gain-Bandwidth Product
+  - Miller Effect
+  - Common-Source
+maxAttempts: 2
+answer:
+  type: mcq
+  correctId: b
+---
+
+## Prompt
+
+A saturated NMOS common-source amplifier ($r_o \to \infty$) driven by a moderate source resistance $R_s$ has a midband voltage gain $|A_{v0}| = g_m R_D = 40\text{ V/V}$. Its high-frequency $-3\text{ dB}$ bandwidth $f_H$ is strongly dominated by the **Miller-multiplied gate-drain capacitance** $C_M = C_{gd}(1 + g_m R_D) \gg C_{gs}$.
+
+Suppose the drain load resistor $R_D$ is **cut in half** ($R_D \to R_D/2$) while keeping the DC bias current $I_D$ (and therefore $g_m$, $C_{gs}$, and $C_{gd}$) completely unchanged.
+
+Which statement best describes the resulting change in midband gain $|A_{v0}|$, upper $-3\text{ dB}$ bandwidth $f_H$, and gain–bandwidth product $\text{GBW} = |A_{v0}| f_H$?
+
+## Choices
+
+### a
+Midband gain $|A_{v0}|$ drops by roughly a factor of $2$, upper bandwidth $f_H$ stays essentially unchanged because $C_{gd}$ and $R_s$ did not change, and $\text{GBW}$ drops by a factor of $2$.
+
+### b
+Midband gain $|A_{v0}|$ drops by a factor of $2$, upper bandwidth $f_H$ **increases** by nearly a factor of $2$ (because the Miller factor $1 + g_m R_D$ nearly halves), leaving the gain–bandwidth product $\text{GBW} = |A_{v0}| f_H$ nearly constant.
+
+### c
+Midband gain $|A_{v0}|$ stays unchanged because $g_m$ is fixed, while upper bandwidth $f_H$ increases by a factor of $4$.
+
+### d
+Both midband gain $|A_{v0}|$ and upper bandwidth $f_H$ drop by a factor of $2$ because reducing $R_D$ reduces the output time constant.
+
+## Hints
+
+### Hint 1
+Write both $|A_{v0}| = g_m R_D$ and the Miller-dominated pole frequency $f_H \approx \dfrac{1}{2\pi R_s C_{gd}(1 + g_m R_D)}$ explicitly as functions of $R_D$.
+
+### Hint 2
+Multiply $|A_{v0}| \cdot f_H$ when $g_m R_D \gg 1$ ($1 + g_m R_D \approx g_m R_D$): notice what cancels out of $\text{GBW}$!
+
+## Summary
+
+**Option B** — Halving $R_D$ cuts $|A_{v0}|$ in half ($40 \to 20$), cuts $C_M = C_{gd}(1 + g_m R_D)$ nearly in half ($41 C_{gd} \to 21 C_{gd}$), and therefore nearly doubles $f_H$, keeping $\text{GBW} = |A_{v0}| f_H \approx \dfrac{1}{2\pi R_s C_{gd}}$ nearly constant.
+
+## Solution
+
+1. **Express $|A_{v0}|$ and the Miller-dominated bandwidth $f_H$ in terms of $R_D$:**
+   With $r_o \to \infty$ and constant $I_D$ (fixed $g_m$, $C_{gs}$, $C_{gd}$):
+   $$|A_{v0}| = g_m R_D$$
+   Because $C_M = C_{gd}(1 + g_m R_D) \gg C_{gs}$, the dominant input pole sits at:
+   $$f_H \approx \frac{1}{2\pi R_s C_M} = \frac{1}{2\pi R_s C_{gd}(1 + g_m R_D)}$$
+
+2. **Evaluate the effect of halving $R_D$ ($g_m R_D: 40 \to 20$):**
+   - **Midband gain:** $|A_{v0}'| = g_m (R_D/2) = 20\text{ V/V}$ (exact $2\times$ reduction, $-6.02\text{ dB}$).
+   - **Miller capacitance:** $C_M' = C_{gd}(1 + 20) = 21 C_{gd}$ vs. original $41 C_{gd}$ — a reduction by a factor of $41/21 \approx 1.95\times$!
+   - **Bandwidth:** $f_H' \approx 1.95\,f_H$ (nearly doubled!).
+   - **Gain–bandwidth product:**
+     $$\text{GBW} = |A_{v0}|\,f_H \approx \frac{g_m R_D}{2\pi R_s C_{gd}(1 + g_m R_D)} \xrightarrow{g_m R_D \gg 1} \frac{1}{2\pi R_s C_{gd}}$$
+     Because $R_D$ cancels out of the ratio $g_m R_D / (1 + g_m R_D) \approx 1$, $\text{GBW}$ stays nearly invariant (shifting by less than $2.5\%$, from $40/41$ to $20/21$ of the asymptotic ceiling $\frac{1}{2\pi R_s C_{gd}}$).
+
+3. **Eliminate the distractors:**
+   - **A is false:** Even though physical $C_{gd}$ is fixed, its **effective** input capacitance $C_M = C_{gd}(1 + |A_{v0}|)$ scales directly with the voltage gain across the gate-drain terminals.
+   - **C is false:** Midband gain $|A_{v0}| = g_m R_D$ is directly proportional to $R_D$.
+   - **D is false:** Reducing a resistance **shrinks** time constants $RC$ and therefore **raises** cutoff frequency $f_H$, never lowers it.
+
+<Plot
+  mode="2d"
+  label="Gain–Bandwidth Tradeoff: |H(jf)| [dB] for R_D (|A|=40) vs. R_D/2 (|A|=20) vs. log10(f / f_H1)"
+  xRange={[-1.0, 2.2]}
+  yRange={[-8, 36]}
+  caption="Cutting R_D in half lowers the midband plateau by 6.02 dB (+32.04 dB emerald → +26.02 dB sky) while pushing f_H right by nearly 2× (+0.29 decades, orange). Both curves merge onto virtually the same −20 dB/decade high-frequency asymptote, illustrating constant GBW."
+>
+  <Function fn="32.0412 - 10 * Math.log10(1 + Math.pow(10, 2 * x))" color="emerald" width={2.5} />
+  <Function fn="26.0206 - 10 * Math.log10(1 + Math.pow(Math.pow(10, x) / 1.9524, 2))" color="sky" width={2.5} />
+  <Point at={[0, 29.03]} color="emerald" size={6} label="Original f_H (|A|=40)" />
+  <Point at={[0.2906, 23.01]} color="orange" size={7} label="Half R_D: ~2× f_H (|A|=20)" />
+</Plot>
+
+## Pitfalls
+
+This constant gain–bandwidth tradeoff appears across both Miller-dominated single-stage amplifiers ($\text{GBW} \approx \frac{1}{2\pi R_s C_{gd}}$) and output-capacitance-dominated stages ($\text{GBW} = \frac{g_m}{2\pi C_L}$, where halving $R_D$ halves $|A_{v0}|$ and **exactly** doubles $f_H = \frac{1}{2\pi R_D C_L}$). To break through the Miller GBW ceiling without sacrificing gain, designers add a **cascode** transistor to shield $C_{gd}$ from the full output swing!

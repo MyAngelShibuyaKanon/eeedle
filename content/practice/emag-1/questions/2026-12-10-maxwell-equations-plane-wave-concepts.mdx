@@ -1,0 +1,70 @@
+---
+id: 2026-12-10-maxwell-equations-plane-wave-concepts
+course: emag-1
+unit: 3
+dailyDate: 2026-12-10
+title: Field Phase, Impedance, and Energy Partition of a Lossless Dielectric Plane Wave
+difficulty: easy
+tags:
+  - Maxwell's Equations
+  - Uniform Plane Waves
+  - Intrinsic Impedance
+  - Poynting Vector
+maxAttempts: 2
+answer:
+  type: mcq
+  correctId: b
+---
+
+## Prompt
+
+A sinusoidal uniform plane wave propagates in the $+\hat{z}$ direction inside an unbounded, **lossless**, non-magnetic dielectric medium characterized by $\sigma = 0$, $\mu_r = 1$, and $\epsilon_r = 4.0$.
+
+Which statement about this traveling electromagnetic wave is **correct**?
+
+## Choices
+
+### a
+Because the medium is lossless ($\sigma = 0$), the electric field $\mathbf{E}$ and magnetic field $\mathbf{H}$ oscillate $90^\circ$ out of phase in time so that no net power is dissipated.
+
+### b
+Relative to free space, both the phase velocity $v_p$ and the intrinsic impedance $\eta$ are cut in half ($v_p = c/2$, $\eta = \eta_0/2$), $\mathbf{E}$ and $\mathbf{H}$ remain strictly in phase in time, and the time-average electric and magnetic stored energy densities are equal ($\langle w_e \rangle = \langle w_m \rangle$).
+
+### c
+Because $\epsilon_r = 4.0$ while $\mu_r = 1$, the time-average electric energy density $\langle w_e \rangle = \frac{1}{4}\epsilon|E|^2$ is four times larger than the magnetic energy density $\langle w_m \rangle = \frac{1}{4}\mu|H|^2$.
+
+### d
+In a lossless dielectric, the intrinsic impedance scales upward as $\eta = \eta_0\sqrt{\epsilon_r} = 2\eta_0$, while the wavelength shrinks to $\lambda = \lambda_0/4$.
+
+## Hints
+
+### Hint 1
+In a lossless medium ($\sigma = 0$), recall $\eta = \sqrt{\mu/\epsilon}$ (purely real!), $v_p = 1/\sqrt{\mu\epsilon}$, and $|\mathbf{E}|/|\mathbf{H}| = \eta$.
+
+### Hint 2
+Substitute $|\mathbf{H}| = |\mathbf{E}|/\eta = |\mathbf{E}|\sqrt{\epsilon/\mu}$ directly into the magnetic energy density $\langle w_m \rangle = \frac{1}{4}\mu|\mathbf{H}|^2$ to compare $\langle w_m \rangle$ against $\langle w_e \rangle = \frac{1}{4}\epsilon|\mathbf{E}|^2$.
+
+## Summary
+
+**Option B** — In a lossless dielectric with $\epsilon_r = 4$ and $\mu_r = 1$, $v_p = c/2$, $\eta = \eta_0/2$ (purely real, so $\mathbf{E}$ and $\mathbf{H}$ are strictly in phase), and $\langle w_e \rangle = \langle w_m \rangle$ identically.
+
+## Solution
+
+1. **Evaluate phase velocity, wavelength, and intrinsic impedance for $\epsilon_r = 4, \mu_r = 1, \sigma = 0$:**
+   $$v_p = \frac{1}{\sqrt{\mu_0\epsilon_0\epsilon_r}} = \frac{c}{\sqrt{4}} = \frac{c}{2}, \qquad \lambda = \frac{v_p}{f} = \frac{\lambda_0}{\sqrt{4}} = \frac{\lambda_0}{2}$$
+   $$\eta = \sqrt{\frac{\mu_0}{\epsilon_0\epsilon_r}} = \frac{\eta_0}{\sqrt{4}} = \frac{\eta_0}{2} \approx 188.5\,\Omega$$
+   Because $\eta$ is **purely real** (zero phase angle), Maxwell's curl relation $\tilde{\mathbf{H}} = \dfrac{1}{\eta}\hat{z}\times\tilde{\mathbf{E}}$ forces $\mathbf{E}(z,t)$ and $\mathbf{H}(z,t)$ to oscillate **strictly in phase** in time (zero phase lag), carrying pure real time-average Poynting power $\langle\mathbf{S}\rangle = \dfrac{|E_0|^2}{2\eta}\hat{z}$.
+
+2. **Check the electric vs. magnetic energy partition:**
+   Using $|H_0| = |E_0|/\eta = |E_0|\sqrt{\epsilon/\mu}$:
+   $$\langle w_m \rangle = \frac{1}{4}\mu |H_0|^2 = \frac{1}{4}\mu\left(|E_0|^2\frac{\epsilon}{\mu}\right) = \frac{1}{4}\epsilon |E_0|^2 = \langle w_e \rangle$$
+   Even though $\epsilon_r = 4$ and $\mu_r = 1$, the lower intrinsic impedance $\eta = \eta_0/2$ doubles $|H_0|$ for a given $|E_0|$, making $|H_0|^2$ four times larger and keeping electric and magnetic energy **perfectly balanced**!
+
+3. **Eliminate the distractors:**
+   - **A is false:** A $90^\circ$ time phase shift between $\mathbf{E}$ and $\mathbf{H}$ occurs in a **pure standing wave** (zero net power transport), NOT in a traveling plane wave in a lossless medium (where zero loss means no ohmic heat dissipation, while real power still flows steadily along $+\hat{z}$!).
+   - **C is false:** As proved above, $\langle w_e \rangle = \langle w_m \rangle$ holds for every traveling uniform plane wave in any lossless medium regardless of $\epsilon_r$ or $\mu_r$.
+   - **D is false:** Both formulas are inverted/missing the square root: $\eta = \eta_0/\sqrt{\epsilon_r} = \eta_0/2$ and $\lambda = \lambda_0/\sqrt{\epsilon_r} = \lambda_0/2$.
+
+## Pitfalls
+
+Students often confuse a **lossless traveling wave** ($\mathbf{E}$ and $\mathbf{H}$ in phase, real power flows without attenuation) with a **lossless standing wave** ($\mathbf{E}$ and $\mathbf{H}$ $90^\circ$ out of phase in space and time, zero net power flow), or with a **good conductor** (where $\eta$ has a $+45^\circ$ phase angle so $\mathbf{H}$ lags $\mathbf{E}$ by $45^\circ$).

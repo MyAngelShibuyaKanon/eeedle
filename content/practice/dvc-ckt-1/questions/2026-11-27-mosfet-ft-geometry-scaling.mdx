@@ -1,0 +1,93 @@
+---
+id: 2026-11-27-mosfet-ft-geometry-scaling
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-11-27
+title: Geometry Scaling of MOSFET Transconductance, Capacitance, and Transition Frequency
+difficulty: medium
+tags:
+  - MOSFET
+  - Transition Frequency
+  - Parasitic Capacitances
+  - High-Frequency Model
+maxAttempts: 2
+answer:
+  type: mcq
+  correctId: b
+---
+
+## Prompt
+
+Consider an idealized long-channel NMOS transistor biased in **saturation** with fixed overdrive voltage $V_{OV} = V_{GS} - V_{th}$. Its short-circuit current-gain testbench (with drain tied to AC ground, neglecting overlap and bulk junction capacitances so $C_{gs} = \frac{2}{3} W L C_{ox}$ and $C_{gd} \approx 0$) is shown below:
+
+```circuitikz label="Short-Circuit Current-Gain Testbench for a Saturated MOSFET"
+\begin{circuitikz}[american, scale=1.0]
+  \draw (0,0) node[ground] {}
+        to[I, l={$i_g$}] (0,3.0)
+        to[short, -*] (2.2,3.0) node[above] {$G$}
+        to[C, l_={$C_{gs}$}, v^={$v_{gs}$}] (2.2,0) node[ground] {};
+  \draw (5.4,3.0) to[cI, l_={$g_m v_{gs}$}] (5.4,0) node[ground] {};
+  \draw (5.4,3.0) node[above] {$D\ (v_{ds}=0)$}
+        to[short, *-, i<={$i_d$}] (8.2,3.0) -- (8.2,0) node[ground] {};
+\end{circuitikz}
+```
+
+Starting from a baseline transistor of channel width $W$ and channel length $L$, an RF IC designer **doubles the width** ($W' = 2W$) and **halves the length** ($L' = L/2$) while holding the overdrive voltage **$V_{OV}$ constant** (by adjusting the bias current $I_D$ accordingly).
+
+How do the small-signal transconductance $g_m$, gate-source capacitance $C_{gs}$, and transition frequency $f_T \approx \dfrac{g_m}{2\pi C_{gs}}$ change compared with the baseline device?
+
+## Choices
+
+### a
+$g_m$ doubles ($2\times$), $C_{gs}$ halves ($0.5\times$), and $f_T$ quadruples ($4\times$).
+
+### b
+$g_m$ quadruples ($4\times$), $C_{gs}$ stays unchanged ($1\times$), and $f_T$ quadruples ($4\times$).
+
+### c
+$g_m$ quadruples ($4\times$), $C_{gs}$ doubles ($2\times$), and $f_T$ doubles ($2\times$).
+
+### d
+$g_m$ stays unchanged ($1\times$), $C_{gs}$ stays unchanged ($1\times$), and $f_T$ stays unchanged ($1\times$).
+
+## Hints
+
+### Hint 1
+Write both $g_m$ and $C_{gs}$ explicitly in terms of $W$, $L$, and the fixed overdrive voltage $V_{OV}$: remember that $g_m = \mu_n C_{ox}\left(\dfrac{W}{L}\right)V_{OV}$ depends on the aspect **ratio** $W/L$, whereas $C_{gs} = \dfrac{2}{3} W L C_{ox}$ depends on the gate **area** $W\cdot L$.
+
+### Hint 2
+Evaluate the new aspect ratio $W'/L' = (2W)/(L/2)$ and the new gate area $W'L' = (2W)(L/2)$, then form their ratio to find $f_T' = g_m' / (2\pi C_{gs}')$.
+
+## Summary
+
+**Option B** — $g_m$ **quadruples ($4\times$)**, $C_{gs}$ **stays unchanged ($1\times$)**, and $f_T$ **quadruples ($4\times$)**.
+
+## Solution
+
+1. **Express $g_m$, $C_{gs}$, and $f_T$ at constant overdrive voltage $V_{OV}$:**
+   In the long-channel quadratic saturation model ($I_D = \frac{1}{2}\mu_n C_{ox}\frac{W}{L}V_{OV}^2$), differentiating with respect to $V_{GS}$ gives:
+   $$g_m = \mu_n C_{ox}\left(\frac{W}{L}\right) V_{OV}$$
+   Meanwhile, the intrinsic channel gate-source capacitance in saturation is proportional to the gate area $W L$:
+   $$C_{gs} = \frac{2}{3} W L C_{ox}$$
+   From the short-circuit testbench ($I_g(j\omega) = j\omega C_{gs} V_{gs}$ and $I_d(j\omega) = g_m V_{gs}$), setting $\lvert I_d / I_g \rvert = 1$ yields the transition frequency:
+   $$f_T = \frac{g_m}{2\pi C_{gs}} = \frac{\mu_n C_{ox}(W/L)V_{OV}}{2\pi\left(\frac{2}{3}W L C_{ox}\right)} = \frac{3\mu_n V_{OV}}{4\pi L^2}$$
+
+2. **Substitute the resized dimensions $W' = 2W$ and $L' = L/2$:**
+   - **Transconductance ($g_m'$):**
+     $$\frac{W'}{L'} = \frac{2W}{L/2} = 4\left(\frac{W}{L}\right) \implies g_m' = 4 g_m$$
+     *(Note that keeping $V_{OV}$ constant while quadrupling $W/L$ also quadruples the DC bias current: $I_D' = 4 I_D$.)*
+   - **Gate-source capacitance ($C_{gs}'$):**
+     $$W' L' = (2W)\!\left(\frac{L}{2}\right) = W L \implies C_{gs}' = C_{gs}$$
+     Doubling the width and halving the length keeps the total silicon gate area $W L$ identically constant!
+   - **Transition frequency ($f_T'$):**
+     $$f_T' = \frac{g_m'}{2\pi C_{gs}'} = \frac{4 g_m}{2\pi C_{gs}} = 4 f_T$$
+     Equivalently, from $f_T \propto V_{OV}/L^2$, halving $L$ alone quadruples $f_T$, independent of $W$!
+
+3. **Why the distractors fail:**
+   - **Option A** misses that doubling $W$ multiplies $g_m$ by an extra $2\times$ and cancels the $0.5\times$ area drop in $C_{gs}$.
+   - **Option C** treats $C_{gs}$ as proportional only to width $W$, forgetting that shortening $L$ reduces the gate plate area $W L$.
+   - **Option D** conflates constant $V_{OV}$ with constant $I_D$ and confuses the ratio $W/L$ with the product $WL$.
+
+## Pitfalls
+
+Two classic traps appear in CMOS scaling questions: (1) assuming $C_{gs}$ scales only with width $W$ instead of gate area $W L$; and (2) forgetting to check **which bias variable is held constant** ($V_{OV}$ vs. $I_D$). If $I_D$ were held constant instead of $V_{OV}$, then $g_m = \sqrt{2\mu_n C_{ox}(W/L)I_D}$ would only **double** ($\sqrt{4} = 2\times$) and $f_T$ would only double! **Dimensional sanity check:** In $f_T = \dfrac{3\mu_n V_{OV}}{4\pi L^2}$, width $W$ cancels completely—doubling $W$ merely places two identical transistors in parallel, which scales both $g_m$ and $C_{gs}$ equally and leaves intrinsic speed $f_T$ unchanged.

@@ -1,0 +1,92 @@
+---
+id: 2026-11-30-pnp-ce-current-mirror-load
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-11-30
+title: Midband Voltage Gain of a PNP Common-Emitter Stage with an NPN Current-Mirror Load
+difficulty: hard
+tags:
+  - Current Mirrors
+  - Active Loads
+  - Common-Emitter Amplifier
+  - BJT
+maxAttempts: 4
+answer:
+  type: numeric
+  value: -400
+  unit: V/V
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+Consider the integrated-circuit PNP common-emitter amplifier ($Q_1$) biased at $I_C = 0.50\text{ mA}$ by an NPN current-mirror active load ($Q_2, Q_3$) and driving an AC-coupled external load $R_L = 50\text{ k}\Omega$:
+
+```circuitikz label="PNP Common-Emitter Amplifier with NPN Current-Mirror Active Load"
+\begin{circuitikz}[american, scale=0.9]
+  \draw (0, 3.0) node[pnp] (Q1) {};
+  \node[right] at (0.4, 3.0) {$Q_1$};
+  \draw (0, -1.2) node[npn] (Q2) {};
+  \node[right] at (0.4, -1.2) {$Q_2$};
+  \draw (-3.2, -1.2) node[npn, xscale=-1] (Q3) {};
+  \node[left] at (-3.65, -1.2) {$Q_3$};
+  \draw (0, 4.5) node[vcc] {$V_{CC}$} -- (Q1.E);
+  \draw (-3.2, 1.55) node[vcc] {$V_{CC}$} to[I, l_={$I_{\text{ref}} = 0.50\text{ mA}$}] (-3.2, -0.15) node[circ] (C3) {} -- (Q3.C);
+  \draw (Q3.E) -- (-3.2, -2.7) node[ground] {};
+  \draw (Q2.E) -- (0, -2.7) node[ground] {};
+  \draw (C3) -- (-1.6, -0.15) -- (-1.6, -1.2) node[circ] (B23) {};
+  \draw (Q3.B) -- (B23) -- (Q2.B);
+  \draw (Q1.C) -- (0, 1.1) node[circ] (Out) {} -- (Q2.C);
+  \draw (Out) to[C, l={$C_2 \to \infty$}] (2.6, 1.1) coordinate (load_top) to[R, l={$R_L = 50\text{ k}\Omega$}] (2.6, -2.7) node[ground] {};
+  \draw (load_top) to[short, *-o] (3.7, 1.1) node[right] {$v_{\text{out}}$};
+  \draw (Q1.B) to[C, l_={$C_1 \to \infty$}] (-3.4, 3.0) to[R, l_={$R_s = 1.25\text{ k}\Omega$}] (-7.0, 3.0) to[sV, l_={$v_s$}] (-7.0, -2.7) node[ground] {};
+\end{circuitikz}
+```
+
+All transistors operate in the forward-active region at $I_{C1} = I_{C2} = 0.50\text{ mA}$ (assume ideal DC base biasing for $Q_1$ with negligible AC loading from its bias network), thermal voltage $V_T = 25\text{ mV}$, and coupling capacitors $C_1, C_2$ acting as midband AC shorts. Transistor parameters are:
+
+- **PNP $Q_1$:** $\beta_1 = 100$, $|V_{A1}| = 50\text{ V}$
+- **NPN mirror ($Q_2, Q_3$):** $V_{A2} = 50\text{ V}$
+
+Compute the **overall midband small-signal voltage gain** $A_v = v_{\text{out}} / v_s$ in **$\text{V/V}$** (include the sign).
+
+## Hints
+
+### Hint 1
+In AC, $I_{\text{ref}}$ is an open circuit, so the diode-connected reference transistor $Q_3$ carries zero AC excitation ($v_{be3} = v_{be2} = 0$). Consequently, $g_{m2} v_{be2} = 0$, and the entire NPN current-mirror active load collapses to a single resistance $r_{o2} = V_{A2} / I_{C2}$ to ground!
+
+### Hint 2
+Compute $g_{m1} = I_{C1} / V_T$, $r_{\pi 1} = \beta_1 / g_{m1}$, $r_{o1} = |V_{A1}| / I_{C1}$, and $r_{o2} = V_{A2} / I_{C2}$. Remember BOTH the input attenuation $v_{b1} / v_s = \dfrac{r_{\pi 1}}{R_s + r_{\pi 1}}$ and the total parallel collector resistance $R_{C,\text{eff}} = r_{o1} \parallel r_{o2} \parallel R_L$.
+
+## Summary
+
+$A_v = \dfrac{v_{\text{out}}}{v_s} = (0.80)(-500) = \mathbf{-400\text{ V/V}}$ (inverting)
+
+## Solution
+
+1. **Extract the BJT small-signal parameters at $I_C = 0.50\text{ mA}$:**
+   - Transconductance and input resistance of PNP $Q_1$:
+     $$g_{m1} = \frac{I_{C1}}{V_T} = \frac{0.50\text{ mA}}{25\text{ mV}} = 20.0\text{ mS}$$
+     $$r_{\pi 1} = \frac{\beta_1}{g_{m1}} = \frac{100}{20.0\text{ mS}} = 5.00\text{ k}\Omega$$
+   - Small-signal output resistances of $Q_1$ and $Q_2$:
+     $$r_{o1} = \frac{|V_{A1}|}{I_{C1}} = \frac{50\text{ V}}{0.50\text{ mA}} = 100\text{ k}\Omega$$
+     $$r_{o2} = \frac{V_{A2}}{I_{C2}} = \frac{50\text{ V}}{0.50\text{ mA}} = 100\text{ k}\Omega$$
+
+2. **Reduce the NPN current-mirror active load ($Q_2, Q_3$) in the AC model:**
+   Setting the DC current source $I_{\text{ref}}$ to an AC open circuit removes all AC drive from the reference side ($Q_3$), forcing $v_{be3} = v_{be2} = 0$. Therefore $g_{m2} v_{be2} = 0$, and the active load presents purely its Early output resistance $R_{\text{mirror}} = r_{o2} = 100\text{ k}\Omega$ from the output node to ground.
+
+3. **Compute the input voltage divider ($v_{b1} / v_s$):**
+   With $Q_1$'s emitter tied to AC ground ($V_{CC}$), the small-signal resistance looking into $Q_1$'s base is simply $R_{\text{in}} = r_{\pi 1} = 5.00\text{ k}\Omega$:
+   $$\frac{v_{b1}}{v_s} = \frac{r_{\pi 1}}{R_s + r_{\pi 1}} = \frac{5.00\text{ k}\Omega}{1.25\text{ k}\Omega + 5.00\text{ k}\Omega} = \frac{5.00}{6.25} = 0.80$$
+
+4. **Compute the effective collector-node resistance and voltage gain:**
+   Because $Q_1$'s emitter is at AC ground, $r_{o1}$ connects from the collector output node to AC ground—directly in parallel with $r_{o2}$ and the external load $R_L$:
+   $$R_{C,\text{eff}} = r_{o1} \parallel r_{o2} \parallel R_L = 100\text{ k}\Omega \parallel 100\text{ k}\Omega \parallel 50\text{ k}\Omega = 50\text{ k}\Omega \parallel 50\text{ k}\Omega = 25.0\text{ k}\Omega$$
+   For a PNP CE stage, raising $v_{b1}$ reduces $v_{eb1} = -v_{b1}$, which decreases the collector current entering the output node by $g_{m1} v_{b1}$—producing an **inverting** gain just like an NPN CE stage:
+   $$\frac{v_{\text{out}}}{v_{b1}} = -g_{m1}\,R_{C,\text{eff}} = -(20.0\text{ mS})(25.0\text{ k}\Omega) = -500\text{ V/V}$$
+   Combining input attenuation and core gain:
+   $$A_v = \frac{v_{b1}}{v_s} \cdot \frac{v_{\text{out}}}{v_{b1}} = (0.80)(-500\text{ V/V}) = -400\text{ V/V}$$
+
+## Pitfalls
+
+Four classic mistakes on active-loaded BJT amplifiers: (1) forgetting to include **$r_{o1}$** in parallel with $r_{o2}$ and $R_L$ (giving $R_{C,\text{eff}} = 33.3\text{ k}\Omega$ and $A_v = -533\text{ V/V}$); (2) forgetting the **input divider** with $R_s = 1.25\text{ k}\Omega$ (reporting $-500\text{ V/V}$ instead of $-400\text{ V/V}$); (3) thinking a PNP CE stage is non-inverting (both NPN and PNP common-emitter stages invert phase by $180^\circ$!); and (4) mistakenly thinking the current mirror has impedance $1/g_{m2}$ (that's the diode-connected *input* side $Q_3$, NOT the high-impedance *output* collector of $Q_2$). **Intrinsic-gain sanity check:** $Q_1$'s unloaded intrinsic gain is $g_{m1} r_{o1} = 2000$. Loading equally by $r_{o2} = r_{o1}$ cuts gain in half to $1000$, loading by $R_L = 50\text{ k}\Omega$ halves it again to $500$, and the $0.80$ input divider brings it cleanly to $-400\text{ V/V}$.

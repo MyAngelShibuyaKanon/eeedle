@@ -1,0 +1,92 @@
+---
+id: 2026-12-10-bjt-coupling-capacitor-low-freq-corner
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-12-10
+title: Lower Cutoff Frequency of a Dual-Coupled Common-Emitter Stage via SCTC
+difficulty: medium
+tags:
+  - Frequency Response
+  - Coupling Capacitors
+  - Short-Circuit Time Constants
+  - Common-Emitter
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 51.73
+  unit: Hz
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+An audio common-emitter amplifier uses input and output AC-coupling capacitors $C_1 = 2.0\,\mu\text{F}$ and $C_2 = 1.0\,\mu\text{F}$, as shown in the small-signal mid/low-frequency network below:
+
+```circuitikz label="Dual-Coupled Common-Emitter Amplifier (Low-Frequency AC Model)"
+\begin{circuitikz}[american, scale=0.88]
+  \draw (0, 0) node[ground] {} to[sV, l={$v_s$}] (0, 2.6)
+        to[R, l={$R_s = 500\,\Omega$}] (2.7, 2.6)
+        to[C, l={$C_1 = 2.0\,\mu\text{F}$}] (5.2, 2.6) coordinate (b_node)
+        to[R, l_={$R_B = 10\text{ k}\Omega$}, *-] (5.2, 0) node[ground] {};
+  \draw (8.2, 2.6) node[npn] (Q1) {};
+  \node[right] at (8.55, 2.6) {$Q_1$};
+  \draw (b_node) -- (Q1.B);
+  \draw (Q1.E) -- (8.2, 0) node[ground] {};
+  \draw (8.2, 5.2) node[vcc] {$V_{CC}$} to[R, l_={$R_C = 4.0\text{ k}\Omega$}] (Q1.C);
+  \draw (Q1.C) to[short, *-] ++(0.9, 0) to[C, l={$C_2 = 1.0\,\mu\text{F}$}] ++(2.6, 0) coordinate (out)
+        to[R, l={$R_L = 4.0\text{ k}\Omega$}, *-] (out |- 0, 0) node[ground] {};
+  \draw (out) to[short, -o] ++(1.2, 0) node[right] {$v_{\text{out}}$};
+\end{circuitikz}
+```
+
+The transistor is biased in forward-active mode with $g_m = 40\text{ mS}$, $\beta = 100$ ($r_\pi = 2.5\text{ k}\Omega$), and $r_o \to \infty$, with its emitter tied directly to ground and base biasing Thévenin resistance $R_B = R_1 \parallel R_2 = 10.0\text{ k}\Omega$.
+
+Using the **Short-Circuit Time Constants (SCTC)** method $f_L \approx \dfrac{1}{2\pi}\sum_i \dfrac{1}{R_{Ci} C_i}$, compute the estimated lower $-3\text{ dB}$ cutoff frequency **$f_L$** in **hertz ($\text{Hz}$)**.
+
+## Hints
+
+### Hint 1
+In the SCTC method, set $v_s = 0$ and find the resistance $R_{C1}$ seen across $C_1$ (with $C_2$ shorted) and $R_{C2}$ seen across $C_2$ (with $C_1$ shorted).
+
+### Hint 2
+For $C_1$: $R_{C1} = R_s + (R_B \parallel r_\pi)$. For $C_2$: since $r_o \to \infty$, the collector current source is open when $v_\pi = 0$, giving $R_{C2} = R_C + R_L$. Sum the two individual pole frequencies $f_{p1} + f_{p2}$.
+
+## Summary
+
+$f_{p1} = 31.83\text{ Hz},\; f_{p2} = 19.89\text{ Hz} \implies f_{L,\text{SCTC}} = f_{p1} + f_{p2} \approx \mathbf{51.73\text{ Hz}}$
+
+## Solution
+
+1. **Compute the input coupling resistance $R_{C1}$ and pole $f_{p1}$:**
+   Looking into the amplifier base with $v_s = 0$, the shunt input resistance is $R_B \parallel r_\pi$:
+   $$R_{\text{in}} = R_B \parallel r_\pi = 10.0\text{ k}\Omega \parallel 2.50\text{ k}\Omega = \frac{25.0}{12.5}\text{ k}\Omega = 2.00\text{ k}\Omega$$
+   Since $C_1$ sits in **series** between $R_s$ and $R_{\text{in}}$, the resistance across $C_1$'s terminals is their **sum**:
+   $$R_{C1} = R_s + R_{\text{in}} = 500\,\Omega + 2000\,\Omega = 2.50\text{ k}\Omega$$
+   Thus the input coupling pole is:
+   $$f_{p1} = \frac{1}{2\pi R_{C1} C_1} = \frac{1}{2\pi (2500\,\Omega)(2.0\times 10^{-6}\text{ F})} = \frac{100}{\pi}\text{ Hz} \approx 31.831\text{ Hz}$$
+
+2. **Compute the output coupling resistance $R_{C2}$ and pole $f_{p2}$:**
+   With $v_s = 0$ and $C_1$ shorted, $v_\pi = 0$, so $g_m v_\pi = 0$ (open circuit). With $r_o \to \infty$, the resistance looking left of $C_2$ is simply $R_C$, in **series** with $R_L$ on the right:
+   $$R_{C2} = R_C + R_L = 4.0\text{ k}\Omega + 4.0\text{ k}\Omega = 8.0\text{ k}\Omega$$
+   Thus the output coupling pole is:
+   $$f_{p2} = \frac{1}{2\pi R_{C2} C_2} = \frac{1}{2\pi (8000\,\Omega)(1.0\times 10^{-6}\text{ F})} = \frac{125}{2\pi}\text{ Hz} \approx 19.894\text{ Hz}$$
+
+3. **Sum the reciprocal time constants via the SCTC formula:**
+   $$f_{L,\text{SCTC}} = \frac{1}{2\pi}\left(\frac{1}{R_{C1} C_1} + \frac{1}{R_{C2} C_2}\right) = f_{p1} + f_{p2} = 31.831 + 19.894 = 51.725\text{ Hz} \approx 51.73\text{ Hz}$$
+
+<Plot
+  mode="2d"
+  label="Low-Frequency Roll-Off |H(jf)/H_mid| [dB] vs. log10(f [Hz])"
+  xRange={[0.5, 3.0]}
+  yRange={[-45, 2]}
+  caption="Exact dual-pole response (emerald) rolls off at +40 dB/dec below f_p2 = 19.9 Hz, crossing −3.01 dB at f_L,exact = 40.6 Hz (sky). The conservative SCTC bound f_L,SCTC = f_p1 + f_p2 = 51.73 Hz (orange) safely upper-bounds the true lower cutoff (guaranteeing at least −1.8 dB flatness above 51.7 Hz)."
+>
+  <Function fn="-10 * Math.log10((1 + Math.pow(31.831 / Math.pow(10, x), 2)) * (1 + Math.pow(19.894 / Math.pow(10, x), 2)))" color="emerald" width={2.5} />
+  <Asymptote y={-3.01} color="slate" width={1.2} />
+  <Point at={[1.609, -3.01]} color="sky" size={6} label="Exact −3 dB (40.6 Hz)" />
+  <Point at={[1.7137, -1.84]} color="orange" size={7} label="SCTC bound (51.73 Hz)" />
+</Plot>
+
+## Pitfalls
+
+Two classic traps occur on coupling-capacitor SCTC problems: (1) **putting $R_C$ and $R_L$ in parallel ($2.0\text{ k}\Omega$) instead of series ($8.0\text{ k}\Omega$)** — remember that $C_2$ sits in **series** between $R_C$ and $R_L$, so current through $C_2$ flows through $R_C + R_L$ (using $R_C \parallel R_L$ inflates $f_{p2}$ by $4\times$ to $79.6\text{ Hz}$!); and (2) **forgetting $r_\pi$ in parallel with $R_B$** when finding $R_{C1}$ (giving $R_{C1} = 10.5\text{ k}\Omega$ instead of $2.5\text{ k}\Omega$). **Design note:** SCTC always produces a **conservative upper bound** on the true lower $-3\text{ dB}$ frequency ($51.73\text{ Hz} \gt f_{L,\text{exact}} = 40.64\text{ Hz}$), just as OCTC produces a conservative lower bound on $f_H$!

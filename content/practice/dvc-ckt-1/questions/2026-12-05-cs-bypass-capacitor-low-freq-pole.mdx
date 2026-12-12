@@ -1,0 +1,91 @@
+---
+id: 2026-12-05-cs-bypass-capacitor-low-freq-pole
+course: dvc-ckt-1
+unit: 3
+dailyDate: 2026-12-05
+title: Low-Frequency Pole Set by a Source Bypass Capacitor in a Common-Source Stage
+difficulty: medium
+tags:
+  - Frequency Response
+  - Bypass Capacitor
+  - Common-Source
+  - MOSFET
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 39.79
+  unit: Hz
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+Consider the saturated NMOS common-source amplifier shown below with transconductance $g_m = 4.0\text{ mS}$, negligible channel-length modulation ($r_o \to \infty$, body tied to source), drain resistor $R_D = 5.0\text{ k}\Omega$, source resistor $R_S = 1.0\text{ k}\Omega$, and source bypass capacitor $C_S = 20\,\mu\text{F}$:
+
+```circuitikz label="NMOS Common-Source Amplifier with Source Bypass Capacitor"
+\begin{circuitikz}[american, scale=0.92]
+  \ctikzset{tripoles/mos style/arrows}
+  \draw (0, 0) node[nmos] (M1) {};
+  \node[right] at (0.45, 0) {$M_1$};
+  \draw (0, 3.0) node[vcc] {$V_{DD}$} to[R, l_={$R_D = 5.0\text{ k}\Omega$}] (0, 1.3) node[circ] (D) {} -- (M1.D);
+  \draw (D) to[short, -o] (2.4, 1.3) node[right] {$v_{\text{out}}$};
+  \draw (M1.G) to[short, -o] (-2.2, 0) node[left] {$v_{\text{in}}$};
+  \draw (M1.S) -- (0, -1.1) node[circ] (S) {} to[R, l_={$R_S = 1.0\text{ k}\Omega$}] (0, -3.3) node[ground] {};
+  \draw (S) -- (2.2, -1.1) to[C, l={$C_S = 20\,\mu\text{F}$}] (2.2, -3.3) node[ground] {};
+\end{circuitikz}
+```
+
+Assume all DC biasing and input/output coupling networks behave ideally at all frequencies of interest, so $C_S$ alone governs the low-frequency transition from degenerated low-frequency gain to full midband gain.
+
+Compute the **low-frequency pole $f_{pS}$** (in **hertz, $\text{Hz}$**) introduced by the source bypass capacitor $C_S$.
+
+## Hints
+
+### Hint 1
+In the small-signal $s$-domain model, the degenerated CS transfer function is $H(s) = \dfrac{-g_m R_D}{1 + g_m Z_S(s)}$ where $Z_S(s) = R_S \parallel \dfrac{1}{s C_S} = \dfrac{R_S}{1 + s R_S C_S}$.
+
+### Hint 2
+Alternatively, find the small-signal resistance $R_{\text{eq},S}$ looking out of the terminals of $C_S$ with $v_{\text{in}} = 0$: looking up into the MOSFET source gives $\dfrac{1}{g_m}$ in parallel with $R_S$! Then $f_{pS} = \dfrac{1}{2\pi (R_S \parallel 1/g_m) C_S}$.
+
+## Summary
+
+$R_{\text{eq},S} = R_S \parallel \dfrac{1}{g_m} = 1000\,\Omega \parallel 250\,\Omega = 200\,\Omega \implies f_{pS} = \dfrac{1}{2\pi (200\,\Omega)(20\,\mu\text{F})} \approx \mathbf{39.79\text{ Hz}}$
+
+## Solution
+
+1. **Derive the exact $s$-domain voltage transfer function $H(s) = V_{\text{out}}(s)/V_{\text{in}}(s)$:**
+   The source network impedance is $R_S$ in parallel with $C_S$:
+   $$Z_S(s) = R_S \parallel \frac{1}{s C_S} = \frac{R_S}{1 + s R_S C_S}$$
+   For a source-degenerated common-source stage with $r_o \to \infty$:
+   $$H(s) = \frac{-g_m R_D}{1 + g_m Z_S(s)} = \frac{-g_m R_D}{1 + \dfrac{g_m R_S}{1 + s R_S C_S}} = -g_m R_D\,\frac{1 + s R_S C_S}{(1 + g_m R_S) + s R_S C_S}$$
+   Factoring $(1 + g_m R_S)$ out of the denominator exposes the exact zero and pole:
+   $$H(s) = -\frac{g_m R_D}{1 + g_m R_S}\cdot\frac{1 + s/\omega_{zS}}{1 + s/\omega_{pS}}$$
+   where:
+   $$\omega_{zS} = \frac{1}{R_S C_S}, \qquad \omega_{pS} = \frac{1 + g_m R_S}{R_S C_S} = \frac{1}{(R_S \parallel 1/g_m) C_S}$$
+
+2. **Verify via small-signal resistance seen by $C_S$:**
+   With $v_{\text{in}} = 0$ (gate grounded), a test voltage $v_x$ applied at the source forces $v_{gs} = -v_x$, drawing drain-to-source current $i_x = -g_m v_{gs} = +g_m v_x$ upward into the source terminal — an equivalent resistance of $1/g_m$ in parallel with $R_S$:
+   $$\frac{1}{g_m} = \frac{1}{4.0\text{ mS}} = 250\,\Omega$$
+   $$R_{\text{eq},S} = R_S \parallel \frac{1}{g_m} = \frac{(1000\,\Omega)(250\,\Omega)}{1000\,\Omega + 250\,\Omega} = 200\,\Omega$$
+
+3. **Compute the cyclic pole frequency $f_{pS}$:**
+   $$\omega_{pS} = \frac{1}{R_{\text{eq},S} C_S} = \frac{1}{(200\,\Omega)(20\times 10^{-6}\text{ F})} = 250\text{ rad/s}$$
+   $$f_{pS} = \frac{\omega_{pS}}{2\pi} = \frac{250}{2\pi}\text{ Hz} \approx 39.789\text{ Hz} \approx 39.79\text{ Hz}$$
+   *(Note that the zero sits $1 + g_m R_S = 5\times$ lower at $f_{zS} = \dfrac{1}{2\pi R_S C_S} \approx 7.96\text{ Hz}$, where the gain transitions from the degenerated DC shelf $|A_{v,\text{DC}}| = 4.0\text{ V/V}$ ($+12.0\text{ dB}$) up to the midband gain $|A_{v,\text{mid}}| = 20.0\text{ V/V}$ ($+26.0\text{ dB}$).)*
+
+<Plot
+  mode="2d"
+  label="Bypass-Capacitor Low-Frequency Transition |H(jf)| [dB] vs. log10(f [Hz])"
+  xRange={[0.2, 2.8]}
+  yRange={[10, 28]}
+  caption="Gain rises from the degenerated low-frequency shelf (+12.04 dB) starting near the zero f_zS = 7.96 Hz (x = 0.901, sky) and levels off to the full midband gain (+26.02 dB) above the bypass pole f_pS = 39.79 Hz (x = 1.600, orange), where gain sits 3 dB below midband."
+>
+  <Function fn="12.0412 + 10 * Math.log10((1 + Math.pow(Math.pow(10, x) / 7.9577, 2)) / (1 + Math.pow(Math.pow(10, x) / 39.7887, 2)))" color="emerald" width={2.5} />
+  <Asymptote y={26.02} color="slate" width={1.2} />
+  <Point at={[0.9008, 14.88]} color="sky" size={5} label="f_zS = 7.96 Hz" />
+  <Point at={[1.5998, 23.18]} color="orange" size={7} label="f_pS = 39.79 Hz" />
+</Plot>
+
+## Pitfalls
+
+The #1 mistake on bypass-capacitor problems is computing $f = \dfrac{1}{2\pi R_S C_S} = 7.96\text{ Hz}$ — that gives the **zero** $f_{zS}$, NOT the dominant **pole** $f_{pS}$! Because the active transistor looks like a low resistance $1/g_m = 250\,\Omega$ in parallel with $R_S = 1.0\text{ k}\Omega$, $C_S$ must be $1 + g_m R_S = 5\times$ larger than a naive $R_S C_S$ estimate to keep $f_{pS}$ below a target audio cutoff. **Physical check:** At $f = f_{pS} = 39.79\text{ Hz}$, $|X_{CS}| = 200\,\Omega = R_S \parallel (1/g_m)$, confirming that $C_S$ effectively shunts the source node only above $39.79\text{ Hz}$.

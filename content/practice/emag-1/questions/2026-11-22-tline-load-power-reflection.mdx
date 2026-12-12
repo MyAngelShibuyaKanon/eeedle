@@ -1,0 +1,60 @@
+---
+id: 2026-11-22-tline-load-power-reflection
+course: emag-1
+unit: 3
+dailyDate: 2026-11-22
+title: Load Power Delivery on a Mismatched Lossless Transmission Line
+difficulty: medium
+tags:
+  - Transmission Lines
+  - Reflection Coefficient
+  - Power Transfer
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 15
+  unit: W
+  tolerancePct: 1.5
+---
+
+## Prompt
+
+A lossless coaxial transmission line with characteristic impedance $Z_0 = 50\,\Omega$ feeds a purely resistive load $Z_L = 150\,\Omega$, as sketched below:
+
+```circuitikz label="Mismatched Lossless Transmission Line"
+\draw (0,1.6) to[short, o-] (0.8,1.6) to[tline, l={$Z_0 = 50\,\Omega$}] (4.2,1.6) -- (5.0,1.6)
+  to[R, l={$Z_L = 150\,\Omega$}] (5.0,0)
+  -- (4.2,0) -- (0.8,0) to[short, -o] (0,0);
+\node[left] at (0,0.8) {$P_{\text{inc}} = 20\text{ W}$};
+```
+
+If the forward-traveling incident wave carries time-average power $P_{\text{inc}} = 20\text{ W}$ toward the load, compute the **time-average power absorbed by the load** $P_L$ (in **watts, $\text{W}$**).
+
+## Hints
+
+### Hint 1
+First compute the voltage reflection coefficient at the load: $\Gamma_L = \dfrac{Z_L - Z_0}{Z_L + Z_0}$.
+
+### Hint 2
+Reflected power scales with the **square** of $|\Gamma_L|$: $P_{\text{ref}} = |\Gamma_L|^2 P_{\text{inc}}$, so $P_L = P_{\text{inc}}\bigl(1 - |\Gamma_L|^2\bigr)$.
+
+## Summary
+
+$P_L = P_{\text{inc}}(1 - |\Gamma_L|^2) = \mathbf{15.0\text{ W}}$ (with $\Gamma_L = 0.5$ and $\text{VSWR} = 3$)
+
+## Solution
+
+1. **Compute the load voltage reflection coefficient $\Gamma_L$:**
+   $$\Gamma_L = \frac{Z_L - Z_0}{Z_L + Z_0} = \frac{150 - 50}{150 + 50} = \frac{100}{200} = +0.5$$
+
+2. **Compute the reflected power fraction $|\Gamma_L|^2$:**
+   Because power is proportional to $|V|^2 / (2Z_0)$, the fraction of incident power reflected back toward the generator is:
+   $$\frac{P_{\text{ref}}}{P_{\text{inc}}} = |\Gamma_L|^2 = (0.5)^2 = 0.25 \quad (25\%)$$
+
+3. **Apply power conservation on a lossless line:**
+   $$P_L = P_{\text{inc}} - P_{\text{ref}} = P_{\text{inc}}\bigl(1 - |\Gamma_L|^2\bigr) = 20\text{ W}\,(1 - 0.25) = 15.0\text{ W}$$
+   *(Note also that the mismatch produces a voltage standing wave ratio $\text{VSWR} = \frac{1 + |\Gamma_L|}{1 - |\Gamma_L|} = \frac{1.5}{0.5} = 3.0$.)*
+
+## Pitfalls
+
+The most common mistake is subtracting $|\Gamma_L|$ instead of $|\Gamma_L|^2$, which gives $20(1 - 0.5) = 10\text{ W}$. Remember that $\Gamma_L$ is a **voltage** ratio, whereas power scales with voltage **squared**!

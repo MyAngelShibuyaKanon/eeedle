@@ -1,0 +1,83 @@
+---
+id: 2026-12-03-two-sided-z-test-p-value
+course: engg-stat
+unit: 3
+dailyDate: 2026-12-03
+title: Two-Sided Z-Test and Exact p-Value for a Precision Resistor Process
+difficulty: easy
+tags:
+  - Hypothesis Testing
+  - Z-Test
+  - p-Value
+  - Sample Mean
+maxAttempts: 4
+answer:
+  type: numeric
+  value: 0.0214
+  tolerancePct: 2
+  toleranceAbs: 0.0005
+---
+
+## Prompt
+
+An automated laser-trimming production line manufactures precision metal-film resistors targeting a nominal mean resistance of $\mu_0 = 1000\,\Omega$. Long-term process control has established a known resistance standard deviation of $\sigma = 20\,\Omega$.
+
+A quality engineer samples $n = 25$ independent resistors from a newly calibrated batch and measures a sample mean of $\bar{x} = 1009.2\,\Omega$. To detect calibration drift in **either** direction, the engineer runs a **two-sided $Z$-test** of:
+
+$$H_0: \mu = 1000\,\Omega \qquad \text{vs.} \qquad H_1: \mu \ne 1000\,\Omega$$
+
+Using the reference standard normal CDF table below, compute the **two-sided $p$-value** of this observation (enter as a decimal between `0` and `1`, rounded to four decimal places):
+
+- $\Phi(2.00) = 0.97725$
+- $\Phi(2.20) = 0.98610$
+- $\Phi(2.30) = 0.98928$
+- $\Phi(2.40) = 0.99180$
+
+## Hints
+
+### Hint 1
+Under $H_0$, the sample mean obeys $\bar{X} \sim \mathcal{N}\!\left(\mu_0,\, \dfrac{\sigma^2}{n}\right)$, so compute the standard error $\text{SE} = \dfrac{\sigma}{\sqrt{n}}$ and the standardized test statistic $z_{\text{obs}} = \dfrac{\bar{x} - \mu_0}{\text{SE}}$.
+
+### Hint 2
+Because the alternative $H_1: \mu \ne \mu_0$ is **two-sided**, deviations equally extreme in **both** tails count: $p = P(|Z| \ge |z_{\text{obs}}|) = 2\bigl(1 - \Phi(|z_{\text{obs}}|)\bigr)$.
+
+## Summary
+
+$z_{\text{obs}} = +2.30 \implies p = 2\bigl(1 - \Phi(2.30)\bigr) = 2(0.01072) = \mathbf{0.0214}$ (reject $H_0$ at $\alpha = 0.05$, fail to reject at $\alpha = 0.01$)
+
+## Solution
+
+1. **Compute the standard error of the sample mean $\bar{X}$:**
+   With known process standard deviation $\sigma = 20\,\Omega$ and $n = 25$ independent resistors:
+   $$\text{SE}(\bar{X}) = \frac{\sigma}{\sqrt{n}} = \frac{20\,\Omega}{\sqrt{25}} = \frac{20}{5} = 4.0\,\Omega$$
+
+2. **Calculate the observed $Z$-test statistic under $H_0: \mu = 1000\,\Omega$:**
+   $$z_{\text{obs}} = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}} = \frac{1009.2 - 1000}{4.0} = \frac{9.2}{4.0} = +2.30$$
+
+3. **Compute the two-sided $p$-value:**
+   For a two-sided alternative $H_1: \mu \ne 1000\,\Omega$, the $p$-value is the probability under $H_0$ of observing a statistic at least as extreme in magnitude as $|z_{\text{obs}}| = 2.30$:
+   $$p = P(|Z| \ge 2.30 \mid H_0) = P(Z \le -2.30) + P(Z \ge +2.30) = 2\bigl(1 - \Phi(2.30)\bigr)$$
+   Substituting $\Phi(2.30) = 0.98928$:
+   $$p = 2(1 - 0.98928) = 2(0.01072) = 0.02144 \approx 0.0214$$
+   *(Operational interpretation: since $0.01 \lt p \lt 0.05$, the shift is statistically significant at the $\alpha = 0.05$ level, but not at the stricter $\alpha = 0.01$ level.)*
+
+<Plot
+  mode="2d"
+  label="Standard Normal Null Distribution Z ~ N(0, 1) and Two-Sided p-Value Tails"
+  xRange={[-3.8, 3.8]}
+  yRange={[-0.02, 0.44]}
+  caption="Standard normal density under H₀ (sky). The two shaded rose tails |z| ≥ 2.30 each have area 0.01072, summing to the two-sided p-value p = 0.0214."
+>
+  <Region fn="Math.abs(x) >= 2.3 && y >= 0 && y <= 0.3989423 * Math.exp(-0.5 * x * x)" color="rose" opacity={0.4} />
+  <Function fn="0.3989423 * Math.exp(-0.5 * x * x)" color="sky" width={2.5} />
+  <Line from={[2.3, 0]} to={[2.3, 0.0283]} color="rose" width={2} dashed={true} />
+  <Line from={[-2.3, 0]} to={[-2.3, 0.0283]} color="rose" width={2} dashed={true} />
+  <Point at={[2.3, 0.0283]} color="rose" size={6} label="z_obs = +2.30" />
+  <Point at={[-2.3, 0.0283]} color="rose" size={6} label="-2.30" />
+  <Label text="0.0107" at={[2.45, 0.06]} color="rose" />
+  <Label text="0.0107" at={[-3.45, 0.06]} color="rose" />
+</Plot>
+
+## Pitfalls
+
+Two common mistakes occur here: (1) **reporting the one-sided tail $1 - \Phi(2.30) = 0.0107$** instead of doubling it for a two-sided test ($H_1: \mu \ne \mu_0$), which understates the $p$-value by a factor of $2$; and (2) **forgetting the $\sqrt{n}$ factor** in the standard error, yielding $z = 9.2/20 = 0.46$ instead of $2.30$. **Sanity check:** Because $|z_{\text{obs}}| = 2.30$ sits between $z_{0.025} = 1.96$ ($p = 0.05$) and $z_{0.005} = 2.576$ ($p = 0.01$), the two-sided $p$-value must lie strictly between $0.01$ and $0.05$ — and $0.0214$ fits right in the middle!
