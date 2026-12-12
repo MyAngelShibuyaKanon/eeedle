@@ -1,5 +1,10 @@
 # EEEdle
 
+## WARNING: This is absolute vibecoded slop, no EEEI student is realistically gonna be maintaining this
+
+(I did ensure that the process on making questions and stuff be human readable and writable and the design itself is not completely vibecoded, made it Ikuyo Kita coloured myself lmao)
+(The custom components like circuits, plots are though because i am absolutely not gonna be able to write nor maintain those sonion)
+
 A Wordle-inspired daily Electrical & Electronics Engineering practice platform built with **Astro**, **Preact**, **Tailwind CSS**, **Cloudflare Workers + R2**, and [`@quertzpage/ui`](./packages/ui).
 
 Each active course publishes a daily problem with instant numeric/MCQ/short-text checking, SI-prefix unit conversion, progressive hints, inline CircuiTikZ schematics, interactive 2D/3D plots, and step-by-step KaTeX derivations.
@@ -27,10 +32,12 @@ pnpm dev
 ```
 
 This starts:
+
 - Astro dev server at `http://localhost:4322`
 - Loopback-only local content server (`content/practice/`) at `http://127.0.0.1:4001`
 
 ### Prerequisites for Content Authoring
+
 - **Node.js** `>= 22.12.0` and **pnpm**
 - Optional (only needed when compiling new CircuiTikZ schematics or OG cards): `texlive` (`latex` + `circuitikz` + `dvisvgm`) and `librsvg` (`rsvg-convert`)
 
@@ -50,13 +57,17 @@ This starts:
 
 1. Create an R2 bucket named `eeedle` (keep public `r2.dev` access **disabled**).
 2. Authenticate Wrangler (`pnpm exec wrangler login`) and upload practice content:
+
    ```bash
    pnpm sync -- --prune
    ```
+
 3. Deploy the Worker:
+
    ```bash
    pnpm deploy
    ```
+
 4. *(Optional)* When attaching a custom domain later, set `"workers_dev": false` in [wrangler.jsonc](./wrangler.jsonc) so traffic flows exclusively through your Cloudflare zone's WAF and rate-limiting rules.
 
 ## Contributing & Documentation
