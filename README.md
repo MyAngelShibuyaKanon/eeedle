@@ -3,6 +3,7 @@
 ## WARNING: This is absolute vibecoded slop, no EEEI student is realistically gonna be maintaining this
 
 (I did ensure that the process on making questions and stuff be human readable and writable and the design itself is not completely vibecoded, made it Ikuyo Kita coloured myself lmao)
+
 (The custom components like circuits, plots are though because i am absolutely not gonna be able to write nor maintain those sonion)
 
 A Wordle-inspired daily Electrical & Electronics Engineering practice platform built with **Astro**, **Preact**, **Tailwind CSS**, **Cloudflare Workers + R2**, and [`@quertzpage/ui`](./packages/ui).
