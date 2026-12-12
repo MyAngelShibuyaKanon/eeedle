@@ -1,0 +1,26 @@
+{
+  "id": "2026-11-20-crlb-gaussian-noise-power",
+  "course": "engg-stat",
+  "unit": 3,
+  "dailyDate": "2026-11-20",
+  "title": "Cramér–Rao Lower Bound for Unknown Gaussian Noise Power",
+  "difficulty": "hard",
+  "tags": ["Cramér-Rao Bound", "Fisher Information", "Point Estimation"],
+  "maxAttempts": 4,
+  "prompt": "A baseband receiver collects $n = 25$ i.i.d. zero-mean Gaussian thermal noise samples $X_1, \\dots, X_{25} \\sim \\mathcal{N}(0,\\, \\theta)$, where the unknown parameter to be estimated is the **noise power (variance)** $\\theta = \\sigma^2 > 0$, with single-sample PDF:\n\n$$f(x; \\theta) = \\frac{1}{\\sqrt{2\\pi\\theta}} \\exp\\!\\left(-\\frac{x^2}{2\\theta}\\right)$$\n\nAt a true noise power of $\\theta = 5\\text{ mW}$, compute the **Cramér–Rao Lower Bound (CRLB)** on the variance of any unbiased estimator $\\hat{\\theta}$ of $\\theta$ (in $\\text{mW}^2$).",
+  "answer": {
+    "type": "numeric",
+    "value": 2,
+    "unit": "mW^2",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "Write the single-sample log-likelihood $\\ell(\\theta; X) = -\\dfrac{1}{2}\\ln(2\\pi) - \\dfrac{1}{2}\\ln\\theta - \\dfrac{X^2}{2\\theta}$ and differentiate twice with respect to $\\theta$ (not $\\sigma$!).",
+    "Use $E[X^2] = \\theta$ to show that single-sample Fisher Information is $I_1(\\theta) = \\dfrac{1}{2\\theta^2}$, so $I_n(\\theta) = \\dfrac{n}{2\\theta^2}$ and $\\text{CRLB} = \\dfrac{2\\theta^2}{n}$."
+  ],
+  "solution": {
+    "summary": "$\\operatorname{Var}(\\hat{\\theta}) \\ge \\dfrac{2\\theta^2}{n} = \\dfrac{2(5^2)}{25} = \\mathbf{2.0\\text{ mW}^2}$",
+    "steps": "1. **Form the single-sample log-likelihood in terms of $\\theta = \\sigma^2$:**\n   $$\\ell(\\theta; X) = \\ln f(X; \\theta) = -\\frac{1}{2}\\ln(2\\pi) - \\frac{1}{2}\\ln\\theta - \\frac{X^2}{2\\theta}$$\n\n2. **Compute the first and second derivatives with respect to $\\theta$:**\n   $$\\frac{\\partial \\ell}{\\partial \\theta} = -\\frac{1}{2\\theta} + \\frac{X^2}{2\\theta^2}$$\n   $$\\frac{\\partial^2 \\ell}{\\partial \\theta^2} = \\frac{1}{2\\theta^2} - \\frac{X^2}{\\theta^3}$$\n\n3. **Take the negative expectation to obtain single-sample Fisher Information $I_1(\\theta)$:**\n   Since $X \\sim \\mathcal{N}(0, \\theta)$, we have $E[X^2] = \\operatorname{Var}(X) + (E[X])^2 = \\theta$:\n   $$I_1(\\theta) = -E\\!\\left[\\frac{1}{2\\theta^2} - \\frac{X^2}{\\theta^3}\\right] = -\\frac{1}{2\\theta^2} + \\frac{\\theta}{\\theta^3} = \\frac{1}{2\\theta^2}$$\n\n4. **Scale to $n = 25$ i.i.d. samples and invert for the CRLB:**\n   $$I_n(\\theta) = n\\,I_1(\\theta) = \\frac{n}{2\\theta^2} \\implies \\text{CRLB} = \\frac{1}{I_n(\\theta)} = \\frac{2\\theta^2}{n}$$\n   Substituting $n = 25$ and $\\theta = 5\\text{ mW}$:\n   $$\\text{CRLB} = \\frac{2(5)^2}{25} = \\frac{50}{25} = 2.0\\text{ mW}^2$$\n   *(Bonus check: the sample power estimator $\\hat{\\theta} = \\frac{1}{n}\\sum_{i=1}^n X_i^2$ is unbiased and has variance $\\frac{\\operatorname{Var}(X^2)}{n} = \\frac{2\\theta^2}{n} = 2.0\\text{ mW}^2$, so it is **efficient**!)*",
+    "pitfalls": "Be careful not to differentiate with respect to $\\sigma$ instead of $\\theta = \\sigma^2$! Also verify dimensional consistency: if $\\theta$ has units of $\\text{mW}$, then $\\operatorname{Var}(\\hat{\\theta})$ must have units of $\\text{mW}^2$, which matches $2\\theta^2 / n$."
+  }
+}

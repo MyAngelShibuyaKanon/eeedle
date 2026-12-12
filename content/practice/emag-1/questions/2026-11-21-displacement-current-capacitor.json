@@ -1,0 +1,26 @@
+{
+  "id": "2026-11-21-displacement-current-capacitor",
+  "course": "emag-1",
+  "unit": 3,
+  "dailyDate": "2026-11-21",
+  "title": "Peak Displacement Current in a Parallel-Plate Dielectric",
+  "difficulty": "easy",
+  "tags": ["Displacement Current", "Maxwell's Equations", "Time-Varying Fields"],
+  "maxAttempts": 4,
+  "prompt": "A lossless parallel-plate capacitor has plate area $A = 0.04\\text{ m}^2$ and is filled with a homogeneous dielectric of relative permittivity $\\varepsilon_r = 4$ (take $\\varepsilon_0 = 8.854\\times 10^{-12}\\text{ F/m}$). Neglecting fringing, the electric field between the plates is uniform and perpendicular to the plates:\n\n$$\\vec{E}(t) = 5\\times 10^5 \\sin(2\\times 10^6\\,t)\\,\\hat{a}_z\\text{ V/m}$$\n\nCompute the **peak magnitude of the displacement current** $I_{d,\\max}$ flowing between the plates (in **amperes, $\\text{A}$**).",
+  "answer": {
+    "type": "numeric",
+    "value": 1.417,
+    "unit": "A",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "Maxwell's displacement current density is $\\vec{J}_d = \\dfrac{\\partial \\vec{D}}{\\partial t} = \\varepsilon \\dfrac{\\partial \\vec{E}}{\\partial t}$, where $\\varepsilon = \\varepsilon_r \\varepsilon_0$.",
+    "Integrate over the uniform plate area $A$: $I_d(t) = \\varepsilon A \\dfrac{dE}{dt}$, so the peak value is $I_{d,\\max} = \\varepsilon_r \\varepsilon_0 A \\omega E_0$."
+  ],
+  "solution": {
+    "summary": "$I_{d,\\max} \\approx \\mathbf{1.417\\text{ A}}$",
+    "steps": "1. **Find the electric flux density $\\vec{D}(t)$ in the dielectric:**\n   $$\\varepsilon = \\varepsilon_r \\varepsilon_0 = 4(8.854\\times 10^{-12}\\text{ F/m}) = 3.5416\\times 10^{-11}\\text{ F/m}$$\n   $$\\vec{D}(t) = \\varepsilon \\vec{E}(t) = (3.5416\\times 10^{-11})(5\\times 10^5)\\sin(2\\times 10^6\\,t)\\,\\hat{a}_z = 1.7708\\times 10^{-5}\\sin(2\\times 10^6\\,t)\\,\\hat{a}_z\\text{ C/m}^2$$\n\n2. **Differentiate with respect to time to get displacement current density $\\vec{J}_d(t)$:**\n   $$\\vec{J}_d(t) = \\frac{\\partial \\vec{D}}{\\partial t} = (1.7708\\times 10^{-5})(2\\times 10^6)\\cos(2\\times 10^6\\,t)\\,\\hat{a}_z = 35.416\\cos(2\\times 10^6\\,t)\\,\\hat{a}_z\\text{ A/m}^2$$\n\n3. **Integrate over plate area $A = 0.04\\text{ m}^2$:**\n   $$I_d(t) = \\iint_A \\vec{J}_d(t)\\cdot d\\vec{S} = (35.416)(0.04)\\cos(2\\times 10^6\\,t) = 1.4166\\cos(2\\times 10^6\\,t)\\text{ A}$$\n   $$I_{d,\\max} \\approx 1.417\\text{ A}$$",
+    "pitfalls": "Watch two details: (1) don't forget $\\varepsilon_r = 4$ (using $\\varepsilon_0$ alone gives $0.354\\text{ A}$); (2) notice that $I_d(t)$ leads $E(t)$ by $90^\\circ$ ($\\cos$ vs. $\\sin$), matching the circuit terminal law $i(t) = C\\,dv/dt$ for a capacitor!"
+  }
+}

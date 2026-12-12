@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-07-mosfet-intrinsic-gain-ro-scaling",
+  "course": "dvc-ckt-1",
+  "unit": 3,
+  "dailyDate": "2026-12-07",
+  "title": "Small-Signal Intrinsic Voltage Gain of a Saturated Long-Channel NMOS",
+  "difficulty": "easy",
+  "tags": ["Small-Signal Models", "MOSFET", "Intrinsic Gain", "Transconductance"],
+  "maxAttempts": 4,
+  "prompt": "A long-channel NMOS transistor is biased in saturation at DC drain current $I_D = 0.20\\text{ mA}$ using the following device parameters:\n\n- Process transconductance parameter: $\\mu_n C_{\\text{ox}} = 200\\,\\mu\\text{A/V}^2$\n- Aspect ratio: $W/L = 50$\n- Early voltage: $V_A = 16.0\\text{ V}$ (with small-signal output resistance $r_o = V_A / I_D$)\n\nCompute the transistor's **small-signal intrinsic voltage gain** $A_0 = g_m r_o$ (the maximum unloaded low-frequency gain magnitude achievable with an ideal current-source load), in **$\\text{V/V}$**.",
+  "answer": {
+    "type": "numeric",
+    "value": 160,
+    "unit": "V/V",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "Using the quadratic saturation law $I_D = \\dfrac{1}{2}\\mu_n C_{\\text{ox}}(W/L)V_{OV}^2$, solve for the overdrive voltage $V_{OV}$ (or compute $g_m = \\sqrt{2\\mu_n C_{\\text{ox}}(W/L)I_D}$ directly).",
+    "Combine $g_m = \\dfrac{2 I_D}{V_{OV}}$ with $r_o = \\dfrac{V_A}{I_D}$ to verify the clean identity $A_0 = g_m r_o = \\dfrac{2 V_A}{V_{OV}}$."
+  ],
+  "solution": {
+    "summary": "$V_{OV} = 0.20\\text{ V},\\; g_m = 2.0\\text{ mS},\\; r_o = 80\\text{ k}\\Omega \\implies A_0 = g_m r_o = \\dfrac{2 V_A}{V_{OV}} = \\mathbf{160\\text{ V/V}}$ ($+44.1\\text{ dB}$)",
+    "steps": "1. **Compute the transconductance parameter $k_n$ and overdrive voltage $V_{OV}$:**\n   $$k_n = \\mu_n C_{\\text{ox}}\\left(\\frac{W}{L}\\right) = (200\\times 10^{-6}\\text{ A/V}^2)(50) = 10.0\\text{ mA/V}^2$$\n   From the square-law saturation equation $I_D = \\dfrac{1}{2}k_n V_{OV}^2$:\n   $$V_{OV} = \\sqrt{\\frac{2 I_D}{k_n}} = \\sqrt{\\frac{2(0.20\\text{ mA})}{10.0\\text{ mA/V}^2}} = \\sqrt{0.04\\text{ V}^2} = 0.20\\text{ V}$$\n\n2. **Compute $g_m$ and $r_o$ individually:**\n   $$g_m = \\frac{2 I_D}{V_{OV}} = \\frac{2(0.20\\text{ mA})}{0.20\\text{ V}} = 2.00\\text{ mS}$$\n   *(Equivalently, $g_m = \\sqrt{2 k_n I_D} = \\sqrt{2(10.0\\text{ mA/V}^2)(0.20\\text{ mA})} = \\sqrt{4.0\\text{ mS}^2} = 2.00\\text{ mS}$.)*\n   $$r_o = \\frac{V_A}{I_D} = \\frac{16.0\\text{ V}}{0.20\\text{ mA}} = 80.0\\text{ k}\\Omega$$\n\n3. **Multiply to obtain the intrinsic voltage gain $A_0$:**\n   $$A_0 = g_m r_o = (2.00\\times 10^{-3}\\text{ S})(80.0\\times 10^3\\,\\Omega) = 160\\text{ V/V}$$\n   Notice the universal MOSFET intrinsic-gain relation:\n   $$A_0 = \\left(\\frac{2 I_D}{V_{OV}}\\right)\\left(\\frac{V_A}{I_D}\\right) = \\frac{2 V_A}{V_{OV}} = \\frac{2(16.0\\text{ V})}{0.20\\text{ V}} = 160\\text{ V/V}$$\n\n<Plot\n  mode=\"2d\"\n  label=\"MOSFET Intrinsic Gain A₀ = g_m r_o [V/V] vs. Drain Current I_D [mA]\"\n  xRange={[0.05, 1.0]}\n  yRange={[0, 340]}\n  caption=\"Unlike a BJT whose intrinsic gain V_A/V_T is independent of I_C, a square-law MOSFET's intrinsic gain scales inversely with √I_D (A₀ = V_A √(2 k_n / I_D)): lowering I_D raises intrinsic gain at the expense of lower g_m and slower speed. At I_D = 0.20 mA (orange), A₀ = 160 V/V.\"\n>\n  <Function fn=\"16 * Math.sqrt(20 / x)\" color=\"emerald\" width={2.5} />\n  <Point at={[0.20, 160]} color=\"orange\" size={7} label=\"(0.20 mA, 160 V/V)\" />\n  <Point at={[0.80, 80]} color=\"sky\" size={5} label=\"4× I_D → ½ A₀ (80 V/V)\" />\n</Plot>",
+    "pitfalls": "Two classic errors show up here: (1) **dropping the factor of $2$** in $I_D = \\frac{1}{2}k_n V_{OV}^2$ or $g_m = 2 I_D / V_{OV}$ (reporting $80\\text{ V/V}$ or $113.1\\text{ V/V}$ instead of $160\\text{ V/V}$); and (2) **applying the BJT formula $g_m = I_D / V_T$** ($V_T = 25\\text{ mV}$) to a strong-inversion MOSFET (which wildly overestimates $g_m$ by $4\\times$ as $8.0\\text{ mS}$ and $A_0$ as $640\\text{ V/V}$!). **Unit sanity check:** $(10^{-3}\\text{ A/V})(10^3\\text{ V/A}) = 1$ (pure dimensionless $\\text{V/V}$), and $A_0 = 2V_A/V_{OV}$ confirms that operating at smaller $V_{OV}$ boosts MOSFET voltage gain."
+  }
+}

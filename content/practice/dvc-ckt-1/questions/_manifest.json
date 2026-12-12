@@ -1,0 +1,323 @@
+{
+  "course": "dvc-ckt-1",
+  "questions": [
+    {
+      "id": "2026-12-12-cs-rc-feedback-high-freq-bandwidth",
+      "title": "High-Frequency Bandwidth of an Actively Loaded Common-Source Stage via OCTC",
+      "unit": 3,
+      "dailyDate": "2026-12-12",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Frequency Response",
+        "OCTC",
+        "Common-Source",
+        "MOSFET"
+      ]
+    },
+    {
+      "id": "2026-12-11-active-degenerated-nmos-rout-gain",
+      "title": "Exact Small-Signal Output Resistance of an Actively Degenerated NMOS Cascode With Body Effect",
+      "unit": 3,
+      "dailyDate": "2026-12-11",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Source Degeneration",
+        "Output Resistance",
+        "Body Effect",
+        "MOSFET"
+      ]
+    },
+    {
+      "id": "2026-12-10-bjt-coupling-capacitor-low-freq-corner",
+      "title": "Lower Cutoff Frequency of a Dual-Coupled Common-Emitter Stage via SCTC",
+      "unit": 3,
+      "dailyDate": "2026-12-10",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Frequency Response",
+        "Coupling Capacitors",
+        "Short-Circuit Time Constants",
+        "Common-Emitter"
+      ]
+    },
+    {
+      "id": "2026-12-09-gain-bandwidth-product-cs-scaling",
+      "title": "Gain–Bandwidth Product and Miller Scaling in a Common-Source Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-12-09",
+      "difficulty": "easy",
+      "answerType": "mcq",
+      "tags": [
+        "Frequency Response",
+        "Gain-Bandwidth Product",
+        "Miller Effect",
+        "Common-Source"
+      ]
+    },
+    {
+      "id": "2026-12-08-bjt-common-base-input-resistance-gain",
+      "title": "Overall Midband Voltage Gain of a Common-Base BJT RF Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-12-08",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Common-Base Amplifier",
+        "Small-Signal Analysis",
+        "Input Resistance",
+        "BJT"
+      ]
+    },
+    {
+      "id": "2026-12-07-mosfet-intrinsic-gain-ro-scaling",
+      "title": "Small-Signal Intrinsic Voltage Gain of a Saturated Long-Channel NMOS",
+      "unit": 3,
+      "dailyDate": "2026-12-07",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Small-Signal Models",
+        "MOSFET",
+        "Intrinsic Gain",
+        "Transconductance"
+      ]
+    },
+    {
+      "id": "2026-12-06-hybrid-h-parameter-rin",
+      "title": "Loaded Input Resistance of a Bilateral Hybrid-Parameter Two-Port Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-12-06",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Two-Port Networks",
+        "Hybrid Parameters",
+        "Bilateral Amplifiers",
+        "Input Resistance"
+      ]
+    },
+    {
+      "id": "2026-12-05-cs-bypass-capacitor-low-freq-pole",
+      "title": "Low-Frequency Pole Set by a Source Bypass Capacitor in a Common-Source Stage",
+      "unit": 3,
+      "dailyDate": "2026-12-05",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Frequency Response",
+        "Bypass Capacitor",
+        "Common-Source",
+        "MOSFET"
+      ]
+    },
+    {
+      "id": "2026-12-04-nmos-cascode-voltage-gain",
+      "title": "Midband Voltage Gain of an Actively Loaded NMOS Cascode Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-12-04",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Small-Signal Analysis",
+        "Cascode Amplifier",
+        "Source Degeneration",
+        "MOSFET"
+      ]
+    },
+    {
+      "id": "2026-12-03-miller-effect-ce-high-freq-pole",
+      "title": "Miller-Effect Dominant Upper Cutoff Frequency of a Common-Emitter Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-12-03",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Frequency Response",
+        "Miller Effect",
+        "Common-Emitter",
+        "BJT"
+      ]
+    },
+    {
+      "id": "2026-12-02-bjt-emitter-follower-rout",
+      "title": "Small-Signal Output Resistance of a Voltage-Divider BJT Emitter Follower",
+      "unit": 3,
+      "dailyDate": "2026-12-02",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Small-Signal Analysis",
+        "Emitter Follower",
+        "Output Resistance",
+        "BJT"
+      ]
+    },
+    {
+      "id": "2026-12-01-bode-multi-pole-zero-asymptotes",
+      "title": "Asymptotic Bode Magnitude Plateau and High-Frequency Phase of a Lead-Lag Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-12-01",
+      "difficulty": "medium",
+      "answerType": "mcq",
+      "tags": [
+        "Frequency Response",
+        "Bode Plots",
+        "Transfer Functions",
+        "Poles and Zeros"
+      ]
+    },
+    {
+      "id": "2026-11-30-pnp-ce-current-mirror-load",
+      "title": "Midband Voltage Gain of a PNP Common-Emitter Stage with an NPN Current-Mirror Load",
+      "unit": 3,
+      "dailyDate": "2026-11-30",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Current Mirrors",
+        "Active Loads",
+        "Common-Emitter Amplifier",
+        "BJT"
+      ]
+    },
+    {
+      "id": "2026-11-29-bjt-ft-cpi-extraction",
+      "title": "Extracting Base-Emitter Capacitance from BJT Transition Frequency",
+      "unit": 3,
+      "dailyDate": "2026-11-29",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "BJT",
+        "Transition Frequency",
+        "Parasitic Capacitances",
+        "High-Frequency Model"
+      ]
+    },
+    {
+      "id": "2026-11-28-mosfet-source-follower-gain",
+      "title": "Midband Voltage Gain of a Short-Channel NMOS Source Follower",
+      "unit": 3,
+      "dailyDate": "2026-11-28",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Small-Signal Analysis",
+        "Source Follower",
+        "Common-Drain Amplifier",
+        "MOSFET"
+      ]
+    },
+    {
+      "id": "2026-11-27-mosfet-ft-geometry-scaling",
+      "title": "Geometry Scaling of MOSFET Transconductance, Capacitance, and Transition Frequency",
+      "unit": 3,
+      "dailyDate": "2026-11-27",
+      "difficulty": "medium",
+      "answerType": "mcq",
+      "tags": [
+        "MOSFET",
+        "Transition Frequency",
+        "Parasitic Capacitances",
+        "High-Frequency Model"
+      ]
+    },
+    {
+      "id": "2026-11-26-cascaded-two-port-gain-db",
+      "title": "Overall Decibel Voltage Gain of a Cascaded Unilateral Two-Port Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-11-26",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Two-Port Networks",
+        "Cascaded Amplifiers",
+        "Interstage Loading",
+        "Decibels"
+      ]
+    },
+    {
+      "id": "2026-11-25-rf-common-gate-gain",
+      "title": "Overall Voltage Gain of a 50-Ohm-Matched Common-Gate NMOS Stage",
+      "unit": 3,
+      "dailyDate": "2026-11-25",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Small-Signal Analysis",
+        "Common-Gate Amplifier",
+        "Input Matching",
+        "MOSFET"
+      ]
+    },
+    {
+      "id": "2026-11-24-active-loaded-degenerated-cs",
+      "title": "Voltage Gain of a Source-Degenerated NMOS CS Stage with PMOS Active Load",
+      "unit": 3,
+      "dailyDate": "2026-11-24",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Small-Signal Analysis",
+        "Common-Source Amplifier",
+        "Active Load",
+        "Source Degeneration"
+      ]
+    },
+    {
+      "id": "2026-11-23-degenerated-ce-gain",
+      "title": "Midband Voltage Gain of a Partially Bypassed Degenerated CE Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-11-23",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Small-Signal Analysis",
+        "Common-Emitter Amplifier",
+        "Emitter Degeneration"
+      ]
+    },
+    {
+      "id": "2026-11-22-degenerated-ce-gain",
+      "title": "Small-Signal Gain of an Emitter-Degenerated CE Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-11-22",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Emitter Degeneration",
+        "Common-Emitter",
+        "Small-Signal Analysis"
+      ]
+    },
+    {
+      "id": "2026-11-21-bjt-transition-frequency",
+      "title": "Unity-Gain Transition Frequency of a Forward-Active BJT",
+      "unit": 3,
+      "dailyDate": "2026-11-21",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Transition Frequency",
+        "Parasitic Capacitances",
+        "High-Frequency BJT"
+      ]
+    },
+    {
+      "id": "2026-11-20-active-load-cs-gain",
+      "title": "Voltage Gain of an Active-Loaded Common-Source Amplifier",
+      "unit": 3,
+      "dailyDate": "2026-11-20",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Active Loads",
+        "Common-Source",
+        "MOSFET Small-Signal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-11-poisson-mle-fisher-information-crlb",
+  "course": "engg-stat",
+  "unit": 3,
+  "dailyDate": "2026-12-11",
+  "title": "Fisher Information and Minimum Unbiased Standard Deviation for Poisson Arrivals",
+  "difficulty": "medium",
+  "tags": ["Fisher Information", "Cramér-Rao Bound", "Maximum Likelihood", "Poisson Distribution"],
+  "maxAttempts": 4,
+  "prompt": "A network telemetry appliance logs packet counts $K_1, K_2, \\dots, K_{20}$ over $n = 20$ independent $1$-second observation windows. The counts are modeled as i.i.d. Poisson random variables with unknown true arrival rate $\\lambda \\gt 0$ (in packets/s) and single-window PMF:\n\n$$p_K(k; \\lambda) = \\frac{\\lambda^k e^{-\\lambda}}{k!}, \\qquad k = 0, 1, 2, \\dots$$\n\nEvaluate the **Cramér–Rao Lower Bound (CRLB)** at the nominal operating rate $\\lambda = 5.0\\text{ packets/s}$, and compute the **minimum possible standard deviation** $\\sigma_{\\min}(\\hat{\\lambda}) = \\sqrt{\\operatorname{CRLB}(\\lambda)}$ achievable by **any unbiased estimator** of $\\lambda$, in **packets/s**.",
+  "answer": {
+    "type": "numeric",
+    "value": 0.5,
+    "unit": "packets/s",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "Write the single-sample log-likelihood $\\ln p_K(k; \\lambda) = k\\ln\\lambda - \\lambda - \\ln(k!)$, differentiate twice with respect to $\\lambda$, and take $I_1(\\lambda) = -E\\!\\left[\\dfrac{\\partial^2 \\ln p_K(K; \\lambda)}{\\partial \\lambda^2}\\right]$ using $E[K] = \\lambda$.",
+    "For $n$ i.i.d. observations, Fisher Information adds: $I_n(\\lambda) = n\\,I_1(\\lambda)$, so $\\operatorname{CRLB}(\\lambda) = \\dfrac{1}{I_n(\\lambda)}$ — remember to take the **square root** at the end to obtain the minimum standard deviation!"
+  ],
+  "solution": {
+    "summary": "$I_n(\\lambda) = \\dfrac{n}{\\lambda} = 4.0 \\implies \\operatorname{CRLB}(\\lambda) = \\dfrac{\\lambda}{n} = 0.25 \\implies \\sigma_{\\min}(\\hat{\\lambda}) = \\mathbf{0.50\\text{ packets/s}}$ (achieved with $100\\%$ efficiency by $\\hat{\\lambda}_{\\text{MLE}} = \\bar{K}$)",
+    "steps": "1. **Compute the single-sample Fisher Information $I_1(\\lambda)$:**\n   Take the natural logarithm of the Poisson PMF:\n   $$\\ln p_K(k; \\lambda) = k\\ln\\lambda - \\lambda - \\ln(k!)$$\n   Compute the first derivative (score function) and second derivative with respect to $\\lambda$:\n   $$\\frac{\\partial \\ln p_K}{\\partial \\lambda} = \\frac{k}{\\lambda} - 1, \\qquad \\frac{\\partial^2 \\ln p_K}{\\partial \\lambda^2} = -\\frac{k}{\\lambda^2}$$\n   Taking the negative expectation and using $E[K] = \\lambda$ for a $\\text{Poisson}(\\lambda)$ random variable:\n   $$I_1(\\lambda) = -E\\!\\left[-\\frac{K}{\\lambda^2}\\right] = \\frac{E[K]}{\\lambda^2} = \\frac{\\lambda}{\\lambda^2} = \\frac{1}{\\lambda}$$\n\n2. **Scale to $n = 20$ i.i.d. observation windows and invert for the CRLB:**\n   Because Fisher Information is additive across independent observations:\n   $$I_n(\\lambda) = n\\,I_1(\\lambda) = \\frac{n}{\\lambda} = \\frac{20}{5.0} = 4.0\\text{ (packets/s)}^{-2}$$\n   By the Cramér–Rao Inequality, any unbiased estimator $\\hat{\\lambda}$ satisfies:\n   $$\\operatorname{Var}(\\hat{\\lambda}) \\ge \\operatorname{CRLB}(\\lambda) = \\frac{1}{I_n(\\lambda)} = \\frac{\\lambda}{n} = \\frac{5.0}{20} = 0.25\\text{ (packets/s)}^2$$\n\n3. **Take the square root to get the minimum unbiased standard deviation:**\n   $$\\sigma_{\\min}(\\hat{\\lambda}) = \\sqrt{\\operatorname{CRLB}(\\lambda)} = \\sqrt{0.25} = 0.50\\text{ packets/s}$$\n\n4. **Bonus check — does the MLE achieve the CRLB?**\n   Setting the $n$-sample score $\\sum_{i=1}^n (K_i/\\lambda - 1) = 0$ gives $\\hat{\\lambda}_{\\text{MLE}} = \\bar{K} = \\frac{1}{n}\\sum_{i=1}^n K_i$. Since $E[\\bar{K}] = \\lambda$ and $\\operatorname{Var}(\\bar{K}) = \\operatorname{Var}(K_1)/n = \\lambda/n = \\operatorname{CRLB}(\\lambda)$, the sample mean $\\bar{K}$ is an **efficient (MVUE) estimator** hitting the bound with exact equality!",
+    "pitfalls": "Two frequent errors occur on CRLB questions: (1) **reporting the variance bound $\\operatorname{CRLB}(\\lambda) = 0.25\\text{ (packets/s)}^2$ instead of its square root $\\sigma_{\\min} = 0.50\\text{ packets/s}$** — always check the requested units (`packets/s` vs `(packets/s)^2`); and (2) **reporting Fisher Information $I_n(\\lambda) = 4.0$ instead of its reciprocal $1/I_n(\\lambda)$** — remember that larger information means *smaller* estimation variance! **Sanity check:** Over $20\\text{ s}$ at $5\\text{ packets/s}$, the total arrival count is $S_{20} \\sim \\text{Poisson}(100)$ with standard deviation $\\sqrt{100} = 10$ packets, so the rate estimate $S_{20}/20$ naturally has standard deviation $10/20 = 0.50\\text{ packets/s}$ ✓!"
+  }
+}

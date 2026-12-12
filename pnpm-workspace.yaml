@@ -1,0 +1,16 @@
+packages:
+  - '.'
+  - 'packages/*'
+
+allowBuilds:
+  esbuild: false
+  sharp: false
+  workerd: false
+
+overrides:
+  browserslist: '>=4.29.6'
+  baseline-browser-mapping: '>=2.11.39'
+  source-map-js: '>=1.2.4'
+  katex: '>=0.19.1'
+  ws: '>=8.23.0'
+  css-what: '>=8.1.0'

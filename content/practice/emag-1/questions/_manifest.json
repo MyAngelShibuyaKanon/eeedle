@@ -1,0 +1,324 @@
+{
+  "course": "emag-1",
+  "questions": [
+    {
+      "id": "2026-12-12-half-wave-dipole-far-field-efield",
+      "title": "Off-Broadside Far-Field Electric Field of a Resonant Half-Wave Dipole Antenna",
+      "unit": 3,
+      "dailyDate": "2026-12-12",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Antennas",
+        "Half-Wave Dipole",
+        "Far-Field Radiation",
+        "Radiation Pattern"
+      ]
+    },
+    {
+      "id": "2026-12-11-rotating-coil-ac-generator-peak-emf",
+      "title": "Peak Induced EMF of a Rotating-Coil AC Alternator via Faraday's Law",
+      "unit": 3,
+      "dailyDate": "2026-12-11",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Faraday's Law",
+        "Motional EMF",
+        "AC Generators",
+        "Magnetic Flux"
+      ]
+    },
+    {
+      "id": "2026-12-10-maxwell-equations-plane-wave-concepts",
+      "title": "Field Phase, Impedance, and Energy Partition of a Lossless Dielectric Plane Wave",
+      "unit": 3,
+      "dailyDate": "2026-12-10",
+      "difficulty": "easy",
+      "answerType": "mcq",
+      "tags": [
+        "Maxwell's Equations",
+        "Uniform Plane Waves",
+        "Intrinsic Impedance",
+        "Poynting Vector"
+      ]
+    },
+    {
+      "id": "2026-12-09-shorted-stub-input-reactance-capacitance",
+      "title": "Input Reactance of a Dielectric-Filled Short-Circuited RF Stub",
+      "unit": 3,
+      "dailyDate": "2026-12-09",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Transmission Lines",
+        "Stub Tuning",
+        "Input Impedance",
+        "RF Circuits"
+      ]
+    },
+    {
+      "id": "2026-12-08-quarter-wave-transformer-matching-length",
+      "title": "Main-Line VSWR With an Off-Spec Quarter-Wave Matching Section",
+      "unit": 3,
+      "dailyDate": "2026-12-08",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Transmission Lines",
+        "Quarter-Wave Matching",
+        "VSWR",
+        "Impedance Transformation"
+      ]
+    },
+    {
+      "id": "2026-12-07-coaxial-cable-characteristic-impedance",
+      "title": "Characteristic Impedance of a PTFE-Filled Coaxial Transmission Line",
+      "unit": 3,
+      "dailyDate": "2026-12-07",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Transmission Lines",
+        "Coaxial Cable",
+        "Characteristic Impedance",
+        "TEM Modes"
+      ]
+    },
+    {
+      "id": "2026-12-06-dipole-far-field-properties",
+      "title": "Far-Field Waves, Near-Field Energy, and Scaling of Hertzian vs. Half-Wave Dipoles",
+      "unit": 3,
+      "dailyDate": "2026-12-06",
+      "difficulty": "medium",
+      "answerType": "mcq",
+      "tags": [
+        "Antennas",
+        "Half-Wave Dipole",
+        "Hertzian Dipole",
+        "Far-Field Radiation"
+      ]
+    },
+    {
+      "id": "2026-12-05-normal-incidence-dielectric-transmitted-power",
+      "title": "Transmitted Poynting Power Density at Normal Incidence on a Dielectric Slab",
+      "unit": 3,
+      "dailyDate": "2026-12-05",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Normal Incidence",
+        "Plane Waves",
+        "Poynting Vector",
+        "Boundary Conditions"
+      ]
+    },
+    {
+      "id": "2026-12-04-dc-motor-back-emf-current",
+      "title": "Back-EMF and Instantaneous Armature Current of a Commutated DC Motor",
+      "unit": 3,
+      "dailyDate": "2026-12-04",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Faraday's Law",
+        "DC Motors",
+        "Back-EMF",
+        "Lenz's Law"
+      ]
+    },
+    {
+      "id": "2026-12-03-good-conductor-skin-depth-copper",
+      "title": "RF Skin Depth of an Annealed Copper Microstrip Conductor",
+      "unit": 3,
+      "dailyDate": "2026-12-03",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Skin Depth",
+        "Good Conductors",
+        "Plane Waves",
+        "Lossy Media"
+      ]
+    },
+    {
+      "id": "2026-12-02-subsea-vlf-plane-wave-attenuation",
+      "title": "Transmitted Power Density of a VLF Plane Wave in Seawater",
+      "unit": 3,
+      "dailyDate": "2026-12-02",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Uniform Plane Waves",
+        "Good Conductors",
+        "Skin Depth",
+        "Normal Incidence"
+      ]
+    },
+    {
+      "id": "2026-12-01-tline-first-voltage-minimum",
+      "title": "Distance to the First Voltage Minimum on a Mismatched Dielectric Transmission Line",
+      "unit": 3,
+      "dailyDate": "2026-12-01",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Transmission Lines",
+        "Reflection Coefficient",
+        "Standing Waves",
+        "VSWR"
+      ]
+    },
+    {
+      "id": "2026-11-30-tem-guided-wave-conditions",
+      "title": "Boundary Conditions and Topological Requirement for TEM Guided Waves",
+      "unit": 3,
+      "dailyDate": "2026-11-30",
+      "difficulty": "easy",
+      "answerType": "mcq",
+      "tags": [
+        "Guided Waves",
+        "TEM Modes",
+        "Coaxial Waveguide",
+        "Transmission Lines"
+      ]
+    },
+    {
+      "id": "2026-11-29-brewster-angle-dielectric-boundary",
+      "title": "Brewster Angle for Zero TM Reflection at an Air-to-Dielectric Interface",
+      "unit": 3,
+      "dailyDate": "2026-11-29",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Oblique Incidence",
+        "Brewster Angle",
+        "Fresnel Equations",
+        "TM Polarization"
+      ]
+    },
+    {
+      "id": "2026-11-28-ideal-transformer-load-power",
+      "title": "Average Load Power Through an Ideal Step-Down Transformer",
+      "unit": 3,
+      "dailyDate": "2026-11-28",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Ideal Transformers",
+        "Impedance Reflection",
+        "Faraday's Law",
+        "AC Power"
+      ]
+    },
+    {
+      "id": "2026-11-27-hertzian-dipole-radiation-efficiency",
+      "title": "Radiation Efficiency of an Electrically Short VHF Hertzian Dipole",
+      "unit": 3,
+      "dailyDate": "2026-11-27",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Antennas",
+        "Hertzian Dipole",
+        "Radiation Resistance",
+        "Radiation Efficiency"
+      ]
+    },
+    {
+      "id": "2026-11-26-lossy-dielectric-displacement-crossover",
+      "title": "Conduction-to-Displacement Current Crossover Frequency in a Lossy Capacitor",
+      "unit": 3,
+      "dailyDate": "2026-11-26",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Displacement Current",
+        "Maxwell's Equations",
+        "Lossy Dielectrics",
+        "Loss Tangent"
+      ]
+    },
+    {
+      "id": "2026-11-25-plane-wave-polarization-direction",
+      "title": "Propagation Direction and IEEE Polarization of a Free-Space Plane Wave",
+      "unit": 3,
+      "dailyDate": "2026-11-25",
+      "difficulty": "medium",
+      "answerType": "mcq",
+      "tags": [
+        "Uniform Plane Waves",
+        "Wave Polarization",
+        "Circular Polarization",
+        "Propagation"
+      ]
+    },
+    {
+      "id": "2026-11-24-quarter-wave-tline-power",
+      "title": "Average Load Power on a Dielectric-Filled Lossless Transmission Line",
+      "unit": 3,
+      "dailyDate": "2026-11-24",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Transmission Lines",
+        "Impedance Transformation",
+        "Quarter-Wave Line",
+        "RF Power"
+      ]
+    },
+    {
+      "id": "2026-11-23-combined-motional-transformer-emf",
+      "title": "Induced Current in a Sliding-Bar Loop Under a Decaying Magnetic Field",
+      "unit": 3,
+      "dailyDate": "2026-11-23",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Faraday's Law",
+        "Motional EMF",
+        "Transformer EMF",
+        "Lenz's Law"
+      ]
+    },
+    {
+      "id": "2026-11-22-tline-load-power-reflection",
+      "title": "Load Power Delivery on a Mismatched Lossless Transmission Line",
+      "unit": 3,
+      "dailyDate": "2026-11-22",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Transmission Lines",
+        "Reflection Coefficient",
+        "Power Transfer"
+      ]
+    },
+    {
+      "id": "2026-11-21-displacement-current-capacitor",
+      "title": "Peak Displacement Current in a Parallel-Plate Dielectric",
+      "unit": 3,
+      "dailyDate": "2026-11-21",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Displacement Current",
+        "Maxwell's Equations",
+        "Time-Varying Fields"
+      ]
+    },
+    {
+      "id": "2026-11-20-quarter-wave-complex-load-zin",
+      "title": "Input Impedance Magnitude of a Quarter-Wave Line with Complex Load",
+      "unit": 3,
+      "dailyDate": "2026-11-20",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Transmission Lines",
+        "Quarter-Wave Transformer",
+        "Impedance Transformation"
+      ]
+    }
+  ]
+}

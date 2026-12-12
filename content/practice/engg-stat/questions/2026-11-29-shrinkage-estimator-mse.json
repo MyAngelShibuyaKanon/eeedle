@@ -1,0 +1,26 @@
+{
+  "id": "2026-11-29-shrinkage-estimator-mse",
+  "course": "engg-stat",
+  "unit": 3,
+  "dailyDate": "2026-11-29",
+  "title": "Bias–Variance Tradeoff and Mean Square Error of a Shrinkage Estimator",
+  "difficulty": "medium",
+  "tags": ["Point Estimation", "Bias and Variance", "MSE", "Shrinkage Estimators"],
+  "maxAttempts": 4,
+  "prompt": "A precision instrumentation amplifier averages $n = 16$ independent and identically distributed (i.i.d.) noisy readings $X_1, \\dots, X_{16}$ of a constant DC sensor voltage $\\theta$, where each sample has mean $E[X_i] = \\theta$ and known noise standard deviation $\\sigma = 4.0\\text{ mV}$.\n\nInstead of using the unbiased sample mean $\\bar{X} = \\dfrac{1}{16}\\sum_{i=1}^{16} X_i$, an engineer applies a linear **shrinkage estimator**:\n\n$$\\hat{\\Theta}_c = c\\,\\bar{X} \\quad \\text{with } c = 0.80$$\n\nSuppose the true DC voltage is $\\theta = 2.50\\text{ mV}$. Compute the **Mean Square Error** $\\operatorname{MSE}(\\hat{\\Theta}_c) = E\\bigl[(\\hat{\\Theta}_c - \\theta)^2\\bigr]$ in **$\\text{mV}^2$**.",
+  "answer": {
+    "type": "numeric",
+    "value": 0.89,
+    "unit": "mV²",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "Apply the bias–variance decomposition: $\\operatorname{MSE}(\\hat{\\Theta}_c) = \\operatorname{Var}(\\hat{\\Theta}_c) + \\bigl(\\operatorname{Bias}(\\hat{\\Theta}_c)\\bigr)^2$.",
+    "Compute $\\operatorname{Var}(\\bar{X}) = \\sigma^2 / n$ first, then use $\\operatorname{Var}(c\\bar{X}) = c^2 \\operatorname{Var}(\\bar{X})$ and $\\operatorname{Bias}(c\\bar{X}) = E[c\\bar{X}] - \\theta = (c - 1)\\theta$."
+  ],
+  "solution": {
+    "summary": "$\\operatorname{MSE}(\\hat{\\Theta}_{0.80}) = 0.64 + 0.25 = \\mathbf{0.89\\text{ mV}^2}$ (strictly lower than the unbiased estimator's $\\operatorname{MSE}(\\bar{X}) = 1.00\\text{ mV}^2$!)",
+    "steps": "1. **Find the mean and variance of the unbiased sample mean $\\bar{X}$:**\n   With $n = 16$ i.i.d. readings and $\\sigma = 4.0\\text{ mV}$ ($\\sigma^2 = 16.0\\text{ mV}^2$):\n   $$E[\\bar{X}] = \\theta = 2.50\\text{ mV}, \\qquad \\operatorname{Var}(\\bar{X}) = \\frac{\\sigma^2}{n} = \\frac{16.0\\text{ mV}^2}{16} = 1.00\\text{ mV}^2$$\n\n2. **Compute the variance and bias of the shrinkage estimator $\\hat{\\Theta}_c = 0.80\\,\\bar{X}$:**\n   - **Variance** (scales with $c^2$):\n     $$\\operatorname{Var}(\\hat{\\Theta}_c) = c^2 \\operatorname{Var}(\\bar{X}) = (0.80)^2 (1.00\\text{ mV}^2) = 0.64\\text{ mV}^2$$\n   - **Bias** (non-zero because $c \\ne 1$):\n     $$\\operatorname{Bias}(\\hat{\\Theta}_c) = E[c\\bar{X}] - \\theta = (c - 1)\\theta = (0.80 - 1)(2.50\\text{ mV}) = -0.50\\text{ mV}$$\n     $$\\bigl(\\operatorname{Bias}(\\hat{\\Theta}_c)\\bigr)^2 = (-0.50\\text{ mV})^2 = 0.25\\text{ mV}^2$$\n\n3. **Apply the Bias–Variance Decomposition of MSE:**\n   $$\\operatorname{MSE}(\\hat{\\Theta}_c) = \\operatorname{Var}(\\hat{\\Theta}_c) + \\bigl(\\operatorname{Bias}(\\hat{\\Theta}_c)\\bigr)^2 = 0.64\\text{ mV}^2 + 0.25\\text{ mV}^2 = 0.89\\text{ mV}^2$$\n\n<Plot\n  mode=\"2d\"\n  label=\"Bias–Variance Tradeoff: MSE(cX̄) vs. Shrinkage Factor c [mV²]\"\n  xRange={[0.4, 1.2]}\n  yRange={[0, 2.6]}\n  caption=\"Variance c² (sky) increases with c while squared bias 6.25(1 − c)² (rose) shrinks to zero at c = 1. Their sum MSE(c) (emerald) dips to 0.89 mV² at c = 0.80 (and reaches a minimum of 0.862 mV² at c* = 0.862), beating the unbiased estimator at c = 1 (1.00 mV²).\"\n>\n  <Function fn=\"x * x + 6.25 * Math.pow(1 - x, 2)\" color=\"emerald\" width={2.5} />\n  <Function fn=\"x * x\" color=\"sky\" width={1.8} dashed={true} />\n  <Function fn=\"6.25 * Math.pow(1 - x, 2)\" color=\"rose\" width={1.8} dashed={true} />\n  <Point at={[0.8, 0.89]} color=\"orange\" size={7} label=\"c = 0.80: MSE = 0.89\" />\n  <Point at={[1.0, 1.0]} color=\"amber\" size={6} label=\"Unbiased (c = 1): MSE = 1.00\" />\n</Plot>",
+    "pitfalls": "Watch two frequent algebra slips: (1) scaling variance linearly by $c$ instead of **$c^2$** (getting $0.80 + 0.25 = 1.05\\text{ mV}^2$); and (2) forgetting to **square** the bias or forgetting to keep its magnitude positive (adding $-0.50$ instead of $+0.25$). **Key statistical takeaway:** Notice that this biased estimator achieves **lower MSE** ($0.89\\text{ mV}^2$) than the MVUE $\\bar{X}$ ($1.00\\text{ mV}^2$) at $\\theta = 2.50\\text{ mV}$! Why? Because shrinking by $20\\%$ cuts variance by $0.36\\text{ mV}^2$ while introducing only $0.25\\text{ mV}^2$ of squared bias—the fundamental principle behind Ridge regression and LMMSE shrinkage."
+  }
+}

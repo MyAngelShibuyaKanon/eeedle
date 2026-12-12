@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-02-map-mmse-mle-comparison",
+  "course": "engg-stat",
+  "unit": 3,
+  "dailyDate": "2026-12-02",
+  "title": "Comparing MAP, MMSE (LMS), Linear MMSE, and MLE Estimators",
+  "difficulty": "medium",
+  "tags": ["Bayesian Estimation", "MAP Estimation", "MMSE Estimation", "Maximum Likelihood"],
+  "maxAttempts": 2,
+  "prompt": "In a statistical signal-processing receiver, an unknown continuous scalar parameter $\\Theta$ is estimated from noisy observations $X = x$ using either frequentist Maximum Likelihood (MLE) or Bayesian estimation with a prior PDF $f_\\Theta(\\theta)$ and resulting posterior PDF $f_{\\Theta \\mid X}(\\theta \\mid x)$.\n\nWhich of the following statements is **always true** for general continuous estimation problems?",
+  "answer": {
+    "type": "mcq",
+    "choices": [
+      {
+        "id": "a",
+        "label": "The MAP estimate and the MMSE (LMS) estimate coincide whenever the posterior PDF $f_{\\Theta \\mid X}(\\theta \\mid x)$ is unimodal."
+      },
+      {
+        "id": "b",
+        "label": "When the prior $f_\\Theta(\\theta)$ is uniform (constant) over the entire parameter region where the likelihood $f_{X \\mid \\Theta}(x \\mid \\theta)$ is nonzero, the MAP estimate coincides with the MLE, whereas the MMSE (LMS) estimate can still differ if the likelihood is asymmetric."
+      },
+      {
+        "id": "c",
+        "label": "The Linear MMSE (LLMS) estimator achieves a strictly smaller Mean Square Error than the nonlinear MMSE (LMS) estimator because it restricts the estimate to an affine function of $X$."
+      },
+      {
+        "id": "d",
+        "label": "The MMSE (LMS) estimate $\\hat{\\theta}_{\\text{MMSE}}$ maximizes the posterior density $f_{\\Theta \\mid X}(\\theta \\mid x)$, whereas the MAP estimate $\\hat{\\theta}_{\\text{MAP}}$ equals the conditional expectation $E[\\Theta \\mid X = x]$."
+      }
+    ],
+    "correctId": "b"
+  },
+  "hints": [
+    "Recall Bayes' rule for continuous variables: $f_{\\Theta \\mid X}(\\theta \\mid x) \\propto f_{X \\mid \\Theta}(x \\mid \\theta)\\,f_\\Theta(\\theta)$. What happens to the location of the **peak** (mode) versus the **center of mass** (mean) of $f_{\\Theta \\mid X}(\\theta \\mid x)$ when $f_\\Theta(\\theta)$ is flat?",
+    "Check each distractor carefully against a skewed unimodal distribution (like a Gamma/Erlang or Beta posterior) and recall the optimization hierarchy between unrestricted estimators and linear-only estimators."
+  ],
+  "solution": {
+    "summary": "**Option B** — Under a uniform prior covering the likelihood's support, the posterior is proportional to the likelihood so $\\hat{\\theta}_{\\text{MAP}} = \\hat{\\theta}_{\\text{MLE}}$, while $\\hat{\\theta}_{\\text{MMSE}} = E[\\Theta \\mid X = x]$ can still differ whenever the likelihood is skewed.",
+    "steps": "1. **Verify Option B via Bayes' Rule:**\n   By Bayes' theorem, the posterior PDF is:\n   $$f_{\\Theta \\mid X}(\\theta \\mid x) = \\frac{f_{X \\mid \\Theta}(x \\mid \\theta)\\,f_\\Theta(\\theta)}{f_X(x)}$$\n   If $f_\\Theta(\\theta) = c \\gt 0$ is constant everywhere $f_{X \\mid \\Theta}(x \\mid \\theta) \\gt 0$, then for fixed data $x$, both $c$ and $f_X(x)$ are positive constants independent of $\\theta$:\n   $$f_{\\Theta \\mid X}(\\theta \\mid x) = \\frac{c}{f_X(x)}\\,f_{X \\mid \\Theta}(x \\mid \\theta) \\propto L(\\theta)$$\n   Consequently, the maximizer of the posterior (**MAP**) is identical to the maximizer of the likelihood (**MLE**):\n   $$\\hat{\\theta}_{\\text{MAP}} = \\arg\\max_\\theta f_{\\Theta \\mid X}(\\theta \\mid x) = \\arg\\max_\\theta L(\\theta) = \\hat{\\theta}_{\\text{MLE}}$$\n   However, the **MMSE (LMS)** estimate is the posterior *mean* $\\int \\theta\\,f_{\\Theta \\mid X}(\\theta \\mid x)\\,d\\theta$. When $L(\\theta)$ is asymmetric (skewed), the centroid is pulled toward the heavier tail and differs from the peak! A classic concrete example is $k$ successes in $n$ Bernoulli trials with $\\Theta \\sim \\text{Uniform}(0, 1)$: $\\hat{\\theta}_{\\text{MAP}} = \\hat{\\theta}_{\\text{MLE}} = \\dfrac{k}{n}$, whereas Laplace's rule of succession gives $\\hat{\\theta}_{\\text{MMSE}} = \\dfrac{k + 1}{n + 2} \\ne \\dfrac{k}{n}$ (whenever $k \\ne n/2$).\n\n2. **Eliminate the three distractors:**\n   - **Option A (False):** Unimodality alone is **not** enough for the mode (MAP) and mean (MMSE) to coincide — the posterior must be both **unimodal and symmetric** (e.g., Gaussian). For any right-skewed unimodal posterior (such as the Gamma/Erlang density plotted below), $\\hat{\\theta}_{\\text{MAP}} \\lt \\hat{\\theta}_{\\text{MMSE}}$.\n   - **Option C (False):** Reverses the inequality! Because affine estimators $aX + b$ form a strict subset of all measurable functions $g(X)$, minimizing MSE over a smaller feasible set can only yield an **equal or larger** MSE: $\\operatorname{MSE}(\\hat{\\Theta}_{\\text{LLMS}}) \\ge \\operatorname{MSE}(\\hat{\\Theta}_{\\text{MMSE}})$ (equality holds when $E[\\Theta \\mid X]$ is already affine, such as for jointly Gaussian $(\\Theta, X)$).\n   - **Option D (False):** Swaps the two fundamental definitions! **MAP** maximizes the posterior PDF (mode), whereas **MMSE (LMS)** minimizes conditional MSE and equals the posterior expectation $E[\\Theta \\mid X = x]$ (mean).\n\n<Plot\n  mode=\"2d\"\n  label=\"Right-Skewed Unimodal Posterior f(θ | x) = 0.5 θ² exp(-θ): MAP vs. MMSE\"\n  xRange={[0, 8.0]}\n  yRange={[-0.02, 0.34]}\n  caption=\"For a unimodal right-skewed Erlang(3, 1) posterior, the heavy right tail pulls the center of mass (MMSE = 3.0, amber) strictly to the right of the density peak (MAP = 2.0, rose).\"\n>\n  <Function fn=\"x < 0 ? 0 : 0.5 * x * x * Math.exp(-x)\" color=\"emerald\" width={2.5} />\n  <Line from={[2.0, 0]} to={[2.0, 0.271]} color=\"rose\" width={1.8} dashed={true} />\n  <Point at={[2.0, 0.271]} color=\"rose\" size={7} label=\"MAP (mode) = 2.0\" />\n  <Line from={[3.0, 0]} to={[3.0, 0.224]} color=\"amber\" width={1.8} dashed={true} />\n  <Point at={[3.0, 0.224]} color=\"amber\" size={7} label=\"MMSE (mean) = 3.0\" />\n</Plot>",
+    "pitfalls": "The most common exam slip is assuming a flat/uniform prior makes **all** Bayesian estimators equal to the MLE. A flat prior equates the **MAP** estimate to the MLE (because multiplying by a positive constant does not move the peak), but the **MMSE** estimate integrates over the entire shape of the likelihood, so tail asymmetry pulls $\\hat{\\theta}_{\\text{MMSE}}$ away from $\\hat{\\theta}_{\\text{MLE}}$. **Quick mnemonic:** **MAP** = **M**aximum (Peak / Mode); **MMSE** = **M**ean (Center of Mass); **LLMS** = best straight **L**ine (always $\\operatorname{MSE}_{\\text{LLMS}} \\ge \\operatorname{MSE}_{\\text{MMSE}}$)."
+  }
+}

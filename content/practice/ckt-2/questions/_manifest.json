@@ -1,0 +1,350 @@
+{
+  "course": "ckt-2",
+  "questions": [
+    {
+      "id": "2026-12-12-butterworth-antialiasing-stopband-margin",
+      "title": "Order Sizing and Exact Stopband Margin of a Butterworth Anti-Aliasing Filter",
+      "unit": 3,
+      "dailyDate": "2026-12-12",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Butterworth",
+        "Active Filters",
+        "Filter Design",
+        "Frequency Response"
+      ]
+    },
+    {
+      "id": "2026-12-11-sallen-key-lpf-q-sensitivity-drift",
+      "title": "Nonlinear Quality-Factor Drift in a High-Q Equal-Component Sallen-Key LPF",
+      "unit": 3,
+      "dailyDate": "2026-12-11",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Active Filters",
+        "Sallen-Key",
+        "Quality Factor",
+        "Stability"
+      ]
+    },
+    {
+      "id": "2026-12-10-higher-order-filter-families-tradeoffs",
+      "title": "Tradeoffs Among 4th-Order Bessel, Butterworth, and Chebyshev Active Filters",
+      "unit": 3,
+      "dailyDate": "2026-12-10",
+      "difficulty": "medium",
+      "answerType": "mcq",
+      "tags": [
+        "Active Filters",
+        "Butterworth",
+        "Chebyshev",
+        "Bessel"
+      ]
+    },
+    {
+      "id": "2026-12-09-active-shelving-equalizer-bode",
+      "title": "Exact vs. Asymptotic Bode Magnitude of an Active Treble-Boost Equalizer",
+      "unit": 3,
+      "dailyDate": "2026-12-09",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Bode Plots",
+        "Active Filters",
+        "Poles and Zeros",
+        "Frequency Response"
+      ]
+    },
+    {
+      "id": "2026-12-08-cascaded-active-lpf-corner-droop",
+      "title": "Overall Cutoff Frequency of Two Cascaded Identical Active Low-Pass Stages",
+      "unit": 3,
+      "dailyDate": "2026-12-08",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Active Filters",
+        "Cascaded Stages",
+        "Cutoff Frequency",
+        "Bode Plots"
+      ]
+    },
+    {
+      "id": "2026-12-07-series-rlc-bandstop-notch-gain",
+      "title": "Off-Notch Attenuation of a Series RLC Bandstop Filter",
+      "unit": 3,
+      "dailyDate": "2026-12-07",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Bandstop Filter",
+        "Notch Filter",
+        "Series RLC",
+        "Frequency Response"
+      ]
+    },
+    {
+      "id": "2026-12-06-dual-inductor-s-domain-flyback",
+      "title": "s-Domain Flyback Transient of a Dual-Coil Switched RL Snubber Network",
+      "unit": 3,
+      "dailyDate": "2026-12-06",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Laplace Transform",
+        "s-Domain Circuits",
+        "Dual-Inductor RL",
+        "Initial Conditions"
+      ]
+    },
+    {
+      "id": "2026-12-05-sallen-key-hpf-feedback-sizing",
+      "title": "Feedback Resistor Sizing for an Equal-Component Sallen-Key High-Pass Filter",
+      "unit": 3,
+      "dailyDate": "2026-12-05",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Active Filters",
+        "Sallen-Key",
+        "High-Pass Filter",
+        "Quality Factor"
+      ]
+    },
+    {
+      "id": "2026-12-04-final-value-theorem-pole-validity",
+      "title": "Final Value Theorem Validity and Pole Locations of Linear Networks",
+      "unit": 3,
+      "dailyDate": "2026-12-04",
+      "difficulty": "medium",
+      "answerType": "mcq",
+      "tags": [
+        "Laplace Transform",
+        "Final Value Theorem",
+        "Poles and Zeros",
+        "Stability"
+      ]
+    },
+    {
+      "id": "2026-12-03-loaded-passive-bandpass-ladder",
+      "title": "Peak Midband Gain of an Unbuffered Passive Two-Stage RC Bandpass Ladder",
+      "unit": 3,
+      "dailyDate": "2026-12-03",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Passive Filters",
+        "Loading Effects",
+        "Bandpass Filter",
+        "Transfer Functions"
+      ]
+    },
+    {
+      "id": "2026-12-02-active-lpf-step-response",
+      "title": "s-Domain Step Response of an Inverting Active Low-Pass Filter",
+      "unit": 3,
+      "dailyDate": "2026-12-02",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Laplace Transform",
+        "Transfer Functions",
+        "Active Filters",
+        "Step Response"
+      ]
+    },
+    {
+      "id": "2026-12-01-lossy-inductor-tank-resonance",
+      "title": "Unity-Power-Factor Resonant Frequency of a Lossy-Coil Parallel Tank Circuit",
+      "unit": 3,
+      "dailyDate": "2026-12-01",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Parallel Resonance",
+        "Lossy Inductor",
+        "Frequency Response",
+        "Tank Circuits"
+      ]
+    },
+    {
+      "id": "2026-11-30-repeated-pole-exponential-response",
+      "title": "Peak Output Voltage Under Matched-Pole Exponential Excitation",
+      "unit": 3,
+      "dailyDate": "2026-11-30",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Laplace Transform",
+        "Transfer Functions",
+        "Repeated Poles",
+        "Zero-State Response"
+      ]
+    },
+    {
+      "id": "2026-11-29-parallel-rlc-damping-regime",
+      "title": "Natural Damping Regime of a Multi-Branch Parallel RLC Network",
+      "unit": 3,
+      "dailyDate": "2026-11-29",
+      "difficulty": "easy",
+      "answerType": "short-text",
+      "tags": [
+        "Parallel RLC",
+        "Damping Regime",
+        "s-Domain Poles",
+        "Natural Response"
+      ]
+    },
+    {
+      "id": "2026-11-28-series-rlc-resonance-bandwidth",
+      "title": "Half-Power Bandwidth of a Series RLC Bandpass Filter",
+      "unit": 3,
+      "dailyDate": "2026-11-28",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Series Resonance",
+        "Quality Factor",
+        "Bandwidth",
+        "Frequency Response"
+      ]
+    },
+    {
+      "id": "2026-11-27-critically-damped-parallel-rlc-peak",
+      "title": "Peak Transient Voltage of a Critically Damped Parallel RLC Network",
+      "unit": 3,
+      "dailyDate": "2026-11-27",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Laplace Transform",
+        "Parallel RLC",
+        "Critical Damping",
+        "Transfer Impedance"
+      ]
+    },
+    {
+      "id": "2026-11-26-two-capacitor-rc-s-domain",
+      "title": "s-Domain Natural Response of a Two-Capacitor RC Coupling Network",
+      "unit": 3,
+      "dailyDate": "2026-11-26",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Laplace Transform",
+        "s-Domain Circuits",
+        "Two-Capacitor RC",
+        "Natural Response"
+      ]
+    },
+    {
+      "id": "2026-11-25-rlc-bandpass-pulse-response",
+      "title": "Post-Pulse Undershoot of a Series RLC Bandpass Network via s-Domain Analysis",
+      "unit": 3,
+      "dailyDate": "2026-11-25",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Laplace Transform",
+        "Transfer Functions",
+        "Pulse Response",
+        "Series RLC"
+      ]
+    },
+    {
+      "id": "2026-11-24-transfer-function-poles-stability",
+      "title": "Poles, Damping, and Step Response of a Second-Order Transfer Function",
+      "unit": 3,
+      "dailyDate": "2026-11-24",
+      "difficulty": "easy",
+      "answerType": "mcq",
+      "tags": [
+        "Transfer Functions",
+        "Poles and Zeros",
+        "Stability",
+        "Step Response"
+      ]
+    },
+    {
+      "id": "2026-11-23-s-domain-rlc-initial-energy",
+      "title": "s-Domain Step Response of a Series RLC Network with Initial Energy",
+      "unit": 3,
+      "dailyDate": "2026-11-23",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Laplace Transform",
+        "s-Domain Circuits",
+        "Series RLC",
+        "Initial Conditions"
+      ]
+    },
+    {
+      "id": "2026-11-22-s-domain-rc-initial-condition",
+      "title": "s-Domain Complete Response of a Pre-Charged RC Network",
+      "unit": 3,
+      "dailyDate": "2026-11-22",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "s-Domain Models",
+        "Complete Transient Response",
+        "Laplace Transform"
+      ]
+    },
+    {
+      "id": "2026-11-21-laplace-final-value-theorem",
+      "title": "Steady-State Output via the Laplace Final Value Theorem",
+      "unit": 3,
+      "dailyDate": "2026-11-21",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Laplace Transform",
+        "Final Value Theorem",
+        "Steady-State Response"
+      ]
+    },
+    {
+      "id": "2026-11-20-transfer-function-impulse-peak",
+      "title": "Peak Value of a Second-Order Overdamped Impulse Response",
+      "unit": 3,
+      "dailyDate": "2026-11-20",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Transfer Functions",
+        "Impulse Response",
+        "Partial Fractions"
+      ]
+    },
+    {
+      "id": "3-square-wave-bpf-harmonic",
+      "title": "Third-Harmonic Suppression of a Periodic Square Wave in a Resonant Bandpass Filter",
+      "unit": 3,
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Bandpass Filter",
+        "Fourier Harmonics",
+        "Quality Factor",
+        "Frequency Response"
+      ]
+    },
+    {
+      "id": "3-bode-complex-pole-peaking",
+      "title": "Exact Bode Magnitude at Natural Frequency for an Underdamped Second-Order LPF",
+      "unit": 3,
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Bode Plots",
+        "Frequency Response",
+        "Resonant Peaking",
+        "Second-Order Filters"
+      ]
+    }
+  ]
+}

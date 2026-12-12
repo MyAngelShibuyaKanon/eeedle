@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-08-quarter-wave-transformer-matching-length",
+  "course": "emag-1",
+  "unit": 3,
+  "dailyDate": "2026-12-08",
+  "title": "Main-Line VSWR With an Off-Spec Quarter-Wave Matching Section",
+  "difficulty": "medium",
+  "tags": ["Transmission Lines", "Quarter-Wave Matching", "VSWR", "Impedance Transformation"],
+  "maxAttempts": 4,
+  "prompt": "A lossless $Z_0 = 50\\,\\Omega$ main coaxial feedline drives a purely resistive antenna load $R_L = 200\\,\\Omega$ through a lossless **quarter-wave ($\\ell = \\lambda/4$)** matching section whose characteristic impedance is **$Z_q = 80\\,\\Omega$** (instead of the ideal $\\sqrt{Z_0 R_L} = 100\\,\\Omega$):\n\n```circuitikz label=\"Main Feedline With Off-Spec Quarter-Wave Matching Section\"\n\\begin{circuitikz}[american]\n  \\draw[thick] (0, 2.4) -- (3.8, 2.4);\n  \\draw[thick] (0, 0) -- (3.8, 0);\n  \\node at (1.9, 1.2) {$Z_0 = 50\\,\\Omega$};\n  \\node[above=4pt] at (1.9, 2.4) {Main Line};\n  \\draw[dashed] (3.8, 2.4) -- (3.8, 0);\n  \\draw[thick] (3.8, 2.4) -- (8.0, 2.4);\n  \\draw[thick] (3.8, 0) -- (8.0, 0);\n  \\draw[dashed] (8.0, 2.4) -- (8.0, 0);\n  \\node at (5.9, 1.2) {$Z_q = 80\\,\\Omega$};\n  \\node[above=4pt] at (5.9, 2.4) {$\\ell = \\lambda/4$};\n  \\draw[->, thick] (2.9, 1.85) -- (3.65, 1.85) node[midway, above] {$Z_{\\text{in}}$};\n  \\draw (8.0, 2.4) to[short, *-] (9.4, 2.4)\n        to[R, l={$R_L = 200\\,\\Omega$}] (9.4, 0) -- (8.0, 0);\n  \\draw (3.8, 2.4) node[circ] {};\n  \\draw (3.8, 0) node[circ] {};\n  \\draw (8.0, 0) node[circ] {};\n\\end{circuitikz}\n```\n\nCompute the **voltage standing wave ratio (VSWR, $S$)** on the $50\\,\\Omega$ main feedline (dimensionless).",
+  "answer": {
+    "type": "numeric",
+    "value": 1.563,
+    "unit": "",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "At exact quarter-wavelength electrical length ($\\beta\\ell = \\pi/2$), the matching section inverts the load resistance into $Z_{\\text{in}} = \\dfrac{Z_q^2}{R_L}$.",
+    "Once you have $Z_{\\text{in}}$, treat $Z_{\\text{in}}$ as the effective load terminating the $Z_0 = 50\\,\\Omega$ main line: compute $\\Gamma = \\dfrac{Z_{\\text{in}} - Z_0}{Z_{\\text{in}} + Z_0}$ and $S = \\dfrac{1 + |\\Gamma|}{1 - |\\Gamma|}$."
+  ],
+  "solution": {
+    "summary": "$Z_{\\text{in}} = \\dfrac{80^2}{200} = 32.0\\,\\Omega \\implies |\\Gamma| = \\dfrac{18}{82} \\approx 0.2195 \\implies \\text{VSWR} = \\dfrac{50}{32} = \\mathbf{1.563}$",
+    "steps": "1. **Transform the load resistance across the quarter-wave section:**\n   For a lossless transmission line of length $\\ell = \\lambda/4$ ($\\beta\\ell = \\pi/2$), the input impedance formula $Z_{\\text{in}} = Z_q \\dfrac{R_L + j Z_q \\tan(\\beta\\ell)}{Z_q + j R_L \\tan(\\beta\\ell)}$ simplifies in the limit $\\tan(\\pi/2) \\to \\infty$ to the quarter-wave inversion law:\n   $$Z_{\\text{in}} = \\frac{Z_q^2}{R_L} = \\frac{(80\\,\\Omega)^2}{200\\,\\Omega} = \\frac{6400}{200}\\,\\Omega = 32.0\\,\\Omega$$\n\n2. **Compute the reflection coefficient $\\Gamma$ on the $Z_0 = 50\\,\\Omega$ main feedline:**\n   Viewing $Z_{\\text{in}} = 32.0\\,\\Omega$ as the effective terminating impedance at the junction of the $50\\,\\Omega$ main line:\n   $$\\Gamma = \\frac{Z_{\\text{in}} - Z_0}{Z_{\\text{in}} + Z_0} = \\frac{32.0 - 50.0}{32.0 + 50.0} = \\frac{-18}{82} = -\\frac{9}{41} \\approx -0.21951$$\n\n3. **Compute the main-line VSWR ($S$):**\n   $$S = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|} = \\frac{1 + 9/41}{1 - 9/41} = \\frac{50}{32} = 1.5625 \\approx 1.563$$\n   *(Quick resistive-load shortcut: for any real load $R_{\\text{eff}}$ on a real line $Z_0$, $S = \\max(Z_0/R_{\\text{eff}},\\; R_{\\text{eff}}/Z_0) = 50/32 = 1.5625$!)*",
+    "pitfalls": "Three common mistakes occur here: (1) **forgetting the absolute value on $\\Gamma$** ($\\Gamma = -0.2195$), which yields $S = 0.64 \\lt 1$ — physically impossible since VSWR always satisfies $S \\ge 1$; (2) **computing VSWR on the $80\\,\\Omega$ matching section instead of the $50\\,\\Omega$ main line** ($200/80 = 2.50$); and (3) **ignoring the matching section** ($200/50 = 4.00$). **Physical sanity check:** Even though $Z_q = 80\\,\\Omega$ is $20\\%$ off the ideal $100\\,\\Omega$ match, it still slashes the main-line VSWR from $4.00$ down to $1.56$ (cutting reflected power from $36\\%$ down to just $|\\Gamma|^2 = 4.8\\%$!)."
+  }
+}

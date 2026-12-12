@@ -1,0 +1,131 @@
+---
+interface Props {
+  title?: string;
+  ogTitle?: string;
+  description?: string;
+  siteName?: string;
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageType?: string;
+  imageAlt?: string;
+  type?: string;
+  themeColor?: string;
+  twitterCard?: "summary" | "summary_large_image";
+  katex?: boolean;
+}
+
+const {
+  title = "EEEdle",
+  ogTitle,
+  description = "Daily Electrical & Electronics Engineering practice problems with step-by-step solutions.",
+  siteName = "EEEdle",
+  image,
+  imageWidth,
+  imageHeight,
+  imageType,
+  imageAlt,
+  type = "website",
+  themeColor = "#f55757",
+  twitterCard = "summary_large_image",
+  katex = false,
+} = Astro.props as Props;
+
+const resolvedTitle = ogTitle || title;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.url.origin).href;
+const fallbackImageUrl = new URL("/kita.jpg", Astro.url.origin).href;
+const resolvedImagePath = image || "/kita.jpg";
+let resolvedImageUrl = fallbackImageUrl;
+try {
+  const candidate = /^https?:\/\//i.test(resolvedImagePath)
+    ? new URL(resolvedImagePath)
+    : resolvedImagePath.startsWith("/") && !resolvedImagePath.startsWith("//")
+      ? new URL(resolvedImagePath, Astro.url.origin)
+      : null;
+  if (candidate && (candidate.protocol === "http:" || candidate.protocol === "https:")) {
+    resolvedImageUrl = candidate.href;
+  }
+} catch {
+  resolvedImageUrl = fallbackImageUrl;
+}
+
+const isCustomImage = Boolean(image);
+const resolvedImageWidth = imageWidth ?? (isCustomImage ? 1200 : 1920);
+const resolvedImageHeight = imageHeight ?? (isCustomImage ? 630 : 1080);
+const lowerImgUrl = resolvedImageUrl.toLowerCase();
+const resolvedImageType =
+  imageType ??
+  (lowerImgUrl.includes(".png")
+    ? "image/png"
+    : lowerImgUrl.includes(".webp")
+      ? "image/webp"
+      : "image/jpeg");
+const resolvedImageAlt = imageAlt || resolvedTitle;
+
+import "../styles/global.css";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/webp" href="/Ikuyo_Kita_Character_Design_2_square.webp" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedImageUrl} />
+    <meta property="og:image:type" content={resolvedImageType} />
+    <meta property="og:image:width" content={String(resolvedImageWidth)} />
+    <meta property="og:image:height" content={String(resolvedImageHeight)} />
+    <meta property="og:image:alt" content={resolvedImageAlt} />
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={resolvedTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedImageUrl} />
+    <meta name="twitter:image:alt" content={resolvedImageAlt} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    {katex && (
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+      />
+    )}
+  </head>
+  <body class="font-sans min-h-dvh flex flex-col">
+    <header class="bg-primary dark:bg-primary-dark border-b border-black/10 dark:border-white/10 sticky top-0 z-50 print:hidden">
+      <nav class="max-w-3xl mx-auto px-6 h-13 flex items-center justify-between">
+        <a href="/" class="font-mono text-sm text-secondary-dark dark:text-secondary hover:opacity-80 tracking-wide font-medium">
+          EEEdle
+        </a>
+        <div class="flex items-center gap-6">
+          <a href="/" class="text-xs text-text/70 dark:text-white/70 hover:text-secondary-dark dark:hover:text-secondary transition-colors">
+            daily hub
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-black/10 dark:border-white/10 py-5 text-center font-mono text-[11px] text-text/40 dark:text-white/40 print:hidden">
+      EEEdle · daily EEE practice
+    </footer>
+  </body>
+</html>

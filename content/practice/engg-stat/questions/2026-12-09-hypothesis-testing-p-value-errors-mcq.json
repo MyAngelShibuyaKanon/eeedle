@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-09-hypothesis-testing-p-value-errors-mcq",
+  "course": "engg-stat",
+  "unit": 3,
+  "dailyDate": "2026-12-09",
+  "title": "Interpreting p-Values, Type I/II Errors, and Statistical Power",
+  "difficulty": "medium",
+  "tags": ["Hypothesis Testing", "p-Value", "Type I and II Errors", "Statistical Power"],
+  "maxAttempts": 2,
+  "prompt": "A hardware reliability team evaluates a new solder-alloy process using a fixed-sample frequentist hypothesis test with null hypothesis $H_0$, alternative hypothesis $H_1$, significance level $\\alpha$, Type II error probability $\\beta$, and observed $p$-value $p$.\n\nWhich of the following statements is **always correct**?",
+  "answer": {
+    "type": "mcq",
+    "choices": [
+      {
+        "id": "a",
+        "label": "An observed $p$-value of $p = 0.03$ means there is a $3\\%$ posterior probability that the null hypothesis $H_0$ is true given the measured data."
+      },
+      {
+        "id": "b",
+        "label": "For a fixed sample size $n$ and fixed alternative $H_1$, tightening (decreasing) the significance level $\\alpha$ makes rejection harder, which increases the Type II error rate $\\beta$ and reduces the statistical power $1 - \\beta$."
+      },
+      {
+        "id": "c",
+        "label": "Because the Type I and Type II error probabilities partition the sample space of decisions, they always satisfy $\\alpha + \\beta = 1$."
+      },
+      {
+        "id": "d",
+        "label": "If the test fails to reject $H_0$ at significance level $\\alpha = 0.05$, the experiment has statistically proven that $H_0$ is true with $95\\%$ certainty."
+      }
+    ],
+    "correctId": "b"
+  },
+  "hints": [
+    "Distinguish carefully between **conditional probabilities given $H_0$** (such as $\\alpha$ and the $p$-value) versus **conditional probabilities given $H_1$** (such as $\\beta$ and power $1 - \\beta$) versus **posterior probabilities of $H_0$ given the data** (which require a Bayesian prior!).",
+    "Visualize moving a decision threshold $\\tau$ further into the null tail to shrink $\\alpha$ while keeping $n$, $\\sigma$, and the alternative $H_1$ unchanged: what happens to the overlap area $\\beta$ under the $H_1$ density?"
+  ],
+  "solution": {
+    "summary": "**Option B** — At fixed sample size $n$, lowering $\\alpha$ shrinks the rejection region, which directly increases $\\beta$ (missed detections) and decreases power $1 - \\beta$.",
+    "steps": "1. **Verify Option B (Fundamental $\\alpha$–$\\beta$ Tradeoff at Fixed $n$):**\n   In a frequentist test with rejection region $\\mathcal{R}$:\n   $$\\alpha = P(\\mathbf{X} \\in \\mathcal{R} \\mid H_0), \\qquad \\beta = P(\\mathbf{X} \\notin \\mathcal{R} \\mid H_1), \\qquad \\text{Power} = 1 - \\beta = P(\\mathbf{X} \\in \\mathcal{R} \\mid H_1)$$\n   With $n$ and the distributions under $H_0, H_1$ fixed, reducing $\\alpha$ requires making the rejection region $\\mathcal{R}$ smaller (pushing the decision boundary further away from $H_0$). Because $\\mathcal{R}$ shrinks, $P(\\mathbf{X} \\in \\mathcal{R} \\mid H_1)$ can only decrease, so **power $1 - \\beta$ drops** and **$\\beta$ rises**. *(The only way to reduce both $\\alpha$ and $\\beta$ simultaneously is to gather more information — e.g., increase sample size $n$ or improve SNR.)*\n\n2. **Eliminate the three classic misconceptions:**\n   - **Option A (False — Prosecutor's / Inverse-Probability Fallacy):** The $p$-value is $P(\\text{data at least as extreme as observed} \\mid H_0)$, **not** $P(H_0 \\mid \\text{data})$! Computing $P(H_0 \\mid \\text{data})$ requires Bayes' rule and a prior probability $P(H_0)$, which a frequentist test never specifies.\n   - **Option C (False):** $\\alpha$ and $\\beta$ are conditional probabilities under **different** worlds ($H_0$ vs. $H_1$), so they do **not** sum to $1$! A well-powered test routinely achieves $\\alpha = 0.05$ and $\\beta = 0.05$ simultaneously ($\\alpha + \\beta = 0.10 \\ll 1$). The identities that actually hold are $P(\\text{fail to reject } H_0 \\mid H_0) = 1 - \\alpha$ and $P(\\text{reject } H_0 \\mid H_1) = 1 - \\beta$.\n   - **Option D (False):** Failing to reject $H_0$ only means the sample lacked sufficient evidence to contradict $H_0$ at level $\\alpha$ (perhaps because $n$ was too small and power was low). \"Absence of evidence is not evidence of absence\" — a frequentist test never proves $H_0$ is true with $1 - \\alpha$ probability.",
+    "pitfalls": "The **inverse-probability fallacy** (Option A) and **$\\alpha + \\beta = 1$ myth** (Option C) are two of the most widespread errors in engineering statistics. Always write the conditioning bar explicitly: $\\alpha = P(\\text{reject } H_0 \\mid H_0)$ lives strictly under $H_0$, while $\\beta = P(\\text{keep } H_0 \\mid H_1)$ and $\\text{Power} = 1 - \\beta = P(\\text{reject } H_0 \\mid H_1)$ live strictly under $H_1$."
+  }
+}

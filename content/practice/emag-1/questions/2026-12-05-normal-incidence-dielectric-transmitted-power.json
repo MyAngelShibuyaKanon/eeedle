@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-05-normal-incidence-dielectric-transmitted-power",
+  "course": "emag-1",
+  "unit": 3,
+  "dailyDate": "2026-12-05",
+  "title": "Transmitted Poynting Power Density at Normal Incidence on a Dielectric Slab",
+  "difficulty": "medium",
+  "tags": ["Normal Incidence", "Plane Waves", "Poynting Vector", "Boundary Conditions"],
+  "maxAttempts": 4,
+  "prompt": "A $10\\text{ GHz}$ uniform plane wave traveling in free space ($\\epsilon_{r1} = 1$, $\\mu_{r1} = 1$, intrinsic impedance $\\eta_0 = 120\\pi \\approx 377\\,\\Omega$) with peak electric field amplitude $E_{i0} = 60.0\\text{ V/m}$ strikes a semi-infinite lossless non-magnetic ceramic dielectric ($\\epsilon_{r2} = 9.0$, $\\mu_{r2} = 1$) at **normal incidence**.\n\nCompute the **time-average transmitted power density** $S_{\\text{trans}}$ (magnitude of the time-average Poynting vector entering Medium 2), in **watts per square meter ($\\text{W/m}^2$)**.",
+  "answer": {
+    "type": "numeric",
+    "value": 3.58,
+    "unit": "W/m²",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "Find Medium 2's intrinsic impedance $\\eta_2 = \\dfrac{\\eta_0}{\\sqrt{\\epsilon_{r2}}}$, then compute the electric-field reflection coefficient $\\Gamma = \\dfrac{\\eta_2 - \\eta_0}{\\eta_2 + \\eta_0}$.",
+    "Compute the incident time-average power density $S_{\\text{inc}} = \\dfrac{E_{i0}^2}{2\\eta_0}$, and use power conservation across the lossless boundary: $S_{\\text{trans}} = (1 - |\\Gamma|^2)S_{\\text{inc}} = \\dfrac{|\\tau E_{i0}|^2}{2\\eta_2}$."
+  ],
+  "solution": {
+    "summary": "$\\eta_2 = \\eta_0/3 \\implies \\Gamma = -0.50,\\; S_{\\text{inc}} = 4.775\\text{ W/m}^2 \\implies S_{\\text{trans}} = (1 - \\Gamma^2)S_{\\text{inc}} \\approx \\mathbf{3.58\\text{ W/m}^2}$",
+    "steps": "1. **Find the intrinsic impedance of Medium 2 and the reflection/transmission coefficients:**\n   For a lossless non-magnetic dielectric with $\\epsilon_{r2} = 9.0$:\n   $$\\eta_2 = \\frac{\\eta_0}{\\sqrt{\\epsilon_{r2}}} = \\frac{\\eta_0}{3} \\approx 125.66\\,\\Omega$$\n   At normal incidence, the Fresnel reflection and transmission coefficients are:\n   $$\\Gamma = \\frac{\\eta_2 - \\eta_0}{\\eta_2 + \\eta_0} = \\frac{\\frac{1}{3} - 1}{\\frac{1}{3} + 1} = -\\frac{1}{2} = -0.50$$\n   $$\\tau = 1 + \\Gamma = 1 - 0.50 = +0.50$$\n\n2. **Compute the incident time-average Poynting flux $S_{\\text{inc}}$:**\n   Using the **peak** electric field amplitude $E_{i0} = 60.0\\text{ V/m}$ and $\\eta_0 = 120\\pi \\approx 376.99\\,\\Omega$:\n   $$S_{\\text{inc}} = \\frac{|E_{i0}|^2}{2\\eta_0} = \\frac{(60.0\\text{ V/m})^2}{2(120\\pi\\,\\Omega)} = \\frac{3600}{240\\pi} = \\frac{15}{\\pi}\\text{ W/m}^2 \\approx 4.7746\\text{ W/m}^2$$\n\n3. **Compute the transmitted power density $S_{\\text{trans}}$ (verified two ways):**\n   - **Via power conservation ($S_{\\text{trans}} = S_{\\text{inc}} - S_{\\text{refl}}$):**\n     $$S_{\\text{trans}} = \\bigl(1 - |\\Gamma|^2\\bigr)S_{\\text{inc}} = \\bigl(1 - (-0.50)^2\\bigr)(4.7746\\text{ W/m}^2) = 0.75(4.7746) \\approx 3.581\\text{ W/m}^2$$\n   - **Directly from the transmitted electric field $E_{t0} = \\tau E_{i0} = 30.0\\text{ V/m}$:**\n     $$S_{\\text{trans}} = \\frac{|E_{t0}|^2}{2\\eta_2} = \\frac{(30.0\\text{ V/m})^2}{2(\\eta_0/3)} = \\frac{900}{80\\pi} = \\frac{45}{4\\pi}\\text{ W/m}^2 \\approx 3.581\\text{ W/m}^2$$\n   Both methods yield **$3.58\\text{ W/m}^2$** ($75\\%$ of incident power transmitted, $25\\%$ or $1.19\\text{ W/m}^2$ reflected).\n\n<Plot\n  mode=\"2d\"\n  label=\"Normal-Incidence Power Transmission Fraction T_p = 1 − |Γ|² vs. Dielectric Permittivity ε_r2\"\n  xRange={[1, 16]}\n  yRange={[0, 1.05]}\n  caption=\"As Medium 2's relative permittivity ε_r2 grows, the impedance mismatch deepens and the transmitted power fraction T_p = 4√ε_r2 / (1 + √ε_r2)² (emerald) falls while the reflected fraction R_p = |Γ|² (rose dashed) rises. At ε_r2 = 9.0 (orange), exactly 75% of incident power enters the dielectric (3.58 W/m²).\"\n>\n  <Function fn=\"4 * Math.sqrt(x) / Math.pow(1 + Math.sqrt(x), 2)\" color=\"emerald\" width={2.5} />\n  <Function fn=\"Math.pow((1 - Math.sqrt(x)) / (1 + Math.sqrt(x)), 2)\" color=\"rose\" width={1.8} dashed={true} />\n  <Point at={[9, 0.75]} color=\"orange\" size={7} label=\"ε_r2 = 9: T_p = 75%\" />\n  <Point at={[9, 0.25]} color=\"rose\" size={5} label=\"R_p = 25%\" />\n</Plot>",
+    "pitfalls": "Two classic traps catch students on boundary power problems: (1) **computing $S_{\\text{trans}} = |\\tau|^2 S_{\\text{inc}} = 0.25\\,S_{\\text{inc}} = 1.19\\text{ W/m}^2$** — forgetting that the transmitted wave travels in a medium with **lower** intrinsic impedance $\\eta_2 = \\eta_0/3$, so the true power transmittance is $T_p = \\dfrac{\\eta_1}{\\eta_2}|\\tau|^2 = 3(0.25) = 0.75 = 1 - |\\Gamma|^2$!; and (2) **dropping the factor of $1/2$** in time-average Poynting flux for peak phasors ($E_{i0}^2/\\eta_0$ instead of $E_{i0}^2/(2\\eta_0)$, doubling the answer to $7.16\\text{ W/m}^2$). **Power conservation check:** $S_{\\text{refl}} + S_{\\text{trans}} = 1.194 + 3.581 = 4.775\\text{ W/m}^2 = S_{\\text{inc}}$ identically!"
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "course": "engg-stat",
+  "questions": [
+    {
+      "id": "2026-12-12-bayesian-linear-mmse-gain-bias",
+      "title": "Linear MMSE (LLSE) Temperature Estimation Under Sensor Gain and Biased Noise",
+      "unit": 3,
+      "dailyDate": "2026-12-12",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Bayesian Estimation",
+        "Linear MMSE",
+        "Covariance",
+        "Minimum Mean Square Error"
+      ]
+    },
+    {
+      "id": "2026-12-11-poisson-mle-fisher-information-crlb",
+      "title": "Fisher Information and Minimum Unbiased Standard Deviation for Poisson Arrivals",
+      "unit": 3,
+      "dailyDate": "2026-12-11",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Fisher Information",
+        "Cramér-Rao Bound",
+        "Maximum Likelihood",
+        "Poisson Distribution"
+      ]
+    },
+    {
+      "id": "2026-12-10-student-t-test-unknown-variance",
+      "title": "One-Sample Student's t-Test Statistic with Unknown Variance",
+      "unit": 3,
+      "dailyDate": "2026-12-10",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Hypothesis Testing",
+        "Student t-Test",
+        "Sample Variance",
+        "Small Samples"
+      ]
+    },
+    {
+      "id": "2026-12-09-hypothesis-testing-p-value-errors-mcq",
+      "title": "Interpreting p-Values, Type I/II Errors, and Statistical Power",
+      "unit": 3,
+      "dailyDate": "2026-12-09",
+      "difficulty": "medium",
+      "answerType": "mcq",
+      "tags": [
+        "Hypothesis Testing",
+        "p-Value",
+        "Type I and II Errors",
+        "Statistical Power"
+      ]
+    },
+    {
+      "id": "2026-12-08-neyman-pearson-exponential-lrt-power",
+      "title": "Neyman–Pearson Likelihood Ratio Test and Optimal Power for Exponential Arrivals",
+      "unit": 3,
+      "dailyDate": "2026-12-08",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Neyman-Pearson Lemma",
+        "Likelihood Ratio Test",
+        "Hypothesis Testing",
+        "Exponential Distribution"
+      ]
+    },
+    {
+      "id": "2026-12-07-type-ii-error-power-radar-detector",
+      "title": "Type II Error and Detection Power of a Coherent Pulsed Radar Integrator",
+      "unit": 3,
+      "dailyDate": "2026-12-07",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Hypothesis Testing",
+        "Statistical Power",
+        "Type II Error",
+        "Z-Test"
+      ]
+    },
+    {
+      "id": "2026-12-06-rayleigh-fading-mle-outage",
+      "title": "Maximum Likelihood Estimation and Invariance for Rayleigh Fading Outage Probability",
+      "unit": 3,
+      "dailyDate": "2026-12-06",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Maximum Likelihood",
+        "Invariance Property",
+        "Rayleigh Fading",
+        "Point Estimation"
+      ]
+    },
+    {
+      "id": "2026-12-05-confidence-interval-sample-size",
+      "title": "Minimum Sample Size for a Two-Sided 95% Confidence Interval",
+      "unit": 3,
+      "dailyDate": "2026-12-05",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Confidence Intervals",
+        "Sample Size",
+        "Margin of Error",
+        "Central Limit Theorem"
+      ]
+    },
+    {
+      "id": "2026-12-04-gaussian-noise-power-crlb",
+      "title": "Fisher Information and Cramér–Rao Lower Bound for Thermal Noise Power",
+      "unit": 3,
+      "dailyDate": "2026-12-04",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Fisher Information",
+        "Cramér-Rao Bound",
+        "Point Estimation",
+        "Gaussian Noise"
+      ]
+    },
+    {
+      "id": "2026-12-03-two-sided-z-test-p-value",
+      "title": "Two-Sided Z-Test and Exact p-Value for a Precision Resistor Process",
+      "unit": 3,
+      "dailyDate": "2026-12-03",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Hypothesis Testing",
+        "Z-Test",
+        "p-Value",
+        "Sample Mean"
+      ]
+    },
+    {
+      "id": "2026-12-02-map-mmse-mle-comparison",
+      "title": "Comparing MAP, MMSE (LMS), Linear MMSE, and MLE Estimators",
+      "unit": 3,
+      "dailyDate": "2026-12-02",
+      "difficulty": "medium",
+      "answerType": "mcq",
+      "tags": [
+        "Bayesian Estimation",
+        "MAP Estimation",
+        "MMSE Estimation",
+        "Maximum Likelihood"
+      ]
+    },
+    {
+      "id": "2026-12-01-mle-invariance-consistency-bias",
+      "title": "Invariance, Consistency, and Finite-Sample Bias of Maximum Likelihood Estimators",
+      "unit": 3,
+      "dailyDate": "2026-12-01",
+      "difficulty": "easy",
+      "answerType": "mcq",
+      "tags": [
+        "Maximum Likelihood",
+        "Point Estimation",
+        "Invariance Property",
+        "Consistency"
+      ]
+    },
+    {
+      "id": "2026-11-30-bayesian-map-wafer-yield",
+      "title": "Bayesian MAP Estimation of Semiconductor Wafer Yield Under a Non-Uniform Prior",
+      "unit": 3,
+      "dailyDate": "2026-11-30",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Bayesian Estimation",
+        "MAP Estimation",
+        "Posterior Distribution",
+        "Binomial Likelihood"
+      ]
+    },
+    {
+      "id": "2026-11-29-shrinkage-estimator-mse",
+      "title": "Bias–Variance Tradeoff and Mean Square Error of a Shrinkage Estimator",
+      "unit": 3,
+      "dailyDate": "2026-11-29",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Point Estimation",
+        "Bias and Variance",
+        "MSE",
+        "Shrinkage Estimators"
+      ]
+    },
+    {
+      "id": "2026-11-28-clt-continuity-correction-trng",
+      "title": "Normal Approximation with Continuity Correction for a Hardware TRNG Bitstream",
+      "unit": 3,
+      "dailyDate": "2026-11-28",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Central Limit Theorem",
+        "Continuity Correction",
+        "Binomial Distribution",
+        "Hypothesis Testing"
+      ]
+    },
+    {
+      "id": "2026-11-27-exponential-bayesian-lms-failure-rate",
+      "title": "Bayesian MMSE (LMS) Failure-Rate Estimation from Multi-Unit Accelerated Life Testing",
+      "unit": 3,
+      "dailyDate": "2026-11-27",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Bayesian Estimation",
+        "MMSE Estimation",
+        "Exponential Distribution",
+        "Posterior Distribution"
+      ]
+    },
+    {
+      "id": "2026-11-26-chebyshev-sample-size-bound",
+      "title": "Distribution-Free Minimum Sample Size via Chebyshev's Inequality",
+      "unit": 3,
+      "dailyDate": "2026-11-26",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Chebyshev Inequality",
+        "Sample Mean",
+        "Weak Law of Large Numbers",
+        "Sample Size"
+      ]
+    },
+    {
+      "id": "2026-11-25-adc-oversampling-clt-samples",
+      "title": "Minimum ADC Oversampling Count via the Central Limit Theorem",
+      "unit": 3,
+      "dailyDate": "2026-11-25",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Central Limit Theorem",
+        "Sample Mean",
+        "Quantization Noise",
+        "Sample Size"
+      ]
+    },
+    {
+      "id": "2026-11-24-linear-mmse-averaged-sensor",
+      "title": "Linear MMSE Temperature Estimation from Averaged Noisy Thermocouple Readings",
+      "unit": 3,
+      "dailyDate": "2026-11-24",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Bayesian Estimation",
+        "Linear MMSE",
+        "Sample Mean",
+        "Sensor Noise"
+      ]
+    },
+    {
+      "id": "2026-11-23-exponential-mean-crlb",
+      "title": "Cramér–Rao Efficiency of the Sample Mean for Exponential Lifetimes",
+      "unit": 3,
+      "dailyDate": "2026-11-23",
+      "difficulty": "easy",
+      "answerType": "mcq",
+      "tags": [
+        "Point Estimation",
+        "Fisher Information",
+        "Cramér-Rao Bound",
+        "MLE"
+      ]
+    },
+    {
+      "id": "2026-11-22-gaussian-bayesian-mmse",
+      "title": "Bayesian MMSE Estimate of a Noisy Gaussian Signal",
+      "unit": 3,
+      "dailyDate": "2026-11-22",
+      "difficulty": "medium",
+      "answerType": "numeric",
+      "tags": [
+        "Bayesian Estimation",
+        "MMSE",
+        "MAP"
+      ]
+    },
+    {
+      "id": "2026-11-21-clt-sensor-mean-tail",
+      "title": "Upper-Tail Probability of a Sample Mean via the CLT",
+      "unit": 3,
+      "dailyDate": "2026-11-21",
+      "difficulty": "easy",
+      "answerType": "numeric",
+      "tags": [
+        "Central Limit Theorem",
+        "Sample Mean",
+        "Standard Error"
+      ]
+    },
+    {
+      "id": "2026-11-20-crlb-gaussian-noise-power",
+      "title": "Cramér–Rao Lower Bound for Unknown Gaussian Noise Power",
+      "unit": 3,
+      "dailyDate": "2026-11-20",
+      "difficulty": "hard",
+      "answerType": "numeric",
+      "tags": [
+        "Cramér-Rao Bound",
+        "Fisher Information",
+        "Point Estimation"
+      ]
+    }
+  ]
+}

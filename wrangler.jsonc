@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2026-06-20",
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
+  "name": "eeedle",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Preserve dashboard-managed variables across deploys
+  "keep_vars": true,
+  // Set to false once a custom domain with Cloudflare WAF/Rate Limiting is attached
+  "workers_dev": true,
+  "preview_urls": false,
+  // Production reads questions/manifests directly via R2 binding and serves media
+  // read-only through /media/[...key] so public *.r2.dev access can be disabled.
+  "r2_buckets": [
+    {
+      "bucket_name": "eeedle",
+      "binding": "eeedle_content"
+    }
+  ]
+}

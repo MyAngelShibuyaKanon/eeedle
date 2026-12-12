@@ -1,0 +1,86 @@
+---
+export const prerender = false;
+
+import Base from "../../layouts/base.astro";
+import QuestionPlayer from "../../components/QuestionPlayer";
+import { buildOgImageUrl, isSafeSlug } from "@quertzpage/ui";
+import {
+  getContentBase,
+  getCoursesCatalog,
+  getOgIndex,
+  getQuestion,
+  getQuestionManifest,
+} from "../../lib/content.ts";
+import { formatDifficultyLabel } from "../../lib/questions";
+
+const { course, id } = Astro.params;
+if (!course || !id || !isSafeSlug(course) || !isSafeSlug(id)) return Astro.redirect("/");
+
+const catalog = await getCoursesCatalog();
+const courseInfo = catalog.courses.find((c) => c.slug === course);
+if (!courseInfo) return Astro.redirect("/");
+
+const [questionManifest, question, ogIndex] = await Promise.all([
+  getQuestionManifest(course),
+  getQuestion(course, id),
+  getOgIndex(course),
+]);
+
+if (!question) {
+  return Astro.redirect(`/${encodeURIComponent(courseInfo.slug)}`);
+}
+
+const contentBase = getContentBase();
+const diffColorMap: Record<string, string> = {
+  easy: "#10b981",
+  medium: "#f59e0b",
+  hard: "#f43f5e",
+};
+const diffColor = diffColorMap[question.difficulty] ?? "#f55757";
+const answerLabel =
+  question.answer.type === "numeric"
+    ? "Numeric"
+    : question.answer.type === "mcq"
+      ? "Multiple Choice"
+      : "Short Answer";
+const siteName = question.dailyDate
+  ? `EEEdle · ${courseInfo.title} · ${question.dailyDate}`
+  : `EEEdle · ${courseInfo.title}`;
+const tagsPart = question.tags?.length ? ` — ${question.tags.join(", ")}` : "";
+const metaDescription = `Unit ${question.unit} · ${formatDifficultyLabel(question.difficulty)} · ${answerLabel} (${question.maxAttempts} attempts)${tagsPart}`;
+const ogEntry = Object.hasOwn(ogIndex, question.id) ? ogIndex[question.id] : undefined;
+const ogImage = buildOgImageUrl(contentBase, question.course, ogEntry);
+const imageAlt = ogEntry?.hasCircuit
+  ? ogEntry.circuitLabel
+    ? `Circuit schematic: ${ogEntry.circuitLabel} — ${question.title}`
+    : `Circuit schematic for ${question.title}`
+  : question.title;
+---
+<Base
+  title={`${question.title} · EEEdle`}
+  ogTitle={question.title}
+  siteName={siteName}
+  description={metaDescription}
+  themeColor={diffColor}
+  image={ogImage}
+  imageAlt={imageAlt}
+  katex
+>
+  <div class="max-w-3xl mx-auto px-6 py-16">
+    <nav class="font-mono text-xs mb-8 flex flex-wrap gap-2 text-text/60 dark:text-white/60">
+      <a href="/" class="hover:text-secondary-dark dark:hover:text-secondary transition-colors">EEEdle</a>
+      <span>/</span>
+      <a href={`/${course}`} class="hover:text-secondary-dark dark:hover:text-secondary transition-colors">{course}</a>
+      <span>/</span>
+      <span class="text-text dark:text-white font-medium truncate max-w-[200px] sm:max-w-xs">{id}</span>
+    </nav>
+
+    <QuestionPlayer
+      question={question}
+      allEntries={questionManifest.questions}
+      courseTitle={courseInfo.title}
+      contentBase={contentBase}
+      client:load
+    />
+  </div>
+</Base>

@@ -1,0 +1,32 @@
+{
+  "courses": [
+    {
+      "slug": "dvc-ckt-1",
+      "title": "Electronic Devices and Circuits I",
+      "description": "Semiconductors, PN junctions, diodes, BJTs, MOSFETs, two-port networks, small-signal amplifiers, and frequency response.",
+      "currentUnit": 3,
+      "active": true
+    },
+    {
+      "slug": "ckt-2",
+      "title": "Circuits and Electronics II",
+      "description": "Laplace s-domain transient analysis, transfer functions, Bode plots, RLC resonance, and passive and active filter design.",
+      "currentUnit": 3,
+      "active": true
+    },
+    {
+      "slug": "emag-1",
+      "title": "Electromagnetics I",
+      "description": "Electrostatics, magnetostatics, Faraday induction, Maxwell's equations, uniform plane waves, transmission lines, and antenna radiation.",
+      "currentUnit": 3,
+      "active": true
+    },
+    {
+      "slug": "engg-stat",
+      "title": "Probability, Statistics, and Random Processes",
+      "description": "Probability models, random variables, stochastic processes, limit theorems, point and Bayesian estimation, and hypothesis testing.",
+      "currentUnit": 3,
+      "active": true
+    }
+  ]
+}

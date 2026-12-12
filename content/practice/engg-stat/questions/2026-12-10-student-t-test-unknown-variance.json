@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-10-student-t-test-unknown-variance",
+  "course": "engg-stat",
+  "unit": 3,
+  "dailyDate": "2026-12-10",
+  "title": "One-Sample Student's t-Test Statistic with Unknown Variance",
+  "difficulty": "medium",
+  "tags": ["Hypothesis Testing", "Student t-Test", "Sample Variance", "Small Samples"],
+  "maxAttempts": 4,
+  "prompt": "A battery validation lab evaluates a new lithium-ion cathode formulation by measuring the continuous discharge lifetimes (in hours) of $n = 5$ independent prototype cells:\n\n$$x_1 = 12.4, \\quad x_2 = 13.0, \\quad x_3 = 12.2, \\quad x_4 = 13.4, \\quad x_5 = 13.0$$\n\nCell lifetimes are modeled as i.i.d. normal random variables $\\mathcal{N}(\\mu, \\sigma^2)$ where **both the true mean $\\mu$ and variance $\\sigma^2$ are unknown**. To test whether the new formulation beats the legacy baseline of $12.0\\text{ hr}$, the lab runs a one-sample Student's $t$-test of:\n\n$$H_0: \\mu = 12.0\\text{ hr} \\qquad \\text{vs.} \\qquad H_1: \\mu \\gt 12.0\\text{ hr}$$\n\nCompute the observed **Student's $t$-test statistic** $T$ (dimensionless, rounded to two decimal places).",
+  "answer": {
+    "type": "numeric",
+    "value": 3.65,
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "When $\\sigma^2$ is unknown, replace $\\sigma$ in the standardized mean with the **unbiased** sample standard deviation $s = \\sqrt{\\dfrac{1}{n - 1}\\sum_{i=1}^n (x_i - \\bar{x})^2}$ (using Bessel's correction $n - 1 = 4$, not $n = 5$).",
+    "Evaluate $T = \\dfrac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}$ using $\\bar{x} = 12.80\\text{ hr}$ and $\\sum_{i=1}^5 (x_i - \\bar{x})^2 = 0.96\\text{ hr}^2$."
+  ],
+  "solution": {
+    "summary": "$\\bar{x} = 12.80\\text{ hr},\\; s = 0.4899\\text{ hr} \\implies T = \\dfrac{12.80 - 12.0}{0.4899/\\sqrt{5}} = \\mathbf{3.65}$ (with $\\nu = 4$ degrees of freedom; exceeds $t_{0.05,4} = 2.132$, rejecting $H_0$)",
+    "steps": "1. **Compute the sample mean $\\bar{x}$:**\n   $$\\bar{x} = \\frac{12.4 + 13.0 + 12.2 + 13.4 + 13.0}{5} = \\frac{64.0}{5} = 12.80\\text{ hr}$$\n\n2. **Compute the unbiased sample variance $s^2$ and standard deviation $s$ (with $\\nu = n - 1 = 4$ degrees of freedom):**\n   List each deviation $x_i - \\bar{x}$ and its square:\n   - $(12.4 - 12.8)^2 = (-0.4)^2 = 0.16$\n   - $(13.0 - 12.8)^2 = (+0.2)^2 = 0.04$\n   - $(12.2 - 12.8)^2 = (-0.6)^2 = 0.36$\n   - $(13.4 - 12.8)^2 = (+0.6)^2 = 0.36$\n   - $(13.0 - 12.8)^2 = (+0.2)^2 = 0.04$\n\n   Sum of squared deviations:\n   $$\\sum_{i=1}^5 (x_i - \\bar{x})^2 = 0.16 + 0.04 + 0.36 + 0.36 + 0.04 = 0.96\\text{ hr}^2$$\n   Divide by $n - 1 = 4$ (Bessel's correction):\n   $$s^2 = \\frac{0.96}{5 - 1} = 0.24\\text{ hr}^2 \\implies s = \\sqrt{0.24} \\approx 0.48990\\text{ hr}$$\n\n3. **Evaluate the one-sample Student's $t$-test statistic:**\n   $$\\text{SE}(\\bar{X}) = \\frac{s}{\\sqrt{n}} = \\frac{\\sqrt{0.24}}{\\sqrt{5}} = \\sqrt{0.048} \\approx 0.21909\\text{ hr}$$\n   $$T = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}} = \\frac{12.80 - 12.0}{\\sqrt{0.048}} = \\frac{0.80}{0.21909} = \\sqrt{\\frac{40}{3}} \\approx 3.6515 \\approx 3.65$$\n   *(Decision check: under $H_0$, $T \\sim t_{\\nu=4}$. The upper-tail $5\\%$ critical value is $t_{0.05,4} = 2.132$ and even the $2.5\\%$ critical value is $t_{0.025,4} = 2.776$. Because $T = 3.65 \\gt 2.132$, we reject $H_0$ and conclude the new cathode increases lifetime!)*",
+    "pitfalls": "The #1 small-sample trap is **dividing the sum of squares by $n = 5$ instead of $n - 1 = 4$** (using the biased MLE $\\hat{\\sigma}_{\\text{MLE}} = \\sqrt{0.192} = 0.4382\\text{ hr}$), which inflates the statistic by $\\sqrt{5/4}$ to $T_{\\text{wrong}} = 4.08$ — invalidating the Student-$t$ distribution with $\\nu = n - 1$ degrees of freedom! A second common error is forgetting $\\sqrt{n}$ in the denominator ($0.80/0.4899 = 1.63$), which fails to convert sample spread into the standard error of $\\bar{X}$. **Sanity check:** Every single cell in the sample exceeded $12.0\\text{ hr}$ ($\\min x_i = 12.2\\text{ hr}$), so a large positive $T \\gt 3$ makes complete physical sense."
+  }
+}

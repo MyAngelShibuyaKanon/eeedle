@@ -1,0 +1,26 @@
+{
+  "id": "2026-11-22-gaussian-bayesian-mmse",
+  "course": "engg-stat",
+  "unit": 3,
+  "dailyDate": "2026-11-22",
+  "title": "Bayesian MMSE Estimate of a Noisy Gaussian Signal",
+  "difficulty": "medium",
+  "tags": ["Bayesian Estimation", "MMSE", "MAP"],
+  "maxAttempts": 4,
+  "prompt": "An unknown DC sensor voltage $\\Theta$ is modeled with a Gaussian prior $\\Theta \\sim \\mathcal{N}(\\mu_0 = 2\\text{ V},\\; \\sigma_0^2 = 4\\text{ V}^2)$. A noisy ADC records a single observation:\n\n$$X = \\Theta + W$$\n\nwhere the additive noise $W \\sim \\mathcal{N}(0,\\; \\sigma_w^2 = 1\\text{ V}^2)$ is independent of $\\Theta$.\n\nGiven the measurement $x = 7\\text{ V}$, compute the **Bayesian MMSE (and MAP) estimate** $\\hat{\\theta}_{\\text{MMSE}} = E[\\Theta \\mid X = 7]$ (in **volts, $\\text{V}$**).",
+  "answer": {
+    "type": "numeric",
+    "value": 6,
+    "unit": "V",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "In the jointly Gaussian signal-plus-noise model, the posterior $f_{\\Theta \\mid X}(\\theta \\mid x)$ is also Gaussian, so its mean (MMSE) and mode (MAP) coincide.",
+    "The posterior mean is the **precision-weighted average** of the prior mean $\\mu_0$ and the measurement $x$: $\\hat{\\theta}_{\\text{MMSE}} = \\dfrac{\\sigma_w^2 \\mu_0 + \\sigma_0^2 x}{\\sigma_0^2 + \\sigma_w^2}$."
+  ],
+  "solution": {
+    "summary": "$\\hat{\\theta}_{\\text{MMSE}} = \\hat{\\theta}_{\\text{MAP}} = \\mathbf{6.0\\text{ V}}$ (with posterior variance $\\sigma_{\\text{post}}^2 = 0.8\\text{ V}^2$)",
+    "steps": "1. **Write the posterior exponent via Bayes' Rule:**\n   $$f_{\\Theta \\mid X}(\\theta \\mid x) \\propto f_{X \\mid \\Theta}(x \\mid \\theta)\\,f_\\Theta(\\theta) \\propto \\exp\\!\\left(-\\frac{(x - \\theta)^2}{2\\sigma_w^2} - \\frac{(\\theta - \\mu_0)^2}{2\\sigma_0^2}\\right)$$\n\n2. **Complete the square (or maximize the log-posterior) in $\\theta$:**\n   Setting $\\frac{d}{d\\theta}\\bigl[-\\frac{(x-\\theta)^2}{2\\sigma_w^2} - \\frac{(\\theta-\\mu_0)^2}{2\\sigma_0^2}\\bigr] = 0$:\n   $$\\frac{x - \\hat{\\theta}}{\\sigma_w^2} = \\frac{\\hat{\\theta} - \\mu_0}{\\sigma_0^2} \\implies \\hat{\\theta}\\left(\\frac{1}{\\sigma_0^2} + \\frac{1}{\\sigma_w^2}\\right) = \\frac{\\mu_0}{\\sigma_0^2} + \\frac{x}{\\sigma_w^2}$$\n   $$\\hat{\\theta}_{\\text{MMSE}} = \\frac{\\sigma_w^2 \\mu_0 + \\sigma_0^2 x}{\\sigma_0^2 + \\sigma_w^2}$$\n\n3. **Substitute $\\mu_0 = 2$, $\\sigma_0^2 = 4$, $\\sigma_w^2 = 1$, and $x = 7$:**\n   $$\\hat{\\theta}_{\\text{MMSE}} = \\frac{(1)(2) + (4)(7)}{4 + 1} = \\frac{2 + 28}{5} = 6.0\\text{ V}$$\n   The posterior variance shrinks below both the prior and noise variances:\n   $$\\sigma_{\\text{post}}^2 = \\frac{\\sigma_0^2 \\sigma_w^2}{\\sigma_0^2 + \\sigma_w^2} = \\frac{4 \\times 1}{5} = 0.8\\text{ V}^2$$\n\n<Plot mode=\"2d\" label=\"Bayesian Update: Prior, Likelihood, and Posterior\" xRange={[-4, 11]} yRange={[0, 0.5]} caption=\"Broad Gaussian prior N(2, 4) (slate), sharp measurement likelihood N(7, 1) (orange), and sharper posterior N(6, 0.8) (sky) pulled 80% of the way toward the higher-precision measurement x = 7 V.\">\n  <Function fn=\"Math.exp(-0.5 * Math.pow((x - 2) / 2, 2)) / (2 * Math.sqrt(2 * Math.PI))\" color=\"slate\" width={2} />\n  <Function fn=\"Math.exp(-0.5 * Math.pow(x - 7, 2)) / Math.sqrt(2 * Math.PI)\" color=\"orange\" width={2} />\n  <Function fn=\"Math.exp(-0.5 * Math.pow(x - 6, 2) / 0.8) / Math.sqrt(2 * Math.PI * 0.8)\" color=\"sky\" width={2.5} />\n  <Point at={[6, 1 / Math.sqrt(2 * Math.PI * 0.8)]} color=\"rose\" size={6} label=\"MMSE/MAP = 6.0 V\" />\n</Plot>",
+    "pitfalls": "Check the weights intuitively: the measurement has **smaller variance** ($\\sigma_w^2 = 1$) than the prior ($\\sigma_0^2 = 4$), meaning the measurement is $4\\times$ more precise! Therefore the estimate must sit much closer to $x = 7\\text{ V}$ ($80\\%$ weight) than to $\\mu_0 = 2\\text{ V}$ ($20\\%$ weight). Swapping $\\sigma_0^2$ and $\\sigma_w^2$ in the numerator is the #1 error—it would falsely give $3.0\\text{ V}$."
+  }
+}

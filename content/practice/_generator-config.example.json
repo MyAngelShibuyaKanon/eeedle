@@ -1,0 +1,60 @@
+{
+  "timezone": "Asia/Manila",
+  "courses": {
+    "dvc-ckt-1": {
+      "active": true,
+      "currentUnit": 3,
+      "topicHints": [
+        "Two-Port Networks, Hybrid Parameters, and Cascaded Amplifier Loading",
+        "BJT and MOSFET Hybrid-Pi Small-Signal Models and Intrinsic Gain",
+        "Common-Emitter, Common-Source, Common-Base/Gate, and Common-Collector/Drain Small-Signal Analysis",
+        "Emitter and Source Degeneration and Active Degeneration",
+        "Current Mirrors, Active Loads, and Multi-Stage Amplifiers",
+        "Amplifier Frequency Response, Bode Plots, Coupling/Bypass Poles, and High-Frequency Roll-Off",
+        "Transistor Parasitic Capacitances (C_pi, C_mu, C_gs, C_gd), Miller Effect, and Transition Frequency (f_T)"
+      ]
+    },
+    "ckt-2": {
+      "active": true,
+      "currentUnit": 3,
+      "topicHints": [
+        "Laplace Transform Pairs, Properties, Initial/Final Value Theorems, and Partial Fraction Expansion",
+        "s-Domain Circuit Models for R, L, C with Initial Conditions and Complete Transient Analysis",
+        "Transfer Functions H(s), Poles, Zeros, Stability, Impulse/Step Response, and Convolution",
+        "First-Order Passive RC/RL Filters, Resistive Loading Effects, and Unbuffered Two-Stage Passive Ladders",
+        "Straight-Line Asymptotic and Exact Complex-Pole Bode Magnitude and Phase Plots",
+        "Series and Parallel RLC Resonance, Quality Factor (Q), Half-Power Bandwidth, Bandpass, and Bandstop/Notch Filters",
+        "Periodic Square-Wave Fourier Harmonic Filtering Through Frequency-Selective Networks",
+        "Active Op-Amp First-Order Filters, Inverting/Non-Inverting Gain-Bandwidth Tradeoffs, and Cascaded Bandpass Stages",
+        "Second-Order Sallen-Key LPF/HPF Design, Gain-to-Q Coupling, Stability Limit (K < 3), and Active Q-Sensitivity",
+        "Active Summing Notch Filters and Higher-Order Bessel, Butterworth, and Chebyshev Filter Design"
+      ]
+    },
+    "emag-1": {
+      "active": true,
+      "currentUnit": 3,
+      "topicHints": [
+        "Faraday's Law, Transformer and Motional EMF, Ideal Transformers, and Electromechanical Energy Conversion",
+        "Displacement Current, Ampère-Maxwell Law, and Time-Varying Maxwell's Equations",
+        "Uniform Plane Waves, Lossy Dielectrics, Skin Depth, Poynting's Theorem, and Wave Polarization",
+        "Normal and Oblique Incidence at Dielectric/Conductor Boundaries, Standing Waves, and Brewster Angle",
+        "Guided Electromagnetic Waves, TEM Modes, and Transmission-Line Per-Unit-Length Parameters",
+        "Transmission Line Circuit Analysis, Reflections, VSWR, Quarter-Wave Matching, and Stub Tuning",
+        "Electromagnetic Radiation, Hertzian Dipoles, Radiation Resistance, Efficiency, and Thin-Wire Antennas"
+      ]
+    },
+    "engg-stat": {
+      "active": true,
+      "currentUnit": 3,
+      "topicHints": [
+        "Sums of Independent Random Variables, Standard Error, Chebyshev Inequality, and WLLN",
+        "Central Limit Theorem, Continuity Correction, and Confidence Intervals",
+        "Point Estimation: Bias, Variance, MSE, Consistency, and Maximum Likelihood Estimation (MLE)",
+        "Fisher Information and the Cramér-Rao Lower Bound (CRLB)",
+        "Bayesian Estimation: MAP, MMSE (LMS), and Linear MMSE (LLSE)",
+        "Hypothesis Testing: Null/Alternative Hypotheses, Type I/II Errors (alpha, beta), Power, and Rejection Regions",
+        "Neyman-Pearson Lemma, Likelihood Ratio Tests (LRT), p-Values, One/Two-Sided Z-Tests, and Student t-Tests"
+      ]
+    }
+  }
+}

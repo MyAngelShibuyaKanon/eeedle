@@ -1,0 +1,26 @@
+{
+  "id": "2026-11-28-ideal-transformer-load-power",
+  "course": "emag-1",
+  "unit": 3,
+  "dailyDate": "2026-11-28",
+  "title": "Average Load Power Through an Ideal Step-Down Transformer",
+  "difficulty": "medium",
+  "tags": ["Ideal Transformers", "Impedance Reflection", "Faraday's Law", "AC Power"],
+  "maxAttempts": 4,
+  "prompt": "A $60\\text{ Hz}$ sinusoidal AC source with RMS open-circuit voltage $V_S = 120\\angle 0^\\circ\\text{ V}_{\\text{rms}}$ and series feeder resistance $R_s = 6.0\\,\\Omega$ powers an inductive industrial load $Z_L = (1.5 + j2.5)\\,\\Omega$ through an **ideal** step-down transformer with $N_1 = 400$ primary turns and $N_2 = 100$ secondary turns:\n\n```circuitikz label=\"Feeder Source Driving a Complex Load via an Ideal Transformer\"\n\\begin{circuitikz}[american]\n  \\draw (5.0, 1.4) node[transformer core] (T) {};\n  \\node[above=4pt] at (T.base) {$400 : 100$};\n  \\draw (0, 0 |- T.A2) to[sV, l={$V_S = 120\\angle 0^\\circ\\text{ V}_{\\text{rms}}$}] (0, 0 |- T.A1)\n        to[short, i={$I_1$}] (1.1, 0 |- T.A1)\n        to[R, l={$R_s = 6.0\\,\\Omega$}] (3.6, 0 |- T.A1) -- (T.A1);\n  \\draw (0, 0 |- T.A2) -- (T.A2);\n  \\draw (T.B1) to[R, l={$1.5\\,\\Omega$}] (8.2, 0 |- T.B1)\n        to[L, l={$j2.5\\,\\Omega$}] (8.2, 0 |- T.B2) -- (T.B2);\n\\end{circuitikz}\n```\n\nCompute the **average (real) power $P_L$** delivered to the secondary load $Z_L$ in **watts ($\\text{W}$)**.",
+  "answer": {
+    "type": "numeric",
+    "value": 138.24,
+    "unit": "W",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "Define the turns ratio $a = N_1 / N_2 = 400 / 100 = 4$. Reflecting the secondary load impedance $Z_L$ across an ideal transformer into the primary circuit multiplies it by $a^2$: $Z_{\\text{ref}} = a^2 Z_L$.",
+    "Find the total primary-side impedance $Z_{\\text{tot}} = R_s + Z_{\\text{ref}}$ and the RMS primary current magnitude $|I_1| = |V_S| / |Z_{\\text{tot}}|$. Since an ideal transformer dissipates zero power, $P_L = |I_1|^2 \\operatorname{Re}\\{Z_{\\text{ref}}\\} = |I_2|^2 R_L$."
+  ],
+  "solution": {
+    "summary": "$P_L = |I_1|^2 R_{\\text{ref}} = |I_2|^2 R_L = \\mathbf{138.24\\text{ W}}$",
+    "steps": "1. **Compute the turns ratio and reflect $Z_L$ to the primary side:**\n   With $N_1 = 400$ and $N_2 = 100$, the turns ratio is:\n   $$a = \\frac{N_1}{N_2} = \\frac{400}{100} = 4$$\n   Because an ideal transformer satisfies $V_1 = a V_2$ and $I_1 = I_2 / a$, the impedance seen looking into the primary terminals is:\n   $$Z_{\\text{ref}} = \\frac{V_1}{I_1} = \\frac{a V_2}{I_2 / a} = a^2 Z_L = 4^2 (1.5 + j2.5)\\,\\Omega = (24.0 + j40.0)\\,\\Omega$$\n\n2. **Solve the primary-referred equivalent circuit for RMS current $|I_1|$:**\n   Adding the series feeder resistance $R_s = 6.0\\,\\Omega$:\n   $$Z_{\\text{tot}} = R_s + Z_{\\text{ref}} = (6.0 + 24.0) + j40.0\\,\\Omega = (30.0 + j40.0)\\,\\Omega$$\n   Its magnitude forms a clean $3\\text{--}4\\text{--}5$ right triangle:\n   $$|Z_{\\text{tot}}| = \\sqrt{30.0^2 + 40.0^2} = 50.0\\,\\Omega$$\n   Since $V_S = 120\\text{ V}_{\\text{rms}}$ is already an RMS phasor:\n   $$|I_1| = \\frac{|V_S|}{|Z_{\\text{tot}}|} = \\frac{120\\text{ V}_{\\text{rms}}}{50.0\\,\\Omega} = 2.40\\text{ A}_{\\text{rms}}$$\n\n3. **Compute the average real power delivered to the load:**\n   Because an ideal transformer has zero core loss and zero winding resistance, every watt entering $Z_{\\text{ref}}$ is transferred directly to $Z_L$:\n   $$P_L = |I_1|^2 \\operatorname{Re}\\{Z_{\\text{ref}}\\} = (2.40\\text{ A})^2 (24.0\\,\\Omega) = (5.76)(24.0) = 138.24\\text{ W}$$\n\n<Callout type=\"tip\">\n  **Secondary-Side Cross-Check:** The secondary RMS current is $|I_2| = a |I_1| = 4(2.40\\text{ A}) = 9.60\\text{ A}_{\\text{rms}}$. Computing load dissipation directly on the secondary side gives $P_L = |I_2|^2 R_L = (9.60\\text{ A})^2 (1.5\\,\\Omega) = (92.16)(1.5) = 138.24\\text{ W}$ — an exact match!\n</Callout>",
+    "pitfalls": "Three frequent mistakes: (1) reflecting the impedance by **$a$** instead of **$a^2$** (or dividing by $a^2$ instead of multiplying); (2) inserting an extra factor of **$1/2$** into $|I|^2 R$ even though $V_S = 120\\text{ V}_{\\text{rms}}$ is already an **RMS** value (which would halve the answer to $69.12\\text{ W}$); and (3) using $|Z_L|$ instead of the real part $R_L = \\operatorname{Re}\\{Z_L\\}$ (reactive inductance stores and returns energy each cycle with zero average dissipation). **Power-balance sanity check:** Total real power supplied by the source is $P_S = |I_1|^2 (R_s + R_{\\text{ref}}) = 5.76(30) = 172.8\\text{ W}$, of which $P_{\\text{feeder}} = 5.76(6) = 34.56\\text{ W}$ is lost in $R_s$ and $172.8 - 34.56 = 138.24\\text{ W}$ reaches the load."
+  }
+}

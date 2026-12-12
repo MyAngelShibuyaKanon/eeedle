@@ -1,0 +1,30 @@
+# build output & caches
+dist/
+.cache/
+.astro/
+.wrangler/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# local-only generator & leak-guard config
+.leak-guard.local.json
+content/practice/_generator-config.json
+
+# generated binary OG cards (regenerated via `pnpm og:build` / `pnpm sync` -> R2)
+content/practice/*/assets/og/*.png
+content/practice/*/assets/og/_index.json
+
+# OS & editor files
+.DS_Store
+.idea/

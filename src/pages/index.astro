@@ -1,0 +1,82 @@
+---
+export const prerender = false;
+
+import Base from "../layouts/base.astro";
+import DailyOverviewStrip from "../components/DailyOverviewStrip";
+import { getCoursesCatalog, getQuestionManifest } from "../lib/content.ts";
+
+const catalog = await getCoursesCatalog();
+const activeCourses = catalog.courses.filter((c) => c.active);
+
+const summaries = await Promise.all(
+  activeCourses.map(async (c) => {
+    const manifest = await getQuestionManifest(c.slug);
+    return {
+      slug: c.slug,
+      title: c.title,
+      description: c.description,
+      currentUnit: c.currentUnit,
+      entries: manifest.questions,
+    };
+  })
+);
+---
+<Base
+  title="EEEdle · Daily EEE Practice"
+  ogTitle="EEEdle · Daily EEE Practice"
+  description="One fresh Electrical & Electronics Engineering problem per course each day. Instant feedback, hints, and step-by-step derivations."
+>
+  <div class="max-w-3xl mx-auto px-6 py-16">
+    <header class="mb-10">
+      <p class="font-mono text-xs tracking-widest uppercase text-secondary-dark dark:text-secondary font-medium mb-2">
+        Daily Engineering Challenges
+      </p>
+      <h1 class="font-serif text-4xl font-normal text-text dark:text-white mb-3">
+        EEEdle
+      </h1>
+      <p class="text-sm text-text/70 dark:text-white/70 max-w-xl leading-relaxed">
+        One fresh Electrical &amp; Electronics Engineering problem per course each day. Check your answer with instant feedback, unlock hints, and walk through full step-by-step derivations.
+      </p>
+    </header>
+
+    <DailyOverviewStrip
+      courses={summaries.map((s) => ({ slug: s.slug, title: s.title, entries: s.entries }))}
+      client:load
+    />
+
+    <section>
+      <h2 class="font-serif text-2xl font-normal text-text dark:text-white mb-4">
+        Courses
+      </h2>
+      <ul class="space-y-3.5">
+        {summaries.map((course) => (
+          <li>
+            <a
+              href={`/${course.slug}`}
+              class="group flex items-center justify-between gap-4 p-4 border border-black/10 dark:border-white/10 rounded-lg hover:border-secondary-dark/50 dark:hover:border-secondary/50 bg-black/[0.02] dark:bg-white/[0.02] transition-colors"
+            >
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 font-mono text-xs mb-0.5">
+                  <span class="text-secondary-dark dark:text-secondary font-medium">{course.slug}</span>
+                  <span class="text-text/45 dark:text-white/45">· Unit {course.currentUnit}</span>
+                </div>
+                <h3 class="text-text dark:text-white group-hover:text-secondary-dark dark:group-hover:text-secondary transition-colors font-medium">
+                  {course.title}
+                </h3>
+                {course.description && (
+                  <p class="text-xs text-text/60 dark:text-white/60 mt-1 line-clamp-1">
+                    {course.description}
+                  </p>
+                )}
+              </div>
+              <div class="shrink-0 flex items-center gap-3 font-mono text-xs text-text/50 dark:text-white/50">
+                <span>{course.entries.length} Q&apos;s</span>
+                <span class="group-hover:text-secondary-dark dark:group-hover:text-secondary transition-colors">→</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

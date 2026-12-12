@@ -1,0 +1,74 @@
+---
+export const prerender = false;
+
+import Base from "../../layouts/base.astro";
+import PracticeHub from "../../components/PracticeHub";
+import { buildOgImageUrl, isSafeSlug } from "@quertzpage/ui";
+import {
+  getContentBase,
+  getCoursesCatalog,
+  getOgIndex,
+  getQuestionManifest,
+} from "../../lib/content.ts";
+
+const { course } = Astro.params;
+if (!course || !isSafeSlug(course)) return Astro.redirect("/");
+
+const catalog = await getCoursesCatalog();
+const courseInfo = catalog.courses.find((c) => c.slug === course);
+if (!courseInfo) return Astro.redirect("/");
+
+const [questionManifest, ogIndex] = await Promise.all([
+  getQuestionManifest(course),
+  getOgIndex(course),
+]);
+
+const contentBase = getContentBase();
+const ogEntry = Object.hasOwn(ogIndex, "_course") ? ogIndex._course : undefined;
+const ogImage = buildOgImageUrl(contentBase, course, ogEntry);
+const qCount = questionManifest.questions.length;
+const qLabel = `${qCount} practice ${qCount === 1 ? "problem" : "problems"}`;
+const courseDesc = `${qLabel} · Unit ${courseInfo.currentUnit}${courseInfo.description ? ` — ${courseInfo.description}` : ""}`;
+const imageAlt = ogEntry?.hasCircuit
+  ? `Circuit schematic preview for ${courseInfo.title}`
+  : courseInfo.title;
+---
+<Base
+  title={`${courseInfo.title} · EEEdle`}
+  ogTitle={courseInfo.title}
+  siteName="EEEdle"
+  description={courseDesc}
+  image={ogImage}
+  imageAlt={imageAlt}
+  katex
+>
+  <div class="max-w-3xl mx-auto px-6 py-16">
+    <nav class="font-mono text-xs mb-8 flex gap-2 text-text/60 dark:text-white/60">
+      <a href="/" class="hover:text-secondary-dark dark:hover:text-secondary transition-colors">EEEdle</a>
+      <span>/</span>
+      <span class="text-text dark:text-white font-medium">{course}</span>
+    </nav>
+
+    <header class="mb-10">
+      <p class="font-mono text-xs tracking-widest uppercase mb-2 text-secondary-dark dark:text-secondary font-medium">
+        {course} · Unit {courseInfo.currentUnit}
+      </p>
+      <h1 class="font-serif text-3xl font-normal text-text dark:text-white">
+        {courseInfo.title}
+      </h1>
+      {courseInfo.description && (
+        <p class="text-sm text-text/65 dark:text-white/65 mt-2">
+          {courseInfo.description}
+        </p>
+      )}
+    </header>
+
+    <PracticeHub
+      course={course}
+      courseTitle={courseInfo.title}
+      entries={questionManifest.questions}
+      currentUnit={courseInfo.currentUnit}
+      client:load
+    />
+  </div>
+</Base>

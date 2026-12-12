@@ -1,0 +1,26 @@
+{
+  "id": "2026-11-26-lossy-dielectric-displacement-crossover",
+  "course": "emag-1",
+  "unit": 3,
+  "dailyDate": "2026-11-26",
+  "title": "Conduction-to-Displacement Current Crossover Frequency in a Lossy Capacitor",
+  "difficulty": "easy",
+  "tags": ["Displacement Current", "Maxwell's Equations", "Lossy Dielectrics", "Loss Tangent"],
+  "maxAttempts": 4,
+  "prompt": "A parallel-plate capacitor with plate area $A = 20\\text{ cm}^2$ and plate separation $d = 2.0\\text{ mm}$ is filled with a homogeneous, non-magnetic lossy ceramic dielectric having relative permittivity $\\epsilon_r = 4.5$ and conductivity $\\sigma = 2.0\\text{ mS/m}$. The capacitor is excited by a sinusoidal voltage $v(t) = V_0 \\cos(2\\pi f t)$:\n\n```circuitikz label=\"Equivalent Circuit of a Lossy Parallel-Plate Dielectric\"\n\\begin{circuitikz}[american]\n  \\draw (0, 0) node[ground] {} to[sV, l={$V_0 \\cos(2\\pi f t)$}] (0, 2.8)\n        to[short, i>^={$I_{\\text{tot}}$}] (2.4, 2.8) coordinate (top)\n        to[R, l_={$G = \\sigma A/d$}, i>^={$I_c$}, *-*] (2.4, 0)\n        (top) -- (5.4, 2.8)\n        to[C, l={$C = \\epsilon A/d$}, i>^={$I_d$}] (5.4, 0)\n        -- (0, 0);\n\\end{circuitikz}\n```\n\nCompute the **crossover frequency $f_c$** (in **megahertz, $\\text{MHz}$**) at which the peak **displacement current** $|I_d|$ through the dielectric equals the peak **conduction current** $|I_c|$. Use $\\epsilon_0 = 8.854\\times 10^{-12}\\text{ F/m}$.",
+  "answer": {
+    "type": "numeric",
+    "value": 7.989,
+    "unit": "MHz",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "In phasor form inside a linear isotropic medium, the conduction current density is $\\vec{J}_c = \\sigma \\vec{E}$ and Maxwell's displacement current density is $\\vec{J}_d = j\\omega \\epsilon \\vec{E}$, where $\\epsilon = \\epsilon_r \\epsilon_0$.",
+    "Notice that plate area $A$, separation $d$, and applied amplitude $V_0$ all cancel out of the ratio $|I_d| / |I_c| = \\dfrac{\\omega \\epsilon}{\\sigma}$. Set this ratio equal to $1$ and solve for $f_c = \\dfrac{\\omega_c}{2\\pi}$."
+  ],
+  "solution": {
+    "summary": "$f_c = \\dfrac{\\sigma}{2\\pi \\epsilon_r \\epsilon_0} \\approx \\mathbf{7.989\\text{ MHz}}$ (equivalently $8.00\\text{ MHz}$ using $\\epsilon_0 \\approx \\dfrac{1}{36\\pi}\\times 10^{-9}\\text{ F/m}$)",
+    "steps": "1. **Express conduction and displacement currents in phasor form:**\n   Ignoring fringing, the electric field phasor between the plates is $\\vec{E} = (V_0 / d)\\,\\hat{a}_n$. Integrating over the plate area $A$:\n   - **Conduction current:**\n     $$I_c = \\iint_A \\vec{J}_c \\cdot d\\vec{S} = \\sigma A \\frac{V_0}{d} = G V_0$$\n   - **Displacement current (Maxwell's correction to Ampère's Law):**\n     $$I_d = \\iint_A \\frac{\\partial \\vec{D}}{\\partial t} \\cdot d\\vec{S} \\xrightarrow{\\text{phasor}} j\\omega \\epsilon A \\frac{V_0}{d} = j\\omega C V_0$$\n\n2. **Set the current magnitudes equal ($|I_d| = |I_c|$):**\n   Taking the ratio of magnitudes cancels all geometry ($A$, $d$) and voltage ($V_0$) completely:\n   $$\\frac{|I_d|}{|I_c|} = \\frac{\\omega \\epsilon}{\\sigma} = 1 \\implies \\omega_c = \\frac{\\sigma}{\\epsilon} = \\frac{\\sigma}{\\epsilon_r \\epsilon_0}$$\n   *(Notice that $\\omega_c = 1/\\tau_r$ is the reciprocal of the dielectric's charge relaxation time $\\tau_r = \\epsilon/\\sigma$, and corresponds to a loss tangent $\\tan\\delta = \\sigma/(\\omega\\epsilon) = 1$.)*\n\n3. **Compute $f_c = \\omega_c / (2\\pi)$:**\n   First find the permittivity $\\epsilon$:\n   $$\\epsilon = \\epsilon_r \\epsilon_0 = (4.5)(8.854\\times 10^{-12}\\text{ F/m}) = 3.9843\\times 10^{-11}\\text{ F/m}$$\n   Now solve for $f_c$:\n   $$f_c = \\frac{\\sigma}{2\\pi \\epsilon} = \\frac{2.0\\times 10^{-3}\\text{ S/m}}{2\\pi(3.9843\\times 10^{-11}\\text{ F/m})} \\approx 7.989\\times 10^6\\text{ Hz} = 7.989\\text{ MHz}$$\n\n<Callout type=\"tip\">\n  **Fast Engineering Check:** Using the classic rational approximation $\\epsilon_0 \\approx \\dfrac{1}{36\\pi\\times 10^9}\\text{ F/m}$ makes $\\pi$ cancel cleanly: $f_c \\approx \\dfrac{18\\sigma \\times 10^9}{\\epsilon_r} = \\dfrac{18(2.0\\times 10^{-3})\\times 10^9}{4.5} = 8.00\\text{ MHz}$ — within $0.14\\%$ of the exact value!\n</Callout>",
+    "pitfalls": "Watch two frequent errors: (1) forgetting the factor of **$2\\pi$** and reporting the angular frequency $\\omega_c = 50.20\\text{ Mrad/s}$ instead of cyclic frequency $f_c = 7.989\\text{ MHz}$; and (2) wasting time plugging $A = 20\\text{ cm}^2$ and $d = 2.0\\text{ mm}$ into $G$ and $C$ with unit-conversion slips — because $G/C = \\sigma/\\epsilon$ is a pure material property independent of capacitor dimensions. **Physical regime check:** For $f \\ll 7.99\\text{ MHz}$ ($\\sigma \\gg \\omega\\epsilon$), the material behaves as a **good conductor**; for $f \\gg 7.99\\text{ MHz}$ ($\\omega\\epsilon \\gg \\sigma$), it behaves as a **low-loss dielectric**."
+  }
+}

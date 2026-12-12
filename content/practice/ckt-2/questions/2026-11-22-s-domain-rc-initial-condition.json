@@ -1,0 +1,26 @@
+{
+  "id": "2026-11-22-s-domain-rc-initial-condition",
+  "course": "ckt-2",
+  "unit": 3,
+  "dailyDate": "2026-11-22",
+  "title": "s-Domain Complete Response of a Pre-Charged RC Network",
+  "difficulty": "medium",
+  "tags": ["s-Domain Models", "Complete Transient Response", "Laplace Transform"],
+  "maxAttempts": 4,
+  "prompt": "In the series RC circuit shown below, $R = 2\\text{ k}\\Omega$, $C = 50\\,\\mu\\text{F}$, and the capacitor holds an initial voltage $v_C(0^-) = 4\\text{ V}$ just before $t = 0$. At $t = 0$, the step voltage source $v_s(t) = 10\\,u(t)\\text{ V}$ turns on:\n\n```circuitikz label=\"Pre-Charged Series RC Network\"\n\\begin{circuitikz}[american]\n  \\draw (0, 0) to[V, l={$v_s(t) = 10\\,u(t)\\text{ V}$}, invert] (0, 2.8)\n        to[R, l={$R = 2\\text{ k}\\Omega$}] (4.0, 2.8) coordinate (vc)\n        to[C, l={$C = 50\\,\\mu\\text{F}$}, v={$v_C(t)$}] (4.0, 0) -- (0, 0)\n        (0, 0) node[ground] {};\n\\end{circuitikz}\n```\n\nUsing the $s$-domain equivalent circuit with initial conditions, compute the capacitor voltage $v_C(t)$ at **$t = 0.1\\text{ s}$** (in **volts, $\\text{V}$**).",
+  "answer": {
+    "type": "numeric",
+    "value": 7.793,
+    "unit": "V",
+    "tolerancePct": 1.5
+  },
+  "hints": [
+    "In the $s$-domain, model the pre-charged capacitor as an impedance $\\dfrac{1}{sC}$ in series with an initial-condition voltage source $\\dfrac{v_C(0^-)}{s} = \\dfrac{4}{s}$ (positive terminal at the upper node).",
+    "Write KVL/nodal analysis for $V_C(s)$ to find $v_C(t) = 10 - 6 e^{-t/(RC)}\\text{ V}$, where $RC = 0.1\\text{ s}$."
+  ],
+  "solution": {
+    "summary": "$v_C(0.1\\text{ s}) = 10 - 6e^{-1} \\approx \\mathbf{7.79\\text{ V}}$",
+    "steps": "1. **Transform every element into the $s$-domain:**\n   - Input step source: $V_s(s) = \\dfrac{10}{s}$\n   - Resistor: $R = 2000\\,\\Omega$\n   - Pre-charged capacitor: series combination of impedance $\\dfrac{1}{sC}$ and voltage source $\\dfrac{v_C(0^-)}{s} = \\dfrac{4}{s}$ (or Norton current source $C v_C(0^-) = 4C$ in parallel with $\\dfrac{1}{sC}$).\n\n2. **Solve for $V_C(s)$ by KCL at the capacitor node:**\n   $$\\frac{V_C(s) - 10/s}{R} + sC\\,V_C(s) - C\\,v_C(0^-) = 0$$\n   Multiply through by $1/C$ and note $\\dfrac{1}{RC} = \\dfrac{1}{(2000)(50\\times 10^{-6})} = 10\\text{ s}^{-1}$:\n   $$\\left(s + 10\\right) V_C(s) = \\frac{100}{s} + 4 \\implies V_C(s) = \\frac{100}{s(s + 10)} + \\frac{4}{s + 10}$$\n\n3. **Apply Partial Fraction Expansion and invert:**\n   $$\\frac{100}{s(s + 10)} = \\frac{10}{s} - \\frac{10}{s + 10} \\implies V_C(s) = \\frac{10}{s} - \\frac{6}{s + 10}$$\n   $$v_C(t) = \\left(10 - 6e^{-10t}\\right)u(t)\\text{ V}$$\n\n4. **Evaluate at $t = 0.1\\text{ s}$ (one time constant, $10t = 1$):**\n   $$v_C(0.1) = 10 - 6e^{-1} \\approx 10 - 2.2073 = 7.7927\\text{ V}$$",
+    "pitfalls": "Always check boundary values: at $t = 0^+$, $10 - 6e^0 = 4\\text{ V} = v_C(0^-)$ (capacitor voltage cannot jump instantaneously); as $t \\to \\infty$, $v_C(\\infty) = 10\\text{ V}$ (capacitor opens at DC). A common $s$-domain mistake is putting the wrong polarity on the $\\frac{v_C(0^-)}{s}$ source, which violates $v_C(0^+) = 4\\text{ V}$."
+  }
+}

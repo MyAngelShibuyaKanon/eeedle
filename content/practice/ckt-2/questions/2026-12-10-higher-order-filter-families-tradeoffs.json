@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-10-higher-order-filter-families-tradeoffs",
+  "course": "ckt-2",
+  "unit": 3,
+  "dailyDate": "2026-12-10",
+  "title": "Tradeoffs Among 4th-Order Bessel, Butterworth, and Chebyshev Active Filters",
+  "difficulty": "medium",
+  "tags": ["Active Filters", "Butterworth", "Chebyshev", "Bessel"],
+  "maxAttempts": 2,
+  "prompt": "A sensor data-acquisition front-end requires a **4th-order ($N = 4$) active low-pass filter** with $-3\\text{ dB}$ cutoff frequency $f_c = 5.0\\text{ kHz}$, implemented by cascading two buffered second-order Sallen-Key stages.\n\nAn engineer is comparing **4th-order Bessel**, **4th-order Butterworth**, and **4th-order Chebyshev Type I ($0.5\\text{ dB}$ passband ripple)** realizations, all normalized to the same $-3\\text{ dB}$ cutoff $f_c = 5.0\\text{ kHz}$.\n\nWhich statement about these three 4th-order filter families is **correct**?",
+  "answer": {
+    "type": "mcq",
+    "choices": [
+      {
+        "id": "a",
+        "label": "A 4th-order Butterworth filter can be realized by cascading two identical 2nd-order Butterworth stages ($Q_1 = Q_2 = 1/\\sqrt{2} \\approx 0.707$, $f_{0,1} = f_{0,2} = 5.0\\text{ kHz}$) while keeping the overall $-3\\text{ dB}$ cutoff at $5.0\\text{ kHz}$."
+      },
+      {
+        "id": "b",
+        "label": "In the deep stopband ($f \\gg f_c$), the 4th-order Chebyshev filter rolls off with a steeper asymptotic slope than $-80\\text{ dB/decade}$, whereas the 4th-order Bessel filter rolls off slower than $-80\\text{ dB/decade}$."
+      },
+      {
+        "id": "c",
+        "label": "All three 4th-order all-pole filters share the same $-80\\text{ dB/decade}$ deep-stopband asymptotic slope, with **Chebyshev** delivering the sharpest transition near $f_c$ (at the cost of passband ripple and the largest step overshoot), **Butterworth** providing maximally flat passband magnitude, and **Bessel** providing maximally flat group delay (minimal step overshoot) with the gentlest transition."
+      },
+      {
+        "id": "d",
+        "label": "Because the 4th-order **Butterworth** filter has zero resonant peaking in its passband magnitude response, its unit-step response exhibits strictly zero overshoot ($0\\%$)."
+      }
+    ],
+    "correctId": "c"
+  },
+  "hints": [
+    "Every $N$-th order all-pole low-pass transfer function $H(s) = \\dfrac{K}{s^N + a_{N-1}s^{N-1} + \\cdots + a_0}$ behaves as $K/(j\\omega)^N$ as $\\omega \\to \\infty$. What does that imply about the deep-stopband asymptotic Bode slope of all three families?",
+    "Compare the pole locations in the $s$-plane: higher-$Q$ poles sit closer to the $j\\omega$-axis (sharper transition near $f_c$, stronger time-domain ringing/overshoot), while cascading two identical stages doubles the $-3\\text{ dB}$ drop at $f_c$ to $-6\\text{ dB}$."
+  ],
+  "solution": {
+    "summary": "**Option C** — All three 4th-order all-pole families roll off asymptotically at $-20N = -80\\text{ dB/decade}$ for $f \\gg f_c$; they trade transition sharpness near $f_c$ against passband flatness and time-domain overshoot/ringing.",
+    "steps": "1. **Verify the universal deep-stopband slope for all three all-pole $N = 4$ filters:**\n   Every 4th-order Bessel, Butterworth, and Chebyshev Type I low-pass filter has four finite poles and zero finite zeros:\n   $$H(s) = \\frac{H_0\\,\\omega_{0,1}^2\\,\\omega_{0,2}^2}{\\left(s^2 + \\dfrac{\\omega_{0,1}}{Q_1}s + \\omega_{0,1}^2\\right)\\left(s^2 + \\dfrac{\\omega_{0,2}}{Q_2}s + \\omega_{0,2}^2\\right)}$$\n   As $f \\gg f_c$, the denominator is dominated by $s^4$, so $|H(j2\\pi f)| \\propto f^{-4}$ — meaning **every** family rolls off at exactly $-20N = -80\\text{ dB/decade}$ far above $f_c$. Chebyshev achieves greater stopband attenuation (e.g., $-34.1\\text{ dB}$ vs. Butterworth's $-24.1\\text{ dB}$ and Bessel's $-13.4\\text{ dB}$ at $f = 2f_c$) through a steeper transition knee and a downward offset of its $-80\\text{ dB/decade}$ asymptote, not a steeper asymptotic slope.\n\n2. **Compare the frequency-vs.-time tradeoff across the three families:**\n   - **Chebyshev Type I ($0.5\\text{ dB}$):** Places its poles closest to the $j\\omega$-axis (highest stage quality factor $Q_2 \\approx 2.94$), producing equiripple $0.5\\text{ dB}$ passband variation, the steepest cliff immediately above $f_c$, and the largest step-response overshoot and ringing.\n   - **Butterworth:** Spaces poles uniformly on a semicircle of radius $\\omega_c$ in the left half-plane, yielding **maximally flat** passband magnitude ($Q_1 = \\dfrac{1}{2\\cos(\\pi/8)} \\approx 0.5412$ and $Q_2 = \\dfrac{1}{2\\cos(3\\pi/8)} \\approx 1.3066$), moderate transition sharpness, and moderate step overshoot (~$10.8\\%$), with $-3.01\\text{ dB}$ at $f_c$.\n   - **Bessel:** Optimizes **maximally flat group delay** (linear phase across the passband), keeping all stage $Q$ values low ($Q_1 \\approx 0.522$, $Q_2 \\approx 0.806$) for clean pulse preservation ($\\lt 1\\%$ step overshoot) at the expense of the softest transition roll-off.\n\n3. **Eliminate the three distractors:**\n   - **A is false:** Cascading two identical 2nd-order Butterworth stages ($Q_1 = Q_2 = 0.7071$) drops $-3\\text{ dB} + (-3\\text{ dB}) = -6\\text{ dB}$ at $f_c$ and places repeated poles rather than the four distinct angles of a 4th-order Butterworth semicircle ($Q_1 = 0.5412$, $Q_2 = 1.3066$).\n   - **B is false:** All three families are 4th-order all-pole networks and therefore converge to the exact same $-80\\text{ dB/decade}$ asymptotic slope.\n   - **D is false:** Monotonic passband magnitude does **not** guarantee monotonic step response — the $Q_2 = 1.3066$ complex pole pair of a 4th-order Butterworth filter is underdamped ($\\zeta_2 = 0.383 \\lt 1$) and produces roughly $10.8\\%$ step overshoot!\n\n<Plot\n  mode=\"2d\"\n  label=\"4th-Order Normalized Magnitude [dB]: Bessel vs. Butterworth vs. Chebyshev (0.5 dB)\"\n  xRange={[-0.6, 0.6]}\n  yRange={[-55, 2]}\n  caption=\"All three 4th-order filters share the same −3.01 dB cutoff at x = log₁₀(f/f_c) = 0 and converge to parallel −80 dB/decade asymptotes at high frequency. At f = 2f_c (x = 0.301), Chebyshev (amber) reaches −34.1 dB, Butterworth (emerald) reaches −24.1 dB, and Bessel (sky) reaches −13.4 dB.\"\n>\n  <Function fn=\"-10 * Math.log10((Math.pow(2.113918 * Math.pow(10, x), 8) + 10 * Math.pow(2.113918 * Math.pow(10, x), 6) + 135 * Math.pow(2.113918 * Math.pow(10, x), 4) + 1575 * Math.pow(2.113918 * Math.pow(10, x), 2) + 11025) / 11025)\" color=\"sky\" width={2.3} />\n  <Function fn=\"-10 * Math.log10(1 + Math.pow(10, 8 * x))\" color=\"emerald\" width={2.5} />\n  <Function fn=\"-10 * Math.log10(1 + 0.12201845 * Math.pow(8 * Math.pow(1.093102 * Math.pow(10, x), 4) - 8 * Math.pow(1.093102 * Math.pow(10, x), 2) + 1, 2))\" color=\"amber\" width={2.3} />\n  <Point at={[0, -3.01]} color=\"rose\" size={6} label=\"Shared f_c (−3.01 dB)\" />\n  <Point at={[0.301, -13.41]} color=\"sky\" size={5} label=\"Bessel −13.4 dB\" />\n  <Point at={[0.301, -24.10]} color=\"emerald\" size={5} label=\"Butterworth −24.1 dB\" />\n  <Point at={[0.301, -34.12]} color=\"amber\" size={5} label=\"Chebyshev −34.1 dB\" />\n</Plot>",
+    "pitfalls": "Two stubborn misconceptions trip students up in active filter design: (1) thinking you build an $N = 4$ Butterworth by slapping two identical $N = 2$ Butterworth boards back-to-back (that shifts the $-3\\text{ dB}$ corner downward and rounds the knee; true higher-order designs always combine **staggered** low-$Q$ and high-$Q$ biquad stages from pole tables); and (2) conflating \"no frequency-domain peaking\" (flat $|H(j\\omega)|$) with \"no time-domain overshoot\" ($\\zeta \\ge 1$) — remember that frequency peaking starts at $Q \\gt 1/\\sqrt{2} = 0.707$, whereas time-domain step overshoot already begins as soon as $Q \\gt 0.5$!"
+  }
+}
